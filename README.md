@@ -1,36 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Aashish Pathak – Portfolio (Next.js Version)
 
-## Getting Started
+This is my personal developer portfolio rebuilt from **Core HTML, CSS, and JavaScript** into a modern **Next.js + Tailwind CSS** architecture.
 
-First, run the development server:
+The goal of this upgrade was to improve:
+
+- ⚡ Performance
+- 🧩 Component-based structure
+- 🎨 Maintainable styling
+- 🌙 Dark / Light theme support
+- 📱 Responsive design
+- 🚀 Scalability for future features
+
+---
+
+## 🎨 Theme Preview
+
+### 🌙 Dark Mode
+
+![Dark Mode](/public/screenshot/dark-mode.png)
+
+### ☀️ Light Mode
+
+![Light Mode](/public/screenshot/light-mode.png)
+
+---
+
+## 🛠 Tech Stack
+
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript / JavaScript
+- **Styling:** Tailwind CSS
+- **Icons:** Lucide React
+- **Fonts:** Playfair Display (next/font)
+- **Animations:** CSS + React interactions
+
+---
+
+## 📂 Project Structure
+
+```
+src/
+ ├── app/
+ │   ├── layout.tsx      # Root layout
+ │   ├── page.tsx        # Main landing page
+ │   └── globals.css     # Global styles
+ │
+ ├── components/
+ │   ├── Header.tsx      # Responsive navbar + theme toggle
+ │   ├── Hero.tsx
+ │   ├── About.tsx
+ │   ├── Experience.tsx
+ │   ├── Projects.tsx
+ │   ├── Services.tsx
+ │   ├── Skills.tsx
+ │   ├── Achievements.tsx
+ │   └── Contact.tsx
+```
+
+---
+
+## ✨ Features
+
+### ✔ Responsive Header
+
+- Desktop navigation
+- Mobile hamburger menu
+- Scroll-based styling
+
+### ✔ Dark / Light Mode
+
+- Default dark mode
+- Global theme switching
+- Tailwind `dark:` classes
+
+### ✔ Premium UI
+
+- Glassmorphism header
+- Gradient branding
+- Smooth transitions
+
+### ✔ Performance Upgrade
+
+- Converted from vanilla JS to React components
+- Optimized font loading with `next/font`
+- Cleaner state-driven UI
+
+---
+
+## 🚀 Getting Started
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🎯 Future Improvements
 
-To learn more about Next.js, take a look at the following resources:
+Planned upgrades:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Scroll-based active navigation indicator
+- Smooth section animations
+- Project filtering system
+- Blog / Articles section
+- Performance optimization
+- SEO improvements
+- Deployment on Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 👨‍💻 Author
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Aashish Pathak**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Portfolio rebuilt using Next.js to follow modern frontend architecture and best practices.
