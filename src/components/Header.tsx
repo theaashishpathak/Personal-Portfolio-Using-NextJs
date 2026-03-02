@@ -1,4 +1,4 @@
-"use client";
+
 
 import { useEffect, useState } from "react";
 import { Menu, X, Sun, Moon, ArrowUpRight } from "lucide-react";

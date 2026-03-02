@@ -4,9 +4,9 @@ import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   Download,
-  Github,
+  GithubIcon,
   Linkedin,
-  Twitter,
+  X,
   ExternalLink,
   Code2,
   Cpu,
@@ -109,7 +109,7 @@ export default function About() {
               href="#"
               className="dark:text-white/30 text-zinc-400 hover:text-[#00ff88] transition-colors"
             >
-              <Github size={20} />
+              <GithubIcon size={20} />
             </a>
             <a
               href="#"
@@ -121,7 +121,7 @@ export default function About() {
               href="#"
               className="dark:text-white/30 text-zinc-400 hover:text-[#00ff88] transition-colors"
             >
-              <Twitter size={20} />
+              <X size={20} />
             </a>
           </div>
         </div>

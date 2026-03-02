@@ -112,8 +112,8 @@ export default function Experience() {
             className="text-5xl md:text-7xl font-black tracking-tighter dark:text-white text-zinc-900"
           >
             Work{" "}
-            <span className="animate-pathak-sync bg-clip-text text-transparent">
-              Exp
+            <span className="animated-gradient-text bg-clip-text text-transparent">
+              Experience
             </span>
           </motion.h2>
         </div>

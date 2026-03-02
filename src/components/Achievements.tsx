@@ -1,4 +1,4 @@
-"use client";
+
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -11,7 +11,8 @@ import {
   ExternalLink,
   Search,
   Zap,
-  CheckCircle2
+  CheckCircle2,
+  Terminal
 } from "lucide-react";
 
 const ACHIEVEMENTS = [
@@ -64,7 +65,7 @@ export default function Achievements() {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* SECTION HEADER */}
         <div className="flex flex-col mb-20">
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             className="flex items-center gap-2 mb-4 bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 w-fit px-4 py-1.5 rounded-full"
@@ -73,10 +74,21 @@ export default function Achievements() {
             <span className="font-mono text-[10px] font-black uppercase tracking-[0.4em] text-zinc-500">
               Verified.Credentials_v4
             </span>
+          </motion.div> */}
+
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            className="flex items-center gap-2 mb-4 bg-[#00ff88]/5 border border-[#00ff88]/10 w-fit px-4 py-1.5 rounded-full"
+          >
+            <Terminal size={14} className="text-[#00ff88]" />
+            <span className="font-mono text-[10px] font-black uppercase tracking-[0.4em] text-zinc-500">
+              System.Professional_History
+            </span>
           </motion.div>
           <h2 className="text-6xl md:text-8xl font-black tracking-tighter dark:text-white text-zinc-900 leading-none">
             Achieve
-            <span className="animate-pathak-sync bg-clip-text text-transparent italic">
+            <span className="animated-gradient-text bg-clip-text text-transparent italic">
               ments
             </span>
           </h2>

@@ -30,7 +30,7 @@
 .animated-gradient-text {
   background: linear-gradient(90deg, #00ff88, #00ffaa, #00e0ff, #00ff88);
   background-size: 300% 300%;
-  animation: gradientFlow 4s ease infinite;
+  animation: gradientFlow 12s ease infinite;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

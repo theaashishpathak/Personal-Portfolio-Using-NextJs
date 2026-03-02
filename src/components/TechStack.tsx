@@ -1,5 +1,3 @@
-"use client";
-
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -11,7 +9,8 @@ import {
   Cloud,
   Cpu,
   Sparkles,
-  Zap
+  Zap,
+  Terminal
 } from "lucide-react";
 
 const CATEGORIES = [
@@ -166,7 +165,7 @@ export default function TechStack() {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* SECTION HEADER */}
         <div className="text-center mb-24">
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 mb-6"
@@ -175,10 +174,21 @@ export default function TechStack() {
             <span className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-500 dark:text-zinc-400">
               Technical Infrastructure
             </span>
+          </motion.div> */}
+
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            className="inline-flex items-center gap-2 mb-4 bg-[#00ff88]/5 border border-[#00ff88]/10 w-fit px-4 py-1.5 rounded-full"
+          >
+            <Terminal size={14} className="text-[#00ff88]" />
+            <span className="font-mono text-[10px] font-black uppercase tracking-[0.4em] text-zinc-500">
+              System.Professional_History
+            </span>
           </motion.div>
           <h2 className="text-6xl md:text-8xl font-black tracking-tighter dark:text-white text-zinc-900 leading-none">
             Tech{" "}
-            <span className="animate-pathak-sync bg-clip-text text-transparent italic">
+            <span className="animated-gradient-text bg-clip-text text-transparent italic">
               Stack
             </span>
           </h2>
@@ -214,7 +224,7 @@ export default function TechStack() {
         </div>
 
         {/* --- SKILLS GRID --- */}
-        <div className="relative min-h-[450px]">
+        <div className="relative">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}

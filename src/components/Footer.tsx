@@ -1,4 +1,4 @@
-"use client";
+
 
 import React from "react";
 import { Github, Linkedin, Twitter, ArrowUp, Zap } from "lucide-react";
@@ -20,7 +20,7 @@ export default function Footer() {
           <div>
             <h2 className="text-3xl font-black dark:text-white text-zinc-900 tracking-tighter mb-4">
               Aashish{" "}
-              <span className="animate-pathak-sync bg-clip-text text-transparent italic">
+              <span className="animated-gradient-text bg-clip-text text-transparent italic">
                 Pathak
               </span>
             </h2>

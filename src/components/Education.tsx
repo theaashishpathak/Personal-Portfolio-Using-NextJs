@@ -1,4 +1,4 @@
-"use client";
+
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -8,7 +8,8 @@ import {
   Binary,
   CheckCircle2,
   School,
-  Landmark
+  Landmark,
+  Terminal
 } from "lucide-react";
 
 const EDUCATION_DATA = [
@@ -62,7 +63,7 @@ export default function Education() {
         {/* SECTION HEADER */}
         <div className="flex flex-col md:flex-row items-end justify-between mb-20 gap-6">
           <div className="flex-1">
-            <motion.div
+            {/* <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               className="flex items-center gap-2 mb-4"
@@ -71,6 +72,16 @@ export default function Education() {
               <span className="font-mono text-[10px] font-black uppercase tracking-[0.4em] text-zinc-500">
                 Academic.Repository
               </span>
+            </motion.div> */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              className="flex items-center gap-2 mb-4 bg-[#00ff88]/5 border border-[#00ff88]/10 w-fit px-4 py-1.5 rounded-full"
+            >
+              <Terminal size={14} className="text-[#00ff88]" />
+              <span className="font-mono text-[10px] font-black uppercase tracking-[0.4em] text-zinc-500">
+                System.Professional_History
+              </span>
             </motion.div>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -78,7 +89,7 @@ export default function Education() {
               className="text-6xl md:text-8xl font-black tracking-tighter dark:text-white text-zinc-900 leading-none"
             >
               Edu
-              <span className="animate-pathak-sync bg-clip-text text-transparent italic">
+              <span className="animated-gradient-text bg-clip-text text-transparent italic">
                 cation
               </span>
             </motion.h2>

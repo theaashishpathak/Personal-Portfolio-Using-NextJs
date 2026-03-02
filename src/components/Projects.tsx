@@ -80,7 +80,7 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* SECTION HEADER */}
         <div className="mb-20">
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             className="flex items-center gap-3 mb-4"
@@ -89,10 +89,21 @@ export default function Projects() {
             <span className="font-mono text-[10px] font-black uppercase tracking-[0.4em] text-zinc-500">
               Project.Manifest_v2
             </span>
+          </motion.div> */}
+
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            className="flex items-center gap-2 mb-4 bg-[#00ff88]/5 border border-[#00ff88]/10 w-fit px-4 py-1.5 rounded-full"
+          >
+            <Terminal size={14} className="text-[#00ff88]" />
+            <span className="font-mono text-[10px] font-black uppercase tracking-[0.4em] text-zinc-500">
+              System.Professional_History
+            </span>
           </motion.div>
           <h2 className="text-6xl md:text-8xl font-black tracking-tighter dark:text-white text-zinc-900 leading-none mb-6">
             Featured <br />
-            <span className="animate-pathak-sync bg-clip-text text-transparent italic">
+            <span className="animated-gradient-text bg-clip-text text-transparent italic">
               Engineering.
             </span>
           </h2>
@@ -175,7 +186,7 @@ export default function Projects() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
               <h3 className="text-4xl md:text-5xl font-black tracking-tighter dark:text-white text-zinc-900">
-                CMS <span className="text-[#00ff88]">Deployment_</span>
+                CMS <span className="animated-gradient-text">Deployment</span>
               </h3>
               <p className="text-zinc-500 font-mono text-xs uppercase tracking-widest mt-2">
                 Scale: 20+ Production Sites

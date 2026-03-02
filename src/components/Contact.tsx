@@ -34,17 +34,28 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* HEADER */}
         <div className="text-center mb-20">
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/20 text-[#009e60] dark:text-[#00ff88] text-[10px] font-black uppercase tracking-[0.3em] mb-6"
           >
             <Terminal size={14} />
             Connect.Initialize()
+          </motion.div> */}
+
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            className="inline-flex items-center gap-2 mb-4 bg-[#00ff88]/5 border border-[#00ff88]/10 w-fit px-4 py-1.5 rounded-full"
+          >
+            <Terminal size={14} className="text-[#00ff88]" />
+            <span className="font-mono text-[10px] font-black uppercase tracking-[0.4em] text-zinc-500">
+              System.Professional_History
+            </span>
           </motion.div>
           <h2 className="text-6xl md:text-8xl font-black tracking-tighter dark:text-white text-zinc-900 leading-none">
             Get in{" "}
-            <span className="animate-pathak-sync bg-clip-text text-transparent italic">
+            <span className="animated-gradient-text bg-clip-text text-transparent italic">
               Touch
             </span>
           </h2>
