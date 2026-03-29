@@ -1,22 +1,21 @@
-
-
+"use client";
 import { useEffect, useState } from "react";
 import { Menu, X, Sun, Moon, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 
 const navItems = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "#about" },
-  { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Services", href: "#services" },
-  { name: "Skills", href: "#tech-stack" },
-  { name: "Achievements", href: "#achievements" }
+  { name: "HOME", href: "/" },
+  { name: "ABOUT ME", href: "/about" },
+  { name: "PROJECTS", href: "/projects" },
+  { name: "ACHIEVEMENTS", href: "/achievements" },
+  { name: "SERVICES", href: "/services" }
 ];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
+  const logoSrc = darkMode ? "/logo-dark.png" : "/logo-light.png";
 
   // Scroll Effect
   useEffect(() => {
@@ -35,7 +34,7 @@ export default function Header() {
   }, [darkMode]);
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 px-4 py-8 md:px-12 transition-all duration-500 pt-6">
+    <header className="sticky top-0 left-0 w-full z-50 px-4 md:px-12 transition-all duration-500 pt-6">
       <div className="mx-auto max-w-7xl flex items-center justify-between gap-4">
         {/* LEFT CAPSULE */}
         <div
@@ -47,14 +46,24 @@ export default function Header() {
           }`}
         >
           {/* LOGO */}
-          <a href="#home" className="flex items-center gap-2 group shrink-0">
-            <div className="w-3 h-3 rounded-full bg-linear-to-tr from-[#009e60] via-[#00ff88] to-[#00e0ff] flex items-center justify-center shadow-[0_0_15px_#00ff8866]" />
+          {/* <a href="/" className="flex items-center gap-2 group shrink-0"> */}
+          {/* <div className="w-3 h-3 rounded-full bg-linear-to-tr from-[#009e60] via-[#00ff88] to-[#00e0ff] flex items-center justify-center shadow-[0_0_15px_#00ff8866]" />
             <span className="text-[22px] font-bold tracking-tighter dark:text-white text-[#09090b]">
               Aashish{" "}
               <span className="bg-gradient-to-r from-[#009e60] via-[#00ff88] to-[#00e0ff] bg-clip-text text-transparent">
                 Pathak
               </span>
-            </span>
+            </span> */}
+
+          <a href="/" className="flex items-center group shrink-0">
+            <Image
+              src={logoSrc}
+              alt="Aashish Pathak Logo"
+              width={100}
+              height={100}
+              className="object-contain transition-opacity duration-300"
+              priority
+            />
           </a>
 
           {/* DESKTOP NAV */}
@@ -63,7 +72,7 @@ export default function Header() {
               <a
                 key={item.name}
                 href={item.href}
-                className="text-[16px] font-semibold tracking-tight dark:text-zinc-400 text-zinc-600   dark:hover:text-[#00ff88] transition-colors whitespace-nowrap"
+                className="text-[16px] font-semibold tracking-tight dark:text-white text-zinc-600   dark:hover:text-[#00ff88] transition-colors whitespace-nowrap"
               >
                 {item.name}
               </a>
@@ -82,20 +91,20 @@ export default function Header() {
         >
           {/* Contact Us — desktop only */}
           <a
-            href="#contact"
-            className="hidden lg:block px-4 text-[16px] font-bold dark:text-white hover:text-[#00ff88] text-zinc-900 hover:opacity-70 transition-opacity"
+            href="/contact-us"
+            className="hidden xl:flex px-4 text-[16px] font-bold dark:text-white hover:text-[#00ff88] text-zinc-900 hover:opacity-70 transition-opacity"
           >
-            Contact Us
+            CONTACT US
           </a>
 
           {/* Hire Me — desktop only */}
           {/* bg-gradient-to-r from-orange-400 via-pink-500 to-purple-600 */}
           {/* bg-gradient-to-br from-[#ff7e5f] to-[#feb47b] */}
           <a
-            href="#contact"
-            className="hidden lg:flex items-center gap-2 px-6 py-2.5 rounded-full text-[13px] font-bold transition-all bg-[#00ff88] dark:bg-gradient-to-br from-[#009e60]  to-[#00ff88] text-black dark:text-[#09090b] hover:scale-[1.03] active:scale-[0.97]"
+            href="mailto:mr.aashishpathak.official@gmail.com"
+            className="hidden xl:flex items-center gap-2 px-6 py-2.5 rounded-full text-[13px] font-bold transition-all bg-[#00ff88] dark:bg-gradient-to-br from-[#009e60]  to-[#00ff88] text-black dark:text-[#09090b] hover:scale-[1.03] active:scale-[0.97]"
           >
-            Hire Me
+            HIRE ME
             <ArrowUpRight size={14} strokeWidth={3} />
           </a>
 
@@ -139,8 +148,8 @@ export default function Header() {
             </a>
           ))}
           <div className="h-px bg-zinc-100 dark:bg-zinc-800 my-2" />
-          <a href="#contact" className="text-[#00ff88] font-bold">
-            Contact Us
+          <a href="/contact-us" className="text-[#00ff88] font-bold">
+            CONTACT US
           </a>
         </nav>
       </div>

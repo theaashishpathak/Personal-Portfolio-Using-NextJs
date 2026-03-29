@@ -1,4 +1,4 @@
-
+"use client";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -69,7 +69,7 @@ const SERVICES = [
   }
 ];
 
-export default function Services() {
+export default function ServicesCards() {
   return (
     <section
       id="services"

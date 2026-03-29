@@ -1,15 +1,12 @@
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+
 import "./globals.css";
-import { Playfair_Display } from "next/font/google";
+
 export const metadata = {
   title: "Aashish Pathak Portfolio",
   description: "Developer Portfolio"
 };
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-playfair"
-});
 
 export default function RootLayout({
   children
@@ -20,11 +17,15 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link
-          href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+          href="https://cdn.lineicons.com/5.1/line/lineicons.css"
           rel="stylesheet"
         />
       </head>
-      <body className={`${playfair.variable} font-sans`}>{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Header />
+        <main className="flex-grow">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }

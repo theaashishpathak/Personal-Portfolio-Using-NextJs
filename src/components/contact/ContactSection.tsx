@@ -14,7 +14,7 @@ import {
   CheckCircle2
 } from "lucide-react";
 
-export default function Contact() {
+export default function ContactSection() {
   const [formState, setFormState] = useState("idle"); // idle, sending, success
 
   const handleSubmit = (e: React.FormEvent) => {

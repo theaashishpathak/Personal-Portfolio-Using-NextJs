@@ -1,5 +1,4 @@
-
-
+"use client";
 import React from "react";
 import { Github, Linkedin, Twitter, ArrowUp, Zap } from "lucide-react";
 import Link from "next/link";

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -148,7 +150,7 @@ const CATEGORIES = [
   }
 ];
 
-export default function TechStack() {
+export default function Skills() {
   const [activeTab, setActiveTab] = useState(CATEGORIES[0].id);
 
   return (

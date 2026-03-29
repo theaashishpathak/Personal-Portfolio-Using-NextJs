@@ -1,5 +1,4 @@
-
-
+"use client";
 import React from "react";
 import { motion } from "framer-motion";
 import {
@@ -50,7 +49,7 @@ const ACHIEVEMENTS = [
   }
 ];
 
-export default function Achievements() {
+export default function AchievementsSection() {
   return (
     <section
       id="achievements"
