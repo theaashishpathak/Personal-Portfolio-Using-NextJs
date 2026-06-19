@@ -36,7 +36,7 @@ const EDUCATION_DATA = [
     id: "02",
     type: "INTERMEDIATE (CLASS XII)",
     title: "Senior Secondary Education",
-    specialization: "Stream: PCMB ",
+    specialization: "Stream: PCMB",
     year: "2019 — 2021",
     institute: "D.A.V Senior Secondary School",
     location: "New Delhi, India",
@@ -91,10 +91,10 @@ export default function EducationSection() {
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              className="text-6xl md:text-8xl font-black tracking-tighter dark:text-white text-zinc-900 leading-none"
+              className="text-5xl md:text-7xl font-black tracking-tighter dark:text-white text-zinc-900 leading-none"
             >
               Edu
-              <span className="animated-gradient-text bg-clip-text text-transparent italic">
+              <span className="animated-gradient-text bg-clip-text text-transparent">
                 cation
               </span>
             </motion.h2>
@@ -121,11 +121,6 @@ export default function EducationSection() {
                 whileHover={{ y: -10 }}
                 className="group relative h-full"
               >
-                {/* Giant Background Number */}
-                <span className="absolute -top-12 -left-4 text-8xl font-black text-zinc-100 dark:text-zinc-900/40 select-none z-0 transition-colors group-hover:text-[#00ff88]/10">
-                  {item.id}
-                </span>
-
                 {/* CARD COMPONENT */}
                 <div className="relative z-10 h-full flex flex-col bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-zinc-800 rounded-3xl p-8 transition-all duration-500 hover:border-[#00ff88]/30 hover:shadow-2xl hover:shadow-[#00ff88]/5">
                   {/* Status & Year */}
@@ -153,7 +148,7 @@ export default function EducationSection() {
                       {item.specialization}
                     </p>
 
-                    {/* Core Areas - NEW SECTION */}
+                    {/* Core Areas */}
                     <div className="mb-5">
                       <div className="flex flex-wrap gap-2 mb-4">
                         {item.coreAreas.map((area, i) => (
@@ -181,7 +176,7 @@ export default function EducationSection() {
                       </p>
                     </div>
 
-                    {/* IMPACT LINE - NEW SUBTLE ADDITION */}
+                    {/* IMPACT LINE */}
                     <div className="mb-4 p-3 rounded-xl bg-gradient-to-r from-[#00ff88]/5 to-transparent border-l-2 border-[#00ff88]">
                       <div className="flex items-start gap-2">
                         <ImpactIcon

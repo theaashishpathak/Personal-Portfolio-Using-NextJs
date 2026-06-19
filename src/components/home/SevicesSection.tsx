@@ -67,9 +67,9 @@ export default function ServicesSection() {
               System.Services
             </span>
           </motion.div>
-          <h2 className="text-6xl md:text-8xl font-black tracking-tighter dark:text-white text-zinc-900 leading-none">
+          <h2 className="text-5xl md:text-7xl font-black tracking-tighter dark:text-white text-zinc-900 leading-none">
             What I{" "}
-            <span className="animated-gradient-text bg-clip-text text-transparent italic">
+            <span className="animated-gradient-text bg-clip-text text-transparent ">
               Offer
             </span>
           </h2>

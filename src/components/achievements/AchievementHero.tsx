@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 export default function AchievementHero() {
   return (
-    <section className="relative  flex items-center justify-center px-4 pt-12 pb-12 overflow-hidden">
+    <section className="relative  flex items-center justify-center px-4 pt-12 pb-12 overflow-visible">
       {/* Animated Background */}
       <div className="absolute inset-0">
         <div className="absolute top-20 left-10 w-72 h-72 bg-[#00ff88]/20 rounded-full blur-3xl animate-pulse" />

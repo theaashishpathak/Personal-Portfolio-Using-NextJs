@@ -1,5 +1,5 @@
 import React from "react";
-import ServicesCards from "./ServicesCards";
+
 import ServicesHero from "./ServicesHero";
 import ServiceStats from "./ServicesStats";
 import ServicesGrid from "./ServicesGrid";
@@ -14,7 +14,6 @@ export default function ServicePage() {
       <ServiceStats />
       <ServicesGrid />
       <ProcessSection />
-
       <CTASection />
     </>
   );

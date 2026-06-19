@@ -12,8 +12,7 @@ import {
 
 export default function CTASection() {
   return (
-    <section className=" pt-20 px-4 relative overflow-hidden">
-    
+    <section className=" pb-20 pt-20 px-4 relative overflow-hidden">
       <div className="max-w-5xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -30,8 +29,8 @@ export default function CTASection() {
             </h2>
 
             <p className="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl mx-auto mb-8">
-              Let's discuss your project and create a solution that drives real
-              results
+              Let&apos;s discuss your project and create a solution that drives
+              real results
             </p>
 
             <div className="flex flex-wrap gap-4 justify-center mb-8">

@@ -1,123 +1,116 @@
 "use client";
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+
+import React from "react";
+import { motion } from "framer-motion";
 import {
   Code2,
   Smartphone,
   BarChart3,
   Globe,
-  CheckCircle2,
-  ArrowRight,
+  ArrowUpRight,
+  Sparkles,
   Clock,
   Shield,
-  Sparkles,
-  Zap,
-  ChevronRight
+  Cpu,
+  Terminal
 } from "lucide-react";
 
-const SERVICES = [
+interface Service {
+  id: number;
+  title: string;
+  subtitle: string;
+  desc: string;
+  icon: React.ReactNode;
+  tags: string[];
+  timeline: string;
+  color: string;
+  popular?: boolean;
+}
+
+const SERVICES: Service[] = [
   {
     id: 1,
     title: "Web Systems",
-    subtitle: "Enterprise-Grade Development",
-    desc: "Architecting high-performance React ecosystems that convert visitors into lifelong customers. Focused on speed, SEO, and scalability.",
-    icon: <Code2 size={24} />,
-    features: [
-      "Next.js 15 Architecture",
-      "Payload CMS / Sanity",
-      "Advanced GSAP Motion"
-    ],
-    pricing: { starter: "499", pro: "999" },
+    subtitle: "Enterprise-Grade Architecture",
+    desc: "High-performance React ecosystems engineered for speed, SEO, and global scalability.",
+    icon: <Code2 size={22} />,
+    tags: ["Next.js 15", "Payload CMS", "GSAP"],
     timeline: "14-21 Days",
-    color: "#00ff88",
-    gradient: "from-emerald-500/20 to-transparent"
+    color: "#00ff88"
   },
   {
     id: 2,
     title: "Mobile Apps",
     subtitle: "Native Cross-Platform",
-    desc: "Single codebase, uncompromising performance. We build iOS and Android applications using Flutter and React Native for rapid deployment.",
-    icon: <Smartphone size={24} />,
-    features: [
-      "Biometric Auth",
-      "Offline Synchronization",
-      "Push Notification Logic"
-    ],
-    pricing: { starter: "799", pro: "1499" },
+    desc: "Single codebase, uncompromising performance. iOS and Android via Flutter & React Native.",
+    icon: <Smartphone size={22} />,
+    tags: ["Flutter", "Firebase", "Native UX"],
     timeline: "30-45 Days",
     color: "#00e0ff",
-    gradient: "from-blue-500/20 to-transparent",
     popular: true
   },
   {
     id: 3,
     title: "Data Analytics",
     subtitle: "Intelligence & Insights",
-    desc: "Transforming messy data into strategic assets. Custom Power BI and SQL solutions that reveal growth opportunities in real-time.",
-    icon: <BarChart3 size={24} />,
-    features: [
-      "Predictive Modeling",
-      "Automated ETL Pipelines",
-      "Executive Dashboards"
-    ],
-    pricing: { starter: "299", pro: "599" },
+    desc: "Transforming complex data into strategic assets with custom Power BI & AI solutions.",
+    icon: <BarChart3 size={22} />,
+    tags: ["Predictive", "ETL", "BI"],
     timeline: "7-14 Days",
-    color: "#7000ff",
-    gradient: "from-purple-500/20 to-transparent"
+    color: "#7000ff"
   },
   {
     id: 4,
     title: "Custom CMS",
-    subtitle: "Headless Content Management",
-    desc: "Decoupled architecture for total creative freedom. Manage your content globally from a single, secure, and lightning-fast interface.",
-    icon: <Globe size={24} />,
-    features: [
-      "Headless WordPress",
-      "WooCommerce Engine",
-      "Security Hardening"
-    ],
-    pricing: { starter: "199", pro: "499" },
+    subtitle: "Headless Management",
+    desc: "Decoupled architecture for creative freedom. Secure, fast, and globally distributed.",
+    icon: <Globe size={22} />,
+    tags: ["Headless", "WooCommerce", "Hardened"],
     timeline: "10-14 Days",
-    color: "#ffb800",
-    gradient: "from-amber-500/20 to-transparent"
+    color: "#ffb800"
   }
 ];
 
-export default function ServicesGrid() {
+export default function PremiumServicesGrid() {
   return (
-    <section className="py-32 px-6 bg-[#030303] relative overflow-hidden">
-      {/* Cinematic Background */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-gradient-to-b from-[#00ff88]/5 to-transparent blur-[120px] pointer-events-none" />
+    <section className="py-24 px-6 bg-white dark:bg-[#030303] transition-colors relative overflow-hidden">
+      {/* Cinematic Grain Overlay */}
+      <div className="absolute inset-0 opacity-[0.02] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
 
-      <div className="max-w-7xl mx-auto">
-        {/* Premium Header */}
-        <div className="relative z-10 mb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="flex flex-col items-center text-center"
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-8">
-              <Sparkles size={12} className="text-[#00ff88]" />
-              <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-zinc-400">
-                Our Expertise
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Header Section */}
+        <div className="flex flex-col md:flex-row items-end justify-between mb-20 gap-6">
+          <div className="flex-1">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              className="flex items-center gap-2 mb-4 bg-[#00ff88]/5 border border-[#00ff88]/10 w-fit px-4 py-1.5 rounded-full"
+            >
+              <Terminal size={14} className="text-[#00ff88]" />
+              <span className="font-mono text-[10px] font-black uppercase tracking-[0.4em] text-zinc-500">
+                Impactful.Development
               </span>
-            </div>
-            <h2 className="text-5xl md:text-7xl font-bold tracking-tighter text-white mb-8">
-              Premium{" "}
-              <span className="text-zinc-500 italic font-light">Digital</span>{" "}
-              Services
-            </h2>
-            <p className="text-zinc-500 max-w-2xl text-lg leading-relaxed">
-              We don't just build features; we engineer business outcomes
-              through meticulous design and cutting-edge technical stacks.
+            </motion.div>
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              className="text-5xl md:text-7xl font-black tracking-tighter dark:text-white text-zinc-900 leading-none"
+            >
+              Execptional{" "}
+              <span className="animated-gradient-text bg-clip-text text-transparent  ">
+                Craft
+              </span>
+            </motion.h2>
+          </div>
+          <div className="hidden lg:block text-right">
+            <p className="text-zinc-400 font-mono text-xs uppercase tracking-widest max-w-[200px]">
+              I deliver technical precision.
             </p>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid lg:grid-cols-2 gap-12">
+        {/* Compact Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {SERVICES.map((service, index) => (
             <ServiceCard key={service.id} service={service} index={index} />
           ))}
@@ -127,137 +120,95 @@ export default function ServicesGrid() {
   );
 }
 
-function ServiceCard({ service, index }: { service: any; index: number }) {
-  const [activeTier, setActiveTier] = useState<"starter" | "pro">("pro");
-
+function ServiceCard({ service, index }: { service: Service; index: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1 }}
       viewport={{ once: true }}
       className="group relative"
     >
-      {/* Background Glow */}
+      {/* Border Glow Effect */}
       <div
-        className={`absolute -inset-1 bg-gradient-to-br ${service.gradient} rounded-[2.5rem] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700`}
+        className="absolute inset-0 rounded-[2rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-xl pointer-events-none"
+        style={{
+          background: `radial-gradient(circle at 50% 50%, ${service.color}15, transparent)`
+        }}
       />
 
-      <div className="relative bg-zinc-900/40 backdrop-blur-3xl border border-white/10 rounded-[2rem] overflow-hidden flex flex-col h-full">
-        {/* Top Section */}
-        <div className="p-10 flex-1">
-          <div className="flex justify-between items-start mb-12">
+      <div className="relative h-full bg-zinc-50/50 dark:bg-[#080808] border border-zinc-200 dark:border-white/[0.05] rounded-[2rem] overflow-hidden transition-all duration-500 group-hover:border-white/20 group-hover:translate-y-[-4px]">
+        <div className="p-8">
+          {/* Top Row */}
+          <div className="flex justify-between items-start mb-8">
             <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center border border-white/10 bg-white/5 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
+              className="w-12 h-12 rounded-2xl flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-white/5 shadow-sm group-hover:scale-110 transition-transform duration-500"
               style={{ color: service.color }}
             >
               {service.icon}
             </div>
-            {service.popular && (
-              <span className="px-3 py-1 rounded-full bg-[#00ff88] text-black text-[9px] font-black uppercase tracking-widest shadow-[0_0_20px_rgba(0,255,136,0.3)]">
-                Most Popular
-              </span>
-            )}
+
+            <div className="flex flex-col items-end gap-2">
+              {service.popular && (
+                <span className="px-2.5 py-1 rounded-full bg-[#00ff88]/10 text-[#00ff88] text-[9px] font-bold uppercase tracking-widest border border-[#00ff88]/20">
+                  Core Service
+                </span>
+              )}
+              <div className="flex gap-1.5">
+                {service.tags.map((tag: string, i: number) => (
+                  <span
+                    key={i}
+                    className="text-[9px] font-mono text-zinc-400 dark:text-zinc-500 bg-zinc-200/50 dark:bg-white/5 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/5"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="space-y-4 mb-10">
-            <h3 className="text-3xl font-bold text-white tracking-tight leading-none">
+          {/* Content Row */}
+          <div className="mb-8">
+            <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2 tracking-tight">
               {service.title}
             </h3>
-            <p className="text-[#00ff88] font-mono text-[10px] uppercase tracking-[0.2em] font-bold">
+            <p className="text-[#00ff88] text-[9px] font-mono font-bold uppercase tracking-[0.2em] mb-3">
               {service.subtitle}
             </p>
-            <p className="text-zinc-400 leading-relaxed text-sm max-w-sm">
+            <p className="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-[90%]">
               {service.desc}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {service.features.map((f: string, i: number) => (
-              <div key={i} className="flex items-center gap-3 group/item">
-                <div className="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center transition-colors group-hover/item:bg-[#00ff88]/20">
-                  <CheckCircle2
-                    size={10}
-                    className="text-zinc-600 group-hover/item:text-[#00ff88]"
-                  />
-                </div>
-                <span className="text-xs text-zinc-500 group-hover/item:text-zinc-300 transition-colors font-medium">
-                  {f}
+          {/* Footer Row (Slim) */}
+          <div className="pt-6 border-t border-zinc-200 dark:border-white/5 flex items-center justify-between">
+            <div className="flex items-center gap-6">
+              <div className="flex items-center gap-2">
+                <Clock size={12} className="text-zinc-400" />
+                <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
+                  {service.timeline}
                 </span>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Dynamic Pricing / CTA Section */}
-        <div className="p-2 border-t border-white/5 bg-white/[0.02]">
-          <div className="bg-zinc-950/50 rounded-[1.5rem] p-8 flex flex-col md:flex-row md:items-center justify-between gap-8">
-            <div className="space-y-4">
-              {/* Tier Switcher */}
-              <div className="flex bg-black/40 p-1 rounded-xl w-fit border border-white/5">
-                <button
-                  onClick={() => setActiveTier("starter")}
-                  className={`px-4 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${
-                    activeTier === "starter"
-                      ? "bg-zinc-800 text-white shadow-xl"
-                      : "text-zinc-600 hover:text-zinc-400"
-                  }`}
-                >
-                  Starter
-                </button>
-                <button
-                  onClick={() => setActiveTier("pro")}
-                  className={`px-4 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${
-                    activeTier === "pro"
-                      ? "bg-zinc-800 text-white shadow-xl"
-                      : "text-zinc-600 hover:text-zinc-400"
-                  }`}
-                >
-                  Professional
-                </button>
-              </div>
-
-              <div className="flex items-baseline gap-2">
-                <span className="text-zinc-500 text-sm">$</span>
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={activeTier}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="text-4xl font-bold text-white tracking-tighter"
-                  >
-                    {service.pricing[activeTier]}
-                  </motion.span>
-                </AnimatePresence>
-                <span className="text-zinc-600 text-[10px] font-bold uppercase tracking-widest">
-                  Base Price
+              <div className="hidden sm:flex items-center gap-2">
+                <Shield size={12} className="text-zinc-400" />
+                <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
+                  SLA Guaranteed
                 </span>
               </div>
             </div>
 
-            <div className="flex flex-col items-end gap-4">
-              <div className="flex items-center gap-6 text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
-                <div className="flex items-center gap-2">
-                  <Clock size={12} className="text-zinc-700" />
-                  <span>{service.timeline}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Shield size={12} className="text-zinc-700" />
-                  <span>Post-Support</span>
-                </div>
-              </div>
-
-              <button className="w-full md:w-auto px-8 py-4 rounded-xl bg-white text-black text-xs font-black uppercase tracking-widest hover:bg-[#00ff88] transition-all flex items-center justify-center gap-3 group/btn shadow-[0_10px_30px_rgba(255,255,255,0.05)]">
-                Start Project
-                <ChevronRight
-                  size={14}
-                  className="group-hover/btn:translate-x-1 transition-transform"
-                />
-              </button>
-            </div>
+            <motion.button
+              whileHover={{ x: 5 }}
+              className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-zinc-900 dark:text-white"
+            >
+              Consult
+              <ArrowUpRight size={16} style={{ color: service.color }} />
+            </motion.button>
           </div>
         </div>
+
+        {/* Subtle Bottom Loading Bar Decoration */}
+        <div className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-transparent via-zinc-400/20 to-transparent w-full opacity-0 group-hover:opacity-100 transition-opacity" />
       </div>
     </motion.div>
   );

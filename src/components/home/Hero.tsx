@@ -76,9 +76,9 @@ export default function Hero() {
             </motion.h1>
 
             <p className="border-l-4 mt-8 text-lg text-zinc-500 dark:text-zinc-400 max-w-md leading-relaxed border-[#00ff88] pl-4 italic">
-              "Software Developer focused on WordPress and modern web
+              Software Developer focused on WordPress and modern web
               technologies, delivering fast, scalable, and production-ready
-              websites."
+              websites.
             </p>
 
             <div className="flex flex-wrap gap-4 mt-10">

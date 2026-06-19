@@ -10,7 +10,8 @@ import {
   Globe,
   Code,
   MessageCircle,
-  ArrowRight
+  ArrowRight,
+  Terminal
 } from "lucide-react";
 
 const FAQS = [
@@ -46,33 +47,34 @@ const FAQS = [
   }
 ];
 
-export default function FAQSection() {
+export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section className="py-20 px-4 relative">
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/20 mb-4">
-            <HelpCircle size={16} className="text-[#00ff88]" />
-            <span className="text-sm font-mono text-[#00ff88]">FAQ</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black tracking-tighter mb-4">
-            Frequently Asked{" "}
-            <span className="bg-gradient-to-r from-[#009e60] via-[#00ff88] to-[#00e0ff] bg-clip-text text-transparent">
-              Questions
+        <div className="text-center mb-24">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            className="inline-flex items-center gap-2 mb-4 bg-[#00ff88]/5 border border-[#00ff88]/10 w-fit px-4 py-1.5 rounded-full"
+          >
+            <Terminal size={14} className="text-[#00ff88]" />
+            <span className="font-mono text-[10px] font-black uppercase tracking-[0.4em] text-zinc-500">
+              SYSTEM.Questions
             </span>
-          </h2>
-          <p className="text-zinc-600 dark:text-zinc-400">
-            Everything you need to know before reaching out
-          </p>
-        </motion.div>
-
+          </motion.div>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="text-5xl md:text-7xl font-black tracking-tighter dark:text-white text-zinc-900"
+          >
+            <span className="animated-gradient-text text-transparent">
+              Have Questions?
+            </span>
+          </motion.h2>
+        </div>
         {/* FAQ Accordion */}
         <div className="space-y-4">
           {FAQS.map((faq, index) => (
@@ -127,26 +129,6 @@ export default function FAQSection() {
             </motion.div>
           ))}
         </div>
-
-        {/* Still Have Questions */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          className="mt-12 text-center p-8 rounded-2xl bg-gradient-to-r from-[#00ff88]/10 to-[#00e0ff]/10 border border-[#00ff88]/20"
-        >
-          <h3 className="text-xl font-bold dark:text-white mb-2">
-            Still have questions?
-          </h3>
-          <p className="text-zinc-600 dark:text-zinc-400 mb-4">
-            I'm here to help! Feel free to reach out anytime.
-          </p>
-          <a
-            href="#"
-            className="inline-flex items-center gap-2 text-[#00ff88] font-semibold hover:gap-3 transition-all"
-          >
-            Send me a message <ArrowRight size={16} />
-          </a>
-        </motion.div>
       </div>
     </section>
   );

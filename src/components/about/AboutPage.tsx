@@ -1,9 +1,9 @@
 import React from "react";
 import AboutHero from "./AboutHero";
-import Skills from "./Skills";
 import EducationSection from "./EducationSection";
 import Experience from "./Experience";
 import SkillsSection from "./SkillsSection";
+import FAQ from "./FAQ";
 
 export default function AboutPage() {
   return (
@@ -13,6 +13,7 @@ export default function AboutPage() {
       <SkillsSection />
       {/* <Skills /> */}
       <EducationSection />
+      <FAQ/>
     </>
   );
 }

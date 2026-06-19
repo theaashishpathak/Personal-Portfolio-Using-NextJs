@@ -2,19 +2,14 @@
 import React from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
-  Github,
-  Linkedin,
-  Mail,
-  ArrowRight,
+ 
   Code2,
-  Sparkles,
-  Award,
-  Briefcase,
+
   Download,
   ExternalLink,
   Cpu
 } from "lucide-react";
-import Image from "next/image";
+
 
 export default function AboutHero() {
   const [isHovered, setIsHovered] = React.useState(false);
@@ -61,7 +56,7 @@ export default function AboutHero() {
               className="space-y-4"
             >
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-tight">
-                Hi, I'm{" "}
+                Hi, I&apos;m{" "}
                 <span className="bg-gradient-to-r from-[#009e60] via-[#00ff88] to-[#00e0ff] bg-clip-text text-transparent">
                   Aashish
                 </span>
@@ -83,59 +78,11 @@ export default function AboutHero() {
                 design with robust functionality. Specializing in modern web
                 technologies and cloud architecture.
               </p>
-              <p className="border-l-4 border-[#00ff88] pl-4 italic">
-                "Writing clean, maintainable code isn't just my job — it's my
-                passion."
+              <p className="border-l-4  dark:text-white border-[#00ff88] rounded-lg pl-4 italic">
+                Writing clean, maintainable code isn&apos;t just my job —
+                it&apos;s my passion.
               </p>
             </motion.div>
-
-            {/* Stats with Icons */}
-            {/* <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="grid grid-cols-3 gap-4"
-            >
-              {[
-                {
-                  icon: Code2,
-                  value: "50+",
-                  label: "Projects",
-                  color: "#00ff88"
-                },
-                {
-                  icon: Briefcase,
-                  value: "5+",
-                  label: "Years Exp",
-                  color: "#00e0ff"
-                },
-                {
-                  icon: Award,
-                  value: "20+",
-                  label: "Clients",
-                  color: "#7000ff"
-                }
-              ].map((stat, i) => (
-                <motion.div
-                  key={i}
-                  whileHover={{ scale: 1.05, y: -5 }}
-                  className="relative group"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#00ff88]/10 to-[#00e0ff]/10 rounded-2xl blur-xl group-hover:blur-2xl transition-all" />
-                  <div className="relative p-5 rounded-2xl bg-white/50 dark:bg-[#09090b]/50 backdrop-blur-sm border border-zinc-200 dark:border-white/10 text-center">
-                    <stat.icon
-                      size={24}
-                      className="mx-auto mb-2"
-                      style={{ color: stat.color }}
-                    />
-                    <div className="text-3xl font-black dark:text-white">
-                      {stat.value}
-                    </div>
-                    <div className="text-xs text-zinc-500">{stat.label}</div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div> */}
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4 mt-10">
@@ -169,7 +116,7 @@ export default function AboutHero() {
             >
               <div className="w-full h-full rounded-xl overflow-hidden bg-zinc-200 dark:bg-zinc-800">
                 <img
-                  src="/vector image.jpg"
+                  src="/me.png"
                   alt="Aashish Pathak"
                   className="w-full h-full object-cover transition-all duration-700"
                 />
@@ -177,7 +124,7 @@ export default function AboutHero() {
 
               {/* FLOATING INSIGHT CARDS */}
               {/* Card 1: Skill */}
-              <motion.div
+              {/* <motion.div
                 className="absolute -top-8 -right-10 p-4 rounded-2xl bg-white dark:bg-[#111] border border-zinc-200 dark:border-zinc-800 shadow-xl animate-float z-[60]"
                 style={{ animationDelay: "1s" }}
               >
@@ -194,10 +141,10 @@ export default function AboutHero() {
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </motion.div> */}
 
               {/* Card 2: Status */}
-              <motion.div
+              {/* <motion.div
                 className="absolute -bottom-6 -left-10 p-4 rounded-2xl bg-white dark:bg-[#111] border border-zinc-200 dark:border-zinc-800 shadow-xl animate-float z-[60]"
                 style={{ animationDelay: "0s" }}
               >
@@ -214,7 +161,7 @@ export default function AboutHero() {
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </motion.div> */}
             </motion.div>
           </div>
         </div>

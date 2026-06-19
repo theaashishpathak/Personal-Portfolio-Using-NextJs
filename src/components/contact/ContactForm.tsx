@@ -1,234 +1,255 @@
-// app/contact/ContactForm.tsx
 "use client";
+
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Send,
-  User,
-  Mail as MailIcon,
-  MessageSquare,
-  CheckCircle2,
-  AlertCircle,
+  Mail,
+  Linkedin,
+  Github,
+  Globe,
+  ArrowUpRight,
   Loader2,
-  Sparkles,
-  ArrowRight
+  CheckCircle2,
+  Sparkles
 } from "lucide-react";
 
-export default function ContactForm() {
-  const [formState, setFormState] = useState<
-    "idle" | "sending" | "success" | "error"
-  >("idle");
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: ""
-  });
+export default function ModernContact() {
+  const [formState, setFormState] = useState<"idle" | "sending" | "success">(
+    "idle"
+  );
 
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormState("sending");
-
-    // Simulate API call
-    setTimeout(() => {
-      setFormState("success");
-      setFormData({ name: "", email: "", subject: "", message: "" });
-      setTimeout(() => setFormState("idle"), 3000);
-    }, 2000);
+    setTimeout(() => setFormState("success"), 2000);
   };
 
   return (
-    <section className="py-20 px-4 relative bg-gradient-to-b from-transparent via-[#00ff88]/5 to-transparent">
-      <div className="max-w-5xl mx-auto">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/20 mb-4">
-            <MessageSquare size={16} className="text-[#00ff88]" />
-            <span className="text-sm font-mono text-[#00ff88]">
-              Send a Message
-            </span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black tracking-tighter mb-4">
-            Let's Work{" "}
-            <span className="bg-gradient-to-r from-[#009e60] via-[#00ff88] to-[#00e0ff] bg-clip-text text-transparent">
-              Together
-            </span>
-          </h2>
-          <p className="text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
-            Fill out the form below and I'll get back to you within 24 hours
-          </p>
-        </motion.div>
+    <section className="py-24 px-6 bg-white dark:bg-[#030303] relative overflow-hidden">
+      {/* Cinematic Background */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#00ff88]/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#00e0ff]/5 blur-[120px] rounded-full pointer-events-none" />
 
-        {/* Form Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          className="relative"
-        >
-          {/* Animated Border */}
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#00ff88] via-[#00e0ff] to-[#00ff88] rounded-3xl blur-xl opacity-30" />
-
-          <div className="relative bg-white dark:bg-[#09090b] rounded-3xl border border-zinc-200 dark:border-white/10 p-8 md:p-12">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Name & Email Row */}
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-2">
-                    <User size={14} />
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    placeholder="John Doe"
-                    className="w-full px-5 py-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 focus:border-[#00ff88] focus:outline-none transition-all"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-2">
-                    <MailIcon size={14} />
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    placeholder="john@example.com"
-                    className="w-full px-5 py-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 focus:border-[#00ff88] focus:outline-none transition-all"
-                  />
-                </div>
-              </div>
-
-              {/* Subject */}
-              <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-zinc-500">
-                  Subject
-                </label>
-                <select
-                  title="Subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-5 py-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 focus:border-[#00ff88] focus:outline-none transition-all cursor-pointer"
+      <div className="max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+          {/* LEFT SIDE: CONTEXT & INFO */}
+          <div className="relative">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              className="space-y-8"
+            >
+              <div>
+                <motion.h2
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  className="text-5xl md:text-7xl font-black tracking-tighter dark:text-white text-zinc-900 leading-none"
                 >
-                  <option value="">Select a subject</option>
-                  <option value="project">Project Inquiry</option>
-                  <option value="collaboration">
-                    Collaboration Opportunity
-                  </option>
-                  <option value="support">Technical Support</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-
-              {/* Message */}
-              <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-2">
-                  <MessageSquare size={14} />
-                  Your Message
-                </label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={6}
-                  placeholder="Tell me about your project, ideas, or questions..."
-                  className="w-full px-5 py-4 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 focus:border-[#00ff88] focus:outline-none transition-all resize-none"
-                />
-              </div>
-
-              {/* Submit Button */}
-              <AnimatePresence mode="wait">
-                <motion.button
-                  key={formState}
-                  type="submit"
-                  disabled={formState !== "idle"}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  className="relative w-full group overflow-hidden"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#009e60] to-[#00ff88] rounded-2xl" />
-                  <div className="relative px-8 py-4 rounded-2xl bg-gradient-to-r from-[#009e60] to-[#00ff88] text-black font-bold transition-all group-hover:scale-[1.02]">
-                    <div className="flex items-center justify-center gap-3">
-                      {formState === "idle" && (
-                        <>
-                          <Send size={18} />
-                          <span>Send Message</span>
-                          <Sparkles
-                            size={16}
-                            className="opacity-0 group-hover:opacity-100 transition-opacity"
-                          />
-                        </>
-                      )}
-                      {formState === "sending" && (
-                        <>
-                          <Loader2 size={18} className="animate-spin" />
-                          <span>Sending...</span>
-                        </>
-                      )}
-                      {formState === "success" && (
-                        <>
-                          <CheckCircle2 size={18} />
-                          <span>Message Sent Successfully!</span>
-                        </>
-                      )}
-                      {formState === "error" && (
-                        <>
-                          <AlertCircle size={18} />
-                          <span>Error. Please try again.</span>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                </motion.button>
-              </AnimatePresence>
-
-              {/* Trust Badge */}
-              <div className="text-center pt-4">
-                <p className="text-xs text-zinc-500">
-                  I respect your privacy. Your information is safe with me.
+                  Let&apos;s{" "}
+                  <span className="animated-gradient-text bg-clip-text text-transparent italic ">
+                    Connect
+                  </span>
+                </motion.h2>
+                <p className="mt-3 text-zinc-500 dark:text-zinc-400 max-w-md text-lg leading-relaxed">
+                  Whether you have a specific project in mind or just want to
+                  explore possibilities, I&apos;m here to help.
                 </p>
               </div>
-            </form>
-          </div>
-        </motion.div>
 
-        {/* Office Hours Note */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          className="mt-8 text-center"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-100 dark:bg-zinc-800/50">
-            <span className="text-xs">📅</span>
-            <span className="text-xs text-zinc-600 dark:text-zinc-400">
-              Response within 24 hours | Available for remote work worldwide
-            </span>
+              {/* Contact Channels */}
+              <div className="space-y-4">
+                {[
+                  {
+                    label: "Email",
+                    value: "mr.aashishpathak.official@gmail.com",
+                    icon: <Mail size={18} />
+                  },
+                  {
+                    label: "LinkedIn",
+                    value: "in/aashish-pathak",
+                    icon: <Linkedin size={18} />
+                  },
+                  {
+                    label: "Availability",
+                    value: "Open for Projects",
+                    icon: <Sparkles size={18} />
+                  }
+                ].map((item, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center gap-4 group cursor-pointer"
+                  >
+                    <div className="p-3 rounded-full bg-zinc-100 dark:bg-white/5 text-zinc-400 group-hover:text-[#00ff88] transition-colors">
+                      {item.icon}
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-400 font-bold">
+                        {item.label}
+                      </p>
+                      <p className="text-zinc-900 dark:text-zinc-200 font-medium">
+                        {item.value}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Social Link Strip */}
+              <div className="flex gap-4 pt-8">
+                {[
+                  <Github key="gh" />,
+                  <Linkedin key="li" />,
+                  <Globe key="gl" />
+                ].map((icon, i) => (
+                  <motion.div
+                    key={i}
+                    whileHover={{ y: -3 }}
+                    className="w-10 h-10 rounded-full border border-zinc-200 dark:border-white/10 flex items-center justify-center text-zinc-400 hover:border-[#00ff88] hover:text-[#00ff88] transition-all cursor-pointer"
+                  >
+                    {icon}
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
           </div>
-        </motion.div>
+
+          {/* RIGHT SIDE: THE FORM */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="relative"
+          >
+            {/* Form Container */}
+            <div className="bg-zinc-50/50 dark:bg-[#080808] border border-zinc-200 dark:border-white/[0.05] rounded-[2.5rem] p-8 md:p-12 backdrop-blur-xl">
+              <form onSubmit={handleSubmit} className="space-y-10">
+                {/* Modern Inputs with Floating Labels */}
+                <div className="grid md:grid-cols-2 gap-10">
+                  <div className="relative group">
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      className="peer w-full bg-transparent border-b border-zinc-300 dark:border-zinc-800 py-2 focus:outline-none focus:border-[#00ff88] transition-colors text-zinc-900 dark:text-white"
+                      placeholder="Full Name"
+                    />
+                    <label
+                      htmlFor="contact-name"
+                      className="absolute left-0 top-2 text-zinc-400 text-sm transition-all peer-focus:-top-4 peer-focus:text-[10px] peer-focus:uppercase peer-focus:tracking-widest peer-focus:text-[#00ff88] peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-[10px]"
+                    >
+                      Full Name
+                    </label>
+                  </div>
+                  <div className="relative group">
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      className="peer w-full bg-transparent border-b border-zinc-300 dark:border-zinc-800 py-2 focus:outline-none focus:border-[#00ff88] transition-colors text-zinc-900 dark:text-white"
+                      placeholder="Email Address"
+                    />
+                    <label
+                      htmlFor="contact-email"
+                      className="absolute left-0 top-2 text-zinc-400 text-sm transition-all peer-focus:-top-4 peer-focus:text-[10px] peer-focus:uppercase peer-focus:tracking-widest peer-focus:text-[#00ff88] peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-[10px]"
+                    >
+                      Email Address
+                    </label>
+                  </div>
+                </div>
+
+                <div className="relative group">
+                  <label htmlFor="contact-service" className="sr-only">
+                    Select Service Type
+                  </label>
+                  <select
+                    id="contact-service"
+                    className="peer w-full bg-transparent border-b border-zinc-300 dark:border-zinc-800 py-2 focus:outline-none focus:border-[#00ff88] transition-colors text-zinc-400 appearance-none"
+                  >
+                    <option value="">Select Service Type</option>
+                    <option value="web">Web Development</option>
+                    <option value="mobile">Mobile Application</option>
+                    <option value="data">Data Intelligence</option>
+                  </select>
+                  <div className="absolute right-0 top-3 pointer-events-none">
+                    <ArrowUpRight size={14} className="text-zinc-500" />
+                  </div>
+                </div>
+
+                <div className="relative group">
+                  <textarea
+                    id="contact-brief"
+                    rows={4}
+                    required
+                    className="peer w-full bg-transparent border-b border-zinc-300 dark:border-zinc-800 py-2 focus:outline-none focus:border-[#00ff88] transition-colors text-zinc-900 dark:text-white resize-none"
+                    placeholder="Project Brief"
+                  />
+                  <label
+                    htmlFor="contact-brief"
+                    className="absolute left-0 top-2 text-zinc-400 text-sm transition-all peer-focus:-top-4 peer-focus:text-[10px] peer-focus:uppercase peer-focus:tracking-widest peer-focus:text-[#00ff88] peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-[10px]"
+                  >
+                    Project Brief
+                  </label>
+                </div>
+
+                {/* Submit Button */}
+                <button
+                  disabled={formState !== "idle"}
+                  className="relative w-full py-5 bg-zinc-900 dark:bg-white text-white dark:text-black rounded-2xl font-black uppercase tracking-[0.3em] text-xs overflow-hidden group transition-all active:scale-95"
+                >
+                  <AnimatePresence mode="wait">
+                    {formState === "idle" && (
+                      <motion.div
+                        key="idle"
+                        className="flex items-center justify-center gap-2"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                      >
+                        Initialize Message <Send size={14} />
+                      </motion.div>
+                    )}
+                    {formState === "sending" && (
+                      <motion.div
+                        key="sending"
+                        className="flex items-center justify-center gap-2"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                      >
+                        <Loader2 size={16} className="animate-spin" />{" "}
+                        Transmitting...
+                      </motion.div>
+                    )}
+                    {formState === "success" && (
+                      <motion.div
+                        key="success"
+                        className="flex items-center justify-center gap-2 text-[#00ff88]"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                      >
+                        <CheckCircle2 size={16} /> Connection Established
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </button>
+              </form>
+
+              {/* Status Bar */}
+              <div className="mt-8 flex items-center justify-between opacity-40">
+                <div className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#00ff88] animate-pulse" />
+                  <span className="text-[8px] font-mono font-bold uppercase tracking-widest text-zinc-400">
+                    System_Online
+                  </span>
+                </div>
+                <span className="text-[8px] font-mono font-bold uppercase tracking-widest text-zinc-400">
+                  Secure_Encryption_AES256
+                </span>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
