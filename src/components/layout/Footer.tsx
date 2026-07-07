@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Github, Linkedin, Twitter, ArrowUp, Zap, Mail } from "lucide-react";
+import { Github, Linkedin, Twitter, ArrowUp, Zap, Mail, X } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -13,17 +13,17 @@ const SOCIALS = [
   {
     icon: <Linkedin size={19} />,
     label: "LinkedIn",
-    href: "https://linkedin.com/in/your-handle"
+    href: "https://linkedin.com/in/aashish-pathak"
   },
   {
-    icon: <Twitter size={19} />,
+    icon: <X size={19} />,
     label: "X",
-    href: "https://x.com/your-handle"
+    href: "https://x.com/"
   },
   {
     icon: <Mail size={19} />,
     label: "Email",
-    href: "mailto:hello@aashishpathak.dev"
+    href: "mailto:mr.aashishpathak.official@gmail.com"
   }
 ];
 
@@ -78,17 +78,13 @@ export default function Footer() {
                 Available for work
               </span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-black dark:text-white text-zinc-900 tracking-tighter mb-4">
+            <h2 className="text-3xl md:text-4xl font-black dark:text-white text-zinc-900 tracking-tighter ">
               Aashish{" "}
-              <span className="bg-gradient-to-r from-emerald-500 via-emerald-400 to-cyan-400 dark:from-[#00ff88] dark:via-emerald-300 dark:to-cyan-300 bg-clip-text text-transparent italic">
+              <span className="bg-gradient-to-r from-emerald-500 via-emerald-400 to-cyan-400 dark:from-[#00ff88] dark:via-emerald-300 dark:to-cyan-300 bg-clip-text text-transparent">
                 Pathak
               </span>
             </h2>
-            <p className="text-zinc-500 dark:text-zinc-400 max-w-sm text-sm font-medium leading-relaxed">
-              Crafting high-performance digital solutions at the intersection of
-              Engineering and Intelligence. Available for worldwide
-              collaboration.
-            </p>
+           
           </div>
 
           <div className="flex flex-wrap gap-3">
@@ -123,19 +119,18 @@ export default function Footer() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 px-6 py-6">
             {[
-              { label: "Status", value: "Available", live: true },
+              { label: "Status", value: "Online", live: true },
               { label: "Region", value: "Noida, IN" },
               { label: "Local Time", value: istTime || "—", mono: true },
-              { label: "Stack", value: "Next.js / ML" }
+              { label: "Stack", value: "Next.js / React Js / WordPress" }
             ].map((stat, i) => (
               <div key={i}>
                 <p className="text-[10px] font-black uppercase tracking-widest text-zinc-400 dark:text-zinc-600 mb-1.5">
                   {stat.label}
                 </p>
                 <p
-                  className={`text-sm font-bold dark:text-white text-zinc-900 flex items-center gap-2 ${
-                    stat.mono ? "font-mono tabular-nums" : ""
-                  }`}
+                  className={`text-sm font-bold dark:text-white text-zinc-900 flex items-center gap-2 ${stat.mono ? "font-mono tabular-nums" : ""
+                    }`}
                 >
                   {stat.live && (
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-[#00ff88]" />
@@ -149,10 +144,25 @@ export default function Footer() {
 
         {/* BOTTOM ROW */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 pt-2">
-          <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-600 font-mono text-[10px] uppercase tracking-widest order-2 md:order-1">
+          <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-600 font-mono text-[10px] uppercase tracking-widest order-3 md:order-2">
             <Zap size={13} className="text-emerald-600 dark:text-[#00ff88]" />
-            Built with Next.js &amp; Framer Motion
+            Built with
+            <motion.span
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="text-red-500 inline-block"
+            >
+              ❤
+            </motion.span>
+            by
+            <Github size={13} className="text-zinc-400 dark:text-zinc-500" />
+            <span className="text-zinc-700 dark:text-zinc-300 font-bold">theaashishpathak</span>
           </div>
+
 
           <p className="text-zinc-500 dark:text-zinc-600 font-mono text-[10px] uppercase tracking-widest order-3 md:order-2">
             © {year} Aashish Pathak. All rights reserved.

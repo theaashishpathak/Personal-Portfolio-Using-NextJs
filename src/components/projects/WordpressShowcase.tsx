@@ -28,6 +28,441 @@ interface Project {
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
+// const WORDPRESS_PROJECTS: Project[] = [
+//   {
+//     id: 1,
+//     name: "VAI Media",
+//     domain: "vai.media",
+//     category: "Media & Publishing",
+//     description:
+//       "High-performance media website with optimised loading speeds and custom theme development.",
+//     features: ["Custom Theme", "Speed Optimised", "SEO Ready"],
+//     metrics: { speed: "92", satisfaction: "100", traffic: "+45%" },
+//     accent: "#10b981",
+//     headerBg: "linear-gradient(135deg,#064e3b 0%,#059669 55%,#34d399 100%)"
+//   },
+//   {
+//     id: 2,
+//     name: "Wall St Funding",
+//     domain: "wallstfunding.com",
+//     category: "Financial Services",
+//     description:
+//       "Secure financial services website with investment portfolio management and client portals.",
+//     features: ["SSL Security", "Client Portal", "Management"],
+//     metrics: { speed: "88", satisfaction: "100", traffic: "+30%" },
+//     accent: "#eab308",
+//     headerBg: "linear-gradient(135deg,#422006 0%,#a16207 55%,#facc15 100%)"
+//   },
+//   {
+//     id: 3,
+//     name: "Media Cohesion",
+//     domain: "mediacohesion.com",
+//     category: "Marketing Agency",
+//     description:
+//       "Dynamic marketing agency website with campaign tracking and deep analytics integration.",
+//     features: ["Analytics", "Lead Gen", "CRM Sync"],
+//     metrics: { speed: "91", satisfaction: "95", traffic: "+60%" },
+//     accent: "#f97316",
+//     headerBg: "linear-gradient(135deg,#431407 0%,#c2410c 55%,#fb923c 100%)"
+//   },
+//   {
+//     id: 4,
+//     name: "Kayenn Consulting",
+//     domain: "kayennconsulting.com",
+//     category: "Business Consulting",
+//     description:
+//       "Professional consulting website with high-converting lead generation and service showcases.",
+//     features: ["Lead Forms", "Service Catalog", "Automation"],
+//     metrics: { speed: "94", satisfaction: "100", traffic: "+25%" },
+//     accent: "#6366f1",
+//     headerBg: "linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#818cf8 100%)"
+//   },
+//   {
+//     id: 5,
+//     name: "Intune Instruments",
+//     domain: "intuneinstruments.com",
+//     category: "Medical Equipment",
+//     description:
+//       "Medical equipment catalog with RFQ system and comprehensive technical documentation.",
+//     features: ["Product Catalog", "RFQ System", "Dealer Portal"],
+//     metrics: { speed: "87", satisfaction: "100", traffic: "+35%" },
+//     accent: "#06b6d4",
+//     headerBg: "linear-gradient(135deg,#083344 0%,#0e7490 55%,#22d3ee 100%)"
+//   },
+//   {
+//     id: 6,
+//     name: "Projectity",
+//     domain: "projectity.com",
+//     category: "Project Management",
+//     description:
+//       "Custom WordPress development and business workflow solutions for streamlined team operations.",
+//     features: ["WordPress", "Custom UI", "Optimisation"],
+//     metrics: { speed: "92", satisfaction: "100", traffic: "+40%" },
+//     accent: "#3b82f6",
+//     headerBg: "linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#60a5fa 100%)"
+//   },
+//   {
+//     id: 7,
+//     name: "FIFM India",
+//     domain: "blog.fifmandirac.com",
+//     category: "Blog",
+//     description:
+//       "High-reach content publishing platform built on WordPress with an SEO-first architecture.",
+//     features: ["Blog", "SEO", "CMS"],
+//     metrics: { speed: "90", satisfaction: "100", traffic: "+35%" },
+//     accent: "#ec4899",
+//     headerBg: "linear-gradient(135deg,#500724 0%,#be185d 55%,#f472b6 100%)"
+//   },
+//   {
+//     id: 8,
+//     name: "Equipment Tax",
+//     domain: "equipmenttax.nl",
+//     category: "Business",
+//     description:
+//       "Business and tax service website with optimised lead capture and strong local SEO presence.",
+//     features: ["Forms", "SEO", "Lead Generation"],
+//     metrics: { speed: "91", satisfaction: "100", traffic: "+30%" },
+//     accent: "#10b981",
+//     headerBg: "linear-gradient(135deg,#064e3b 0%,#059669 55%,#34d399 100%)"
+//   },
+//   {
+//     id: 9,
+//     name: "ISA Office",
+//     domain: "isaofficeas.com",
+//     category: "Corporate",
+//     description:
+//       "Corporate presence with optimised conversion flows and a modern, trustworthy visual identity.",
+//     features: ["Corporate", "CMS", "Lead Forms"],
+//     metrics: { speed: "89", satisfaction: "98", traffic: "+25%" },
+//     accent: "#8b5cf6",
+//     headerBg: "linear-gradient(135deg,#2e1065 0%,#7c3aed 55%,#c084fc 100%)"
+//   },
+//   {
+//     id: 10,
+//     name: "PCL Intl",
+//     domain: "pclintl.com",
+//     category: "Industrial",
+//     description:
+//       "Industrial services and company profile website with a fully responsive product catalog.",
+//     features: ["Services", "Catalog", "Responsive"],
+//     metrics: { speed: "90", satisfaction: "99", traffic: "+30%" },
+//     accent: "#f97316",
+//     headerBg: "linear-gradient(135deg,#431407 0%,#c2410c 55%,#fb923c 100%)"
+//   },
+//   {
+//     id: 11,
+//     name: "JH Holdings",
+//     domain: "jholdings.co.uk",
+//     category: "Business",
+//     description:
+//       "Investment and holdings company website with enterprise-grade security and polished brand identity.",
+//     features: ["Corporate", "SEO", "Security"],
+//     metrics: { speed: "93", satisfaction: "100", traffic: "+20%" },
+//     accent: "#6366f1",
+//     headerBg: "linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#818cf8 100%)"
+//   },
+//   {
+//     id: 12,
+//     name: "Universal Business Tours",
+//     domain: "universalbusinesstours.com",
+//     category: "Travel",
+//     description:
+//       "Business travel and event solutions platform with full CMS-driven content management.",
+//     features: ["Booking", "Events", "CMS"],
+//     metrics: { speed: "91", satisfaction: "100", traffic: "+45%" },
+//     accent: "#06b6d4",
+//     headerBg: "linear-gradient(135deg,#083344 0%,#0e7490 55%,#22d3ee 100%)"
+//   },
+//   {
+//     id: 13,
+//     name: "Hypnosis Bootcamp",
+//     domain: "hypnosisbootcamp.net",
+//     category: "Education",
+//     description:
+//       "Online training and certification website with membership management and payment integration.",
+//     features: ["Courses", "Membership", "Payments"],
+//     metrics: { speed: "89", satisfaction: "100", traffic: "+55%" },
+//     accent: "#a855f7",
+//     headerBg: "linear-gradient(135deg,#3b0764 0%,#7c3aed 55%,#c084fc 100%)"
+//   },
+//   {
+//     id: 14,
+//     name: "Go Electric Motors",
+//     domain: "goelectricmotors.com",
+//     category: "Automotive",
+//     description:
+//       "Electric mobility and automotive solutions with a streamlined inquiry-driven product catalog.",
+//     features: ["Catalog", "Inquiry", "SEO"],
+//     metrics: { speed: "88", satisfaction: "100", traffic: "+50%" },
+//     accent: "#22c55e",
+//     headerBg: "linear-gradient(135deg,#052e16 0%,#15803d 55%,#4ade80 100%)"
+//   },
+//   {
+//     id: 15,
+//     name: "Hrad Revíste",
+//     domain: "hradreviste.sk",
+//     category: "Tourism",
+//     description:
+//       "Tourism and cultural destination website with gallery management and event listings.",
+//     features: ["Gallery", "CMS", "Events"],
+//     metrics: { speed: "90", satisfaction: "98", traffic: "+35%" },
+//     accent: "#f59e0b",
+//     headerBg: "linear-gradient(135deg,#451a03 0%,#b45309 55%,#fbbf24 100%)"
+//   },
+//   {
+//     id: 16,
+//     name: "Regenerate Leap",
+//     domain: "regenerateleap.com",
+//     category: "Health",
+//     description:
+//       "Health and wellness focused platform with seamless online booking and content management.",
+//     features: ["Booking", "Content", "Forms"],
+//     metrics: { speed: "94", satisfaction: "100", traffic: "+40%" },
+//     accent: "#10b981",
+//     headerBg: "linear-gradient(135deg,#064e3b 0%,#059669 55%,#34d399 100%)"
+//   },
+//   {
+//     id: 17,
+//     name: "Fidecath",
+//     domain: "fidecath.com",
+//     category: "Religious",
+//     description:
+//       "Faith-based organisation website with event listings, content management, and donation integration.",
+//     features: ["Events", "Content", "Donations"],
+//     metrics: { speed: "89", satisfaction: "99", traffic: "+28%" },
+//     accent: "#6366f1",
+//     headerBg: "linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#818cf8 100%)"
+//   },
+//   {
+//     id: 18,
+//     name: "Ron Brummans",
+//     domain: "ronbrummans.nl",
+//     category: "Personal Brand",
+//     description:
+//       "Professional portfolio and consulting website with integrated blog and strong SEO fundamentals.",
+//     features: ["Portfolio", "Blog", "SEO"],
+//     metrics: { speed: "95", satisfaction: "100", traffic: "+32%" },
+//     accent: "#a855f7",
+//     headerBg: "linear-gradient(135deg,#3b0764 0%,#7c3aed 55%,#c084fc 100%)"
+//   },
+//   {
+//     id: 19,
+//     name: "Park Residences",
+//     domain: "parkresidences.uk",
+//     category: "Real Estate",
+//     description:
+//       "Luxury residential property showcase with immersive gallery and optimised lead capture forms.",
+//     features: ["Property Listing", "Gallery", "Lead Forms"],
+//     metrics: { speed: "92", satisfaction: "100", traffic: "+48%" },
+//     accent: "#3b82f6",
+//     headerBg: "linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#60a5fa 100%)"
+//   },
+//   {
+//     id: 20,
+//     name: "Discover St Kitts Tours",
+//     domain: "discoverstkittstours.com",
+//     category: "Travel",
+//     description:
+//       "Tour booking and destination promotion platform with full package and itinerary management.",
+//     features: ["Booking", "Tour Packages", "CMS"],
+//     metrics: { speed: "91", satisfaction: "100", traffic: "+52%" },
+//     accent: "#06b6d4",
+//     headerBg: "linear-gradient(135deg,#083344 0%,#0e7490 55%,#22d3ee 100%)"
+//   },
+//   {
+//     id: 21,
+//     name: "Holywater",
+//     domain: "holywater.pt",
+//     category: "WooCommerce",
+//     description:
+//       "Completed a full-scale WooCommerce website with WPML integration, enabling seamless multilingual support in English and Portuguese. The implementation delivers a consistent user experience and streamlined content management across both languages..",
+//     features: ["Lead Generation", "CMS", "SEO"],
+//     metrics: { speed: "90", satisfaction: "98", traffic: "+25%" },
+//     accent: "#f43f5e",
+//     headerBg: "linear-gradient(135deg,#4c0519 0%,#be123c 55%,#fb7185 100%)"
+//   },
+//   {
+//     id: 22,
+//     name: "Players For Good",
+//     domain: "playersforgood.com",
+//     category: "Non Profit",
+//     description:
+//       "Community and impact-driven platform with donations, events, and community engagement tools.",
+//     features: ["Donations", "Events", "Community"],
+//     metrics: { speed: "93", satisfaction: "100", traffic: "+45%" },
+//     accent: "#22c55e",
+//     headerBg: "linear-gradient(135deg,#052e16 0%,#15803d 55%,#4ade80 100%)"
+//   },
+//   {
+//     id: 23,
+//     name: "ASIC Serve",
+//     domain: "asicserve.com",
+//     category: "Technology",
+//     description:
+//       "Technology services and infrastructure solutions with monitoring, hosting, and support.",
+//     features: ["Hosting", "Support", "Monitoring"],
+//     metrics: { speed: "90", satisfaction: "100", traffic: "+33%" },
+//     accent: "#6366f1",
+//     headerBg: "linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#818cf8 100%)"
+//   },
+//   {
+//     id: 24,
+//     name: "Mindset",
+//     domain: "mindset.com",
+//     category: "Coaching",
+//     description:
+//       "Mindset and growth coaching platform with courses, membership management, and booking.",
+//     features: ["Courses", "Membership", "Booking"],
+//     metrics: { speed: "92", satisfaction: "100", traffic: "+41%" },
+//     accent: "#a855f7",
+//     headerBg: "linear-gradient(135deg,#3b0764 0%,#7c3aed 55%,#c084fc 100%)"
+//   },
+//   {
+//     id: 25,
+//     name: "BGA",
+//     domain: "bga.com",
+//     category: "Corporate",
+//     description:
+//       "Corporate information and services platform with comprehensive CMS and search optimisation.",
+//     features: ["Services", "CMS", "SEO"],
+//     metrics: { speed: "90", satisfaction: "100", traffic: "+30%" },
+//     accent: "#8b5cf6",
+//     headerBg: "linear-gradient(135deg,#2e1065 0%,#7c3aed 55%,#c084fc 100%)"
+//   },
+//   {
+//     id: 26,
+//     name: "Cluboast",
+//     domain: "cluboast.fr",
+//     category: "Community",
+//     description:
+//       "Community engagement and membership website with events, content, and member management tools.",
+//     features: ["Members", "Events", "Content"],
+//     metrics: { speed: "91", satisfaction: "99", traffic: "+38%" },
+//     accent: "#f97316",
+//     headerBg: "linear-gradient(135deg,#431407 0%,#c2410c 55%,#fb923c 100%)"
+//   },
+//   {
+//     id: 27,
+//     name: "Atlantic Business Realty",
+//     domain: "atlanticbusinessrealty.com",
+//     category: "Real Estate",
+//     description:
+//       "Commercial real estate solutions with listings management, leads, and integrated CRM.",
+//     features: ["Listings", "Leads", "CRM"],
+//     metrics: { speed: "93", satisfaction: "100", traffic: "+50%" },
+//     accent: "#3b82f6",
+//     headerBg: "linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#60a5fa 100%)"
+//   },
+//   {
+//     id: 28,
+//     name: "VALWAY",
+//     domain: "valway.eu",
+//     category: "Business",
+//     description:
+//       "European business consulting platform with multilingual SEO and contact form integration.",
+//     features: ["Consulting", "Forms", "SEO"],
+//     metrics: { speed: "91", satisfaction: "100", traffic: "+34%" },
+//     accent: "#8b5cf6",
+//     headerBg: "linear-gradient(135deg,#2e1065 0%,#7c3aed 55%,#c084fc 100%)"
+//   },
+//   {
+//     id: 29,
+//     name: "Sothym",
+//     domain: "sothym.com",
+//     category: "Beauty",
+//     description:
+//       "Beauty and wellness solutions website with product catalog and optimised lead generation forms.",
+//     features: ["Catalog", "Products", "Leads"],
+//     metrics: { speed: "89", satisfaction: "99", traffic: "+36%" },
+//     accent: "#ec4899",
+//     headerBg: "linear-gradient(135deg,#500724 0%,#be185d 55%,#f472b6 100%)"
+//   },
+//   {
+//     id: 30,
+//     name: "Haul Construction",
+//     domain: "haulconstructionrealestate.com",
+//     category: "Construction",
+//     description:
+//       "Construction and property development website with project gallery and lead capture forms.",
+//     features: ["Projects", "Gallery", "Leads"],
+//     metrics: { speed: "90", satisfaction: "100", traffic: "+40%" },
+//     accent: "#f59e0b",
+//     headerBg: "linear-gradient(135deg,#451a03 0%,#b45309 55%,#fbbf24 100%)"
+//   },
+//   {
+//     id: 31,
+//     name: "DealRTY",
+//     domain: "dealrty.com",
+//     category: "Real Estate",
+//     description:
+//       "Property discovery and investment platform with CRM integration and advanced listing search.",
+//     features: ["Property Search", "CRM", "Listings"],
+//     metrics: { speed: "94", satisfaction: "100", traffic: "+58%" },
+//     accent: "#3b82f6",
+//     headerBg: "linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#60a5fa 100%)"
+//   },
+//   {
+//     id: 32,
+//     name: "Monika Varela",
+//     domain: "monikavarela.com",
+//     category: "Personal Brand",
+//     description:
+//       "Professional branding and portfolio website with gallery showcase and strong SEO.",
+//     features: ["Portfolio", "Gallery", "SEO"],
+//     metrics: { speed: "95", satisfaction: "100", traffic: "+28%" },
+//     accent: "#ec4899",
+//     headerBg: "linear-gradient(135deg,#500724 0%,#be185d 55%,#f472b6 100%)"
+//   },
+//   {
+//     id: 33,
+//     name: "Bianchy",
+//     domain: "bianchy.de",
+//     category: "Business",
+//     description:
+//       "Business website with bespoke WordPress theme development and performance optimisation.",
+//     features: ["Custom Theme", "Optimisation", "CMS"],
+//     metrics: { speed: "91", satisfaction: "100", traffic: "+31%" },
+//     accent: "#6366f1",
+//     headerBg: "linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#818cf8 100%)"
+//   },
+//   {
+//     id: 34,
+//     name: "EZ Pay Ireland",
+//     domain: "ezpayireland.com",
+//     category: "Payments",
+//     description:
+//       "Payment processing and merchant solutions built with a security-first architecture.",
+//     features: ["Payments", "Forms", "Security"],
+//     metrics: { speed: "93", satisfaction: "100", traffic: "+47%" },
+//     accent: "#22c55e",
+//     headerBg: "linear-gradient(135deg,#052e16 0%,#15803d 55%,#4ade80 100%)"
+//   },
+//   {
+//     id: 35,
+//     name: "CPREP Group",
+//     domain: "cprepgroup.com",
+//     category: "Corporate",
+//     description:
+//       "Business consulting and management solutions platform with CRM and lead generation.",
+//     features: ["Consulting", "CRM", "Lead Generation"],
+//     metrics: { speed: "92", satisfaction: "100", traffic: "+39%" },
+//     accent: "#8b5cf6",
+//     headerBg: "linear-gradient(135deg,#2e1065 0%,#7c3aed 55%,#c084fc 100%)"
+//   },
+
+//   {
+//     id: 36,
+//     name: "Krijggrip",
+//     domain: "Krijggrip.com",
+//     category: "Personal Portfolio",
+//     description:
+//       "This is just to showcase for ourself to promote things.",
+//     features: ["Consulting", "CRM", "Lead Generation"],
+//     metrics: { speed: "92", satisfaction: "100", traffic: "+39%" },
+//     accent: "#8b5cf6",
+//     headerBg: "linear-gradient(135deg,#F8C8DC 0%,#FF91AF 55%,#DB5079 100%)"
+//   }
+// ];
 const WORDPRESS_PROJECTS: Project[] = [
   {
     id: 1,
@@ -35,11 +470,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "vai.media",
     category: "Media & Publishing",
     description:
-      "High-performance media website with optimised loading speeds and custom theme development.",
-    features: ["Custom Theme", "Speed Optimised", "SEO Ready"],
+      "A high-performance media publishing platform delivering lightning-fast content delivery with custom WordPress theme development and advanced SEO optimization.",
+    features: ["Custom WordPress Theme", "Performance Optimization", "Advanced SEO", "Content Management System"],
     metrics: { speed: "92", satisfaction: "100", traffic: "+45%" },
-    accent: "#10b981",
-    headerBg: "linear-gradient(135deg,#064e3b 0%,#059669 55%,#34d399 100%)"
+    accent: "#0ea5e9",
+    headerBg: "linear-gradient(135deg,#0c4a6e 0%,#0284c7 55%,#7dd3fc 100%)"
   },
   {
     id: 2,
@@ -47,11 +482,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "wallstfunding.com",
     category: "Financial Services",
     description:
-      "Secure financial services website with investment portfolio management and client portals.",
-    features: ["SSL Security", "Client Portal", "Management"],
+      "Enterprise-grade financial services platform with secure client portals, investment portfolio management, and real-time market data integration.",
+    features: ["SSL Security", "Client Dashboard", "Portfolio Management", "Investment Tools"],
     metrics: { speed: "88", satisfaction: "100", traffic: "+30%" },
-    accent: "#eab308",
-    headerBg: "linear-gradient(135deg,#422006 0%,#a16207 55%,#facc15 100%)"
+    accent: "#d97706",
+    headerBg: "linear-gradient(135deg,#713f12 0%,#b45309 55%,#fcd34d 100%)"
   },
   {
     id: 3,
@@ -59,11 +494,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "mediacohesion.com",
     category: "Marketing Agency",
     description:
-      "Dynamic marketing agency website with campaign tracking and deep analytics integration.",
-    features: ["Analytics", "Lead Gen", "CRM Sync"],
+      "Dynamic marketing agency website with integrated campaign tracking, lead generation funnels, and deep analytics for data-driven marketing decisions.",
+    features: ["Analytics Dashboard", "Lead Generation", "CRM Integration", "Campaign Tracking"],
     metrics: { speed: "91", satisfaction: "95", traffic: "+60%" },
-    accent: "#f97316",
-    headerBg: "linear-gradient(135deg,#431407 0%,#c2410c 55%,#fb923c 100%)"
+    accent: "#ea580c",
+    headerBg: "linear-gradient(135deg,#7c2d12 0%,#c2410c 55%,#fdba74 100%)"
   },
   {
     id: 4,
@@ -71,11 +506,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "kayennconsulting.com",
     category: "Business Consulting",
     description:
-      "Professional consulting website with high-converting lead generation and service showcases.",
-    features: ["Lead Forms", "Service Catalog", "Automation"],
+      "Professional consulting platform optimized for high-converting lead generation with comprehensive service showcases and automated client acquisition workflows.",
+    features: ["Lead Generation Forms", "Service Catalog", "Automation Workflows", "Client Portal"],
     metrics: { speed: "94", satisfaction: "100", traffic: "+25%" },
-    accent: "#6366f1",
-    headerBg: "linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#818cf8 100%)"
+    accent: "#4f46e5",
+    headerBg: "linear-gradient(135deg,#312e81 0%,#4f46e5 55%,#a5b4fc 100%)"
   },
   {
     id: 5,
@@ -83,11 +518,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "intuneinstruments.com",
     category: "Medical Equipment",
     description:
-      "Medical equipment catalog with RFQ system and comprehensive technical documentation.",
-    features: ["Product Catalog", "RFQ System", "Dealer Portal"],
+      "Comprehensive medical equipment catalog with integrated RFQ system, dealer portal, and detailed technical documentation for healthcare professionals.",
+    features: ["Product Catalog", "RFQ System", "Dealer Portal", "Technical Documentation"],
     metrics: { speed: "87", satisfaction: "100", traffic: "+35%" },
-    accent: "#06b6d4",
-    headerBg: "linear-gradient(135deg,#083344 0%,#0e7490 55%,#22d3ee 100%)"
+    accent: "#0891b2",
+    headerBg: "linear-gradient(135deg,#164e63 0%,#0891b2 55%,#67e8f9 100%)"
   },
   {
     id: 6,
@@ -95,11 +530,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "projectity.com",
     category: "Project Management",
     description:
-      "Custom WordPress development and business workflow solutions for streamlined team operations.",
-    features: ["WordPress", "Custom UI", "Optimisation"],
+      "Custom WordPress development and business workflow automation platform designed to streamline team collaboration and project management operations.",
+    features: ["Workflow Automation", "Team Collaboration", "Project Tracking", "Custom UI"],
     metrics: { speed: "92", satisfaction: "100", traffic: "+40%" },
-    accent: "#3b82f6",
-    headerBg: "linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#60a5fa 100%)"
+    accent: "#2563eb",
+    headerBg: "linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#93c5fd 100%)"
   },
   {
     id: 7,
@@ -107,11 +542,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "blog.fifmandirac.com",
     category: "Blog",
     description:
-      "High-reach content publishing platform built on WordPress with an SEO-first architecture.",
-    features: ["Blog", "SEO", "CMS"],
+      "High-reach content publishing platform with SEO-first architecture, optimized for maximum visibility and engagement across multiple content categories.",
+    features: ["SEO Optimization", "Content Management", "Analytics Integration", "Social Sharing"],
     metrics: { speed: "90", satisfaction: "100", traffic: "+35%" },
-    accent: "#ec4899",
-    headerBg: "linear-gradient(135deg,#500724 0%,#be185d 55%,#f472b6 100%)"
+    accent: "#db2777",
+    headerBg: "linear-gradient(135deg,#831843 0%,#db2777 55%,#f9a8d4 100%)"
   },
   {
     id: 8,
@@ -119,11 +554,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "equipmenttax.nl",
     category: "Business",
     description:
-      "Business and tax service website with optimised lead capture and strong local SEO presence.",
-    features: ["Forms", "SEO", "Lead Generation"],
+      "Specialized business and tax service platform with optimized lead capture systems and strong local SEO presence for the Dutch market.",
+    features: ["Lead Capture Forms", "Local SEO", "Content Management", "Tax Resources"],
     metrics: { speed: "91", satisfaction: "100", traffic: "+30%" },
-    accent: "#10b981",
-    headerBg: "linear-gradient(135deg,#064e3b 0%,#059669 55%,#34d399 100%)"
+    accent: "#059669",
+    headerBg: "linear-gradient(135deg,#064e3b 0%,#059669 55%,#6ee7b7 100%)"
   },
   {
     id: 9,
@@ -131,11 +566,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "isaofficeas.com",
     category: "Corporate",
     description:
-      "Corporate presence with optimised conversion flows and a modern, trustworthy visual identity.",
-    features: ["Corporate", "CMS", "Lead Forms"],
+      "Modern corporate presence platform with optimized conversion flows and a trustworthy visual identity that reinforces brand credibility.",
+    features: ["Corporate Branding", "CMS", "Lead Generation", "Responsive Design"],
     metrics: { speed: "89", satisfaction: "98", traffic: "+25%" },
-    accent: "#8b5cf6",
-    headerBg: "linear-gradient(135deg,#2e1065 0%,#7c3aed 55%,#c084fc 100%)"
+    accent: "#7c3aed",
+    headerBg: "linear-gradient(135deg,#4c1d95 0%,#7c3aed 55%,#c4b5fd 100%)"
   },
   {
     id: 10,
@@ -143,11 +578,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "pclintl.com",
     category: "Industrial",
     description:
-      "Industrial services and company profile website with a fully responsive product catalog.",
-    features: ["Services", "Catalog", "Responsive"],
+      "Comprehensive industrial services and company profile website featuring a fully responsive product catalog and service showcase.",
+    features: ["Service Showcase", "Product Catalog", "Responsive Design", "Company Profile"],
     metrics: { speed: "90", satisfaction: "99", traffic: "+30%" },
-    accent: "#f97316",
-    headerBg: "linear-gradient(135deg,#431407 0%,#c2410c 55%,#fb923c 100%)"
+    accent: "#ea580c",
+    headerBg: "linear-gradient(135deg,#7c2d12 0%,#ea580c 55%,#fdba74 100%)"
   },
   {
     id: 11,
@@ -155,11 +590,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "jholdings.co.uk",
     category: "Business",
     description:
-      "Investment and holdings company website with enterprise-grade security and polished brand identity.",
-    features: ["Corporate", "SEO", "Security"],
+      "Investment and holdings company website with enterprise-grade security features and a polished brand identity for the UK market.",
+    features: ["Corporate Design", "Advanced SEO", "Security Features", "Investment Portfolio"],
     metrics: { speed: "93", satisfaction: "100", traffic: "+20%" },
-    accent: "#6366f1",
-    headerBg: "linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#818cf8 100%)"
+    accent: "#4f46e5",
+    headerBg: "linear-gradient(135deg,#312e81 0%,#4f46e5 55%,#a5b4fc 100%)"
   },
   {
     id: 12,
@@ -167,11 +602,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "universalbusinesstours.com",
     category: "Travel",
     description:
-      "Business travel and event solutions platform with full CMS-driven content management.",
-    features: ["Booking", "Events", "CMS"],
+      "Comprehensive business travel and event solutions platform with integrated CMS for seamless content management and booking systems.",
+    features: ["Online Booking", "Event Management", "Content Management", "Tour Packages"],
     metrics: { speed: "91", satisfaction: "100", traffic: "+45%" },
-    accent: "#06b6d4",
-    headerBg: "linear-gradient(135deg,#083344 0%,#0e7490 55%,#22d3ee 100%)"
+    accent: "#0891b2",
+    headerBg: "linear-gradient(135deg,#164e63 0%,#0891b2 55%,#67e8f9 100%)"
   },
   {
     id: 13,
@@ -179,11 +614,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "hypnosisbootcamp.net",
     category: "Education",
     description:
-      "Online training and certification website with membership management and payment integration.",
-    features: ["Courses", "Membership", "Payments"],
+      "Online training and certification platform with comprehensive membership management and integrated payment processing for educational courses.",
+    features: ["Online Courses", "Membership Management", "Payment Processing", "Certification"],
     metrics: { speed: "89", satisfaction: "100", traffic: "+55%" },
-    accent: "#a855f7",
-    headerBg: "linear-gradient(135deg,#3b0764 0%,#7c3aed 55%,#c084fc 100%)"
+    accent: "#9333ea",
+    headerBg: "linear-gradient(135deg,#581c87 0%,#9333ea 55%,#d8b4fe 100%)"
   },
   {
     id: 14,
@@ -191,11 +626,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "goelectricmotors.com",
     category: "Automotive",
     description:
-      "Electric mobility and automotive solutions with a streamlined inquiry-driven product catalog.",
-    features: ["Catalog", "Inquiry", "SEO"],
+      "Electric mobility and automotive solutions platform with an inquiry-driven product catalog and comprehensive SEO strategy.",
+    features: ["Product Catalog", "Inquiry System", "SEO Optimization", "Mobile Responsive"],
     metrics: { speed: "88", satisfaction: "100", traffic: "+50%" },
-    accent: "#22c55e",
-    headerBg: "linear-gradient(135deg,#052e16 0%,#15803d 55%,#4ade80 100%)"
+    accent: "#16a34a",
+    headerBg: "linear-gradient(135deg,#14532d 0%,#16a34a 55%,#86efac 100%)"
   },
   {
     id: 15,
@@ -203,11 +638,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "hradreviste.sk",
     category: "Tourism",
     description:
-      "Tourism and cultural destination website with gallery management and event listings.",
-    features: ["Gallery", "CMS", "Events"],
+      "Cultural tourism and destination website with integrated gallery management and comprehensive event listing capabilities.",
+    features: ["Gallery Management", "CMS", "Event Listings", "Tour Packages"],
     metrics: { speed: "90", satisfaction: "98", traffic: "+35%" },
-    accent: "#f59e0b",
-    headerBg: "linear-gradient(135deg,#451a03 0%,#b45309 55%,#fbbf24 100%)"
+    accent: "#d97706",
+    headerBg: "linear-gradient(135deg,#78350f 0%,#d97706 55%,#fde68a 100%)"
   },
   {
     id: 16,
@@ -215,11 +650,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "regenerateleap.com",
     category: "Health",
     description:
-      "Health and wellness focused platform with seamless online booking and content management.",
-    features: ["Booking", "Content", "Forms"],
+      "Health and wellness platform featuring seamless online booking systems and comprehensive content management for healthcare services.",
+    features: ["Online Booking", "Content Management", "Patient Forms", "Wellness Resources"],
     metrics: { speed: "94", satisfaction: "100", traffic: "+40%" },
-    accent: "#10b981",
-    headerBg: "linear-gradient(135deg,#064e3b 0%,#059669 55%,#34d399 100%)"
+    accent: "#059669",
+    headerBg: "linear-gradient(135deg,#064e3b 0%,#059669 55%,#6ee7b7 100%)"
   },
   {
     id: 17,
@@ -227,11 +662,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "fidecath.com",
     category: "Religious",
     description:
-      "Faith-based organisation website with event listings, content management, and donation integration.",
-    features: ["Events", "Content", "Donations"],
+      "Faith-based organization platform with event management, content publishing, and integrated donation processing for community engagement.",
+    features: ["Event Management", "Content Publishing", "Donation System", "Community Features"],
     metrics: { speed: "89", satisfaction: "99", traffic: "+28%" },
-    accent: "#6366f1",
-    headerBg: "linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#818cf8 100%)"
+    accent: "#4f46e5",
+    headerBg: "linear-gradient(135deg,#312e81 0%,#4f46e5 55%,#a5b4fc 100%)"
   },
   {
     id: 18,
@@ -239,11 +674,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "ronbrummans.nl",
     category: "Personal Brand",
     description:
-      "Professional portfolio and consulting website with integrated blog and strong SEO fundamentals.",
-    features: ["Portfolio", "Blog", "SEO"],
+      "Professional portfolio and consulting platform with integrated blog and strong SEO fundamentals for personal branding in the Netherlands.",
+    features: ["Portfolio Showcase", "Blog Platform", "SEO Strategy", "Consulting Services"],
     metrics: { speed: "95", satisfaction: "100", traffic: "+32%" },
-    accent: "#a855f7",
-    headerBg: "linear-gradient(135deg,#3b0764 0%,#7c3aed 55%,#c084fc 100%)"
+    accent: "#9333ea",
+    headerBg: "linear-gradient(135deg,#581c87 0%,#9333ea 55%,#d8b4fe 100%)"
   },
   {
     id: 19,
@@ -251,11 +686,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "parkresidences.uk",
     category: "Real Estate",
     description:
-      "Luxury residential property showcase with immersive gallery and optimised lead capture forms.",
-    features: ["Property Listing", "Gallery", "Lead Forms"],
+      "Luxury residential property showcase featuring immersive galleries and optimized lead capture forms for the UK real estate market.",
+    features: ["Property Listings", "Immersive Gallery", "Lead Forms", "Virtual Tours"],
     metrics: { speed: "92", satisfaction: "100", traffic: "+48%" },
-    accent: "#3b82f6",
-    headerBg: "linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#60a5fa 100%)"
+    accent: "#2563eb",
+    headerBg: "linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#93c5fd 100%)"
   },
   {
     id: 20,
@@ -263,23 +698,23 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "discoverstkittstours.com",
     category: "Travel",
     description:
-      "Tour booking and destination promotion platform with full package and itinerary management.",
-    features: ["Booking", "Tour Packages", "CMS"],
+      "Comprehensive tour booking and destination promotion platform with package management and itinerary planning for Caribbean travel.",
+    features: ["Tour Booking", "Package Management", "CMS", "Itinerary Planning"],
     metrics: { speed: "91", satisfaction: "100", traffic: "+52%" },
-    accent: "#06b6d4",
-    headerBg: "linear-gradient(135deg,#083344 0%,#0e7490 55%,#22d3ee 100%)"
+    accent: "#0891b2",
+    headerBg: "linear-gradient(135deg,#164e63 0%,#0891b2 55%,#67e8f9 100%)"
   },
   {
     id: 21,
-    name: "Angle Escorts",
-    domain: "angleescorts.com",
-    category: "Services",
+    name: "Holywater",
+    domain: "holywater.pt",
+    category: "WooCommerce",
     description:
-      "Professional service-based website with targeted lead generation and strong search engine optimisation.",
-    features: ["Lead Generation", "CMS", "SEO"],
+      "Full-scale WooCommerce implementation with WPML multilingual support, delivering seamless English and Portuguese shopping experiences.",
+    features: ["WooCommerce Integration", "WPML Multilingual", "Payment Gateway", "Portuguese/English"],
     metrics: { speed: "90", satisfaction: "98", traffic: "+25%" },
-    accent: "#f43f5e",
-    headerBg: "linear-gradient(135deg,#4c0519 0%,#be123c 55%,#fb7185 100%)"
+    accent: "#e11d48",
+    headerBg: "linear-gradient(135deg,#881337 0%,#e11d48 55%,#fda4af 100%)"
   },
   {
     id: 22,
@@ -287,11 +722,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "playersforgood.com",
     category: "Non Profit",
     description:
-      "Community and impact-driven platform with donations, events, and community engagement tools.",
-    features: ["Donations", "Events", "Community"],
+      "Community and impact-driven non-profit platform with donation systems, event management, and community engagement tools.",
+    features: ["Donation System", "Event Management", "Community Tools", "Impact Tracking"],
     metrics: { speed: "93", satisfaction: "100", traffic: "+45%" },
-    accent: "#22c55e",
-    headerBg: "linear-gradient(135deg,#052e16 0%,#15803d 55%,#4ade80 100%)"
+    accent: "#16a34a",
+    headerBg: "linear-gradient(135deg,#14532d 0%,#16a34a 55%,#86efac 100%)"
   },
   {
     id: 23,
@@ -299,11 +734,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "asicserve.com",
     category: "Technology",
     description:
-      "Technology services and infrastructure solutions with monitoring, hosting, and support.",
-    features: ["Hosting", "Support", "Monitoring"],
+      "Technology services and infrastructure solutions with monitoring tools, hosting management, and comprehensive technical support.",
+    features: ["Hosting Management", "Technical Support", "Monitoring Tools", "Security"],
     metrics: { speed: "90", satisfaction: "100", traffic: "+33%" },
-    accent: "#6366f1",
-    headerBg: "linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#818cf8 100%)"
+    accent: "#4f46e5",
+    headerBg: "linear-gradient(135deg,#312e81 0%,#4f46e5 55%,#a5b4fc 100%)"
   },
   {
     id: 24,
@@ -311,11 +746,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "mindset.com",
     category: "Coaching",
     description:
-      "Mindset and growth coaching platform with courses, membership management, and booking.",
-    features: ["Courses", "Membership", "Booking"],
+      "Mindset and growth coaching platform with course management, membership systems, and integrated booking for coaching sessions.",
+    features: ["Course Management", "Membership System", "Booking Calendar", "Resource Library"],
     metrics: { speed: "92", satisfaction: "100", traffic: "+41%" },
-    accent: "#a855f7",
-    headerBg: "linear-gradient(135deg,#3b0764 0%,#7c3aed 55%,#c084fc 100%)"
+    accent: "#9333ea",
+    headerBg: "linear-gradient(135deg,#581c87 0%,#9333ea 55%,#d8b4fe 100%)"
   },
   {
     id: 25,
@@ -323,11 +758,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "bga.com",
     category: "Corporate",
     description:
-      "Corporate information and services platform with comprehensive CMS and search optimisation.",
-    features: ["Services", "CMS", "SEO"],
+      "Corporate information and services platform with comprehensive CMS and advanced search optimization for enterprise communications.",
+    features: ["Corporate CMS", "Search Optimization", "Service Showcase", "Resource Center"],
     metrics: { speed: "90", satisfaction: "100", traffic: "+30%" },
-    accent: "#8b5cf6",
-    headerBg: "linear-gradient(135deg,#2e1065 0%,#7c3aed 55%,#c084fc 100%)"
+    accent: "#7c3aed",
+    headerBg: "linear-gradient(135deg,#4c1d95 0%,#7c3aed 55%,#c4b5fd 100%)"
   },
   {
     id: 26,
@@ -335,11 +770,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "cluboast.fr",
     category: "Community",
     description:
-      "Community engagement and membership website with events, content, and member management tools.",
-    features: ["Members", "Events", "Content"],
+      "Community engagement and membership platform with event management, content publishing, and member management for French communities.",
+    features: ["Member Management", "Event Management", "Content Publishing", "French Community"],
     metrics: { speed: "91", satisfaction: "99", traffic: "+38%" },
-    accent: "#f97316",
-    headerBg: "linear-gradient(135deg,#431407 0%,#c2410c 55%,#fb923c 100%)"
+    accent: "#ea580c",
+    headerBg: "linear-gradient(135deg,#7c2d12 0%,#ea580c 55%,#fdba74 100%)"
   },
   {
     id: 27,
@@ -347,11 +782,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "atlanticbusinessrealty.com",
     category: "Real Estate",
     description:
-      "Commercial real estate solutions with listings management, leads, and integrated CRM.",
-    features: ["Listings", "Leads", "CRM"],
+      "Commercial real estate solutions with advanced listing management, lead generation, and integrated CRM for property professionals.",
+    features: ["Property Listings", "Lead Generation", "CRM Integration", "Commercial Properties"],
     metrics: { speed: "93", satisfaction: "100", traffic: "+50%" },
-    accent: "#3b82f6",
-    headerBg: "linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#60a5fa 100%)"
+    accent: "#2563eb",
+    headerBg: "linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#93c5fd 100%)"
   },
   {
     id: 28,
@@ -359,11 +794,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "valway.eu",
     category: "Business",
     description:
-      "European business consulting platform with multilingual SEO and contact form integration.",
-    features: ["Consulting", "Forms", "SEO"],
+      "European business consulting platform with multilingual SEO capabilities and integrated contact management for international clients.",
+    features: ["Business Consulting", "Multilingual SEO", "Contact Forms", "EU Market Focus"],
     metrics: { speed: "91", satisfaction: "100", traffic: "+34%" },
-    accent: "#8b5cf6",
-    headerBg: "linear-gradient(135deg,#2e1065 0%,#7c3aed 55%,#c084fc 100%)"
+    accent: "#7c3aed",
+    headerBg: "linear-gradient(135deg,#4c1d95 0%,#7c3aed 55%,#c4b5fd 100%)"
   },
   {
     id: 29,
@@ -371,11 +806,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "sothym.com",
     category: "Beauty",
     description:
-      "Beauty and wellness solutions website with product catalog and optimised lead generation forms.",
-    features: ["Catalog", "Products", "Leads"],
+      "Beauty and wellness solutions platform with product catalog and optimized lead generation for the cosmetics industry.",
+    features: ["Product Catalog", "Lead Generation", "Beauty Products", "Wellness Content"],
     metrics: { speed: "89", satisfaction: "99", traffic: "+36%" },
-    accent: "#ec4899",
-    headerBg: "linear-gradient(135deg,#500724 0%,#be185d 55%,#f472b6 100%)"
+    accent: "#db2777",
+    headerBg: "linear-gradient(135deg,#831843 0%,#db2777 55%,#f9a8d4 100%)"
   },
   {
     id: 30,
@@ -383,11 +818,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "haulconstructionrealestate.com",
     category: "Construction",
     description:
-      "Construction and property development website with project gallery and lead capture forms.",
-    features: ["Projects", "Gallery", "Leads"],
+      "Construction and property development website featuring project galleries, lead capture forms, and comprehensive service showcases.",
+    features: ["Project Gallery", "Lead Capture", "Construction Services", "Development Portfolio"],
     metrics: { speed: "90", satisfaction: "100", traffic: "+40%" },
-    accent: "#f59e0b",
-    headerBg: "linear-gradient(135deg,#451a03 0%,#b45309 55%,#fbbf24 100%)"
+    accent: "#d97706",
+    headerBg: "linear-gradient(135deg,#78350f 0%,#d97706 55%,#fde68a 100%)"
   },
   {
     id: 31,
@@ -395,11 +830,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "dealrty.com",
     category: "Real Estate",
     description:
-      "Property discovery and investment platform with CRM integration and advanced listing search.",
-    features: ["Property Search", "CRM", "Listings"],
+      "Property discovery and investment platform with advanced search capabilities, CRM integration, and comprehensive listing management.",
+    features: ["Property Search", "CRM Integration", "Investment Tools", "Advanced Listings"],
     metrics: { speed: "94", satisfaction: "100", traffic: "+58%" },
-    accent: "#3b82f6",
-    headerBg: "linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#60a5fa 100%)"
+    accent: "#2563eb",
+    headerBg: "linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#93c5fd 100%)"
   },
   {
     id: 32,
@@ -407,11 +842,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "monikavarela.com",
     category: "Personal Brand",
     description:
-      "Professional branding and portfolio website with gallery showcase and strong SEO.",
-    features: ["Portfolio", "Gallery", "SEO"],
+      "Professional branding and portfolio website with interactive gallery showcase and comprehensive SEO for personal brand development.",
+    features: ["Portfolio Showcase", "Gallery", "SEO Strategy", "Brand Development"],
     metrics: { speed: "95", satisfaction: "100", traffic: "+28%" },
-    accent: "#ec4899",
-    headerBg: "linear-gradient(135deg,#500724 0%,#be185d 55%,#f472b6 100%)"
+    accent: "#db2777",
+    headerBg: "linear-gradient(135deg,#831843 0%,#db2777 55%,#f9a8d4 100%)"
   },
   {
     id: 33,
@@ -419,11 +854,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "bianchy.de",
     category: "Business",
     description:
-      "Business website with bespoke WordPress theme development and performance optimisation.",
-    features: ["Custom Theme", "Optimisation", "CMS"],
+      "Custom WordPress business solution with bespoke theme development and performance optimization for the German market.",
+    features: ["Custom Theme", "Performance Optimization", "Business CMS", "German Market"],
     metrics: { speed: "91", satisfaction: "100", traffic: "+31%" },
-    accent: "#6366f1",
-    headerBg: "linear-gradient(135deg,#1e1b4b 0%,#4338ca 55%,#818cf8 100%)"
+    accent: "#4f46e5",
+    headerBg: "linear-gradient(135deg,#312e81 0%,#4f46e5 55%,#a5b4fc 100%)"
   },
   {
     id: 34,
@@ -431,11 +866,11 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "ezpayireland.com",
     category: "Payments",
     description:
-      "Payment processing and merchant solutions built with a security-first architecture.",
-    features: ["Payments", "Forms", "Security"],
+      "Payment processing and merchant solutions platform built with security-first architecture for Irish payment systems.",
+    features: ["Payment Processing", "Security Architecture", "Merchant Solutions", "Irish Payments"],
     metrics: { speed: "93", satisfaction: "100", traffic: "+47%" },
-    accent: "#22c55e",
-    headerBg: "linear-gradient(135deg,#052e16 0%,#15803d 55%,#4ade80 100%)"
+    accent: "#16a34a",
+    headerBg: "linear-gradient(135deg,#14532d 0%,#16a34a 55%,#86efac 100%)"
   },
   {
     id: 35,
@@ -443,14 +878,25 @@ const WORDPRESS_PROJECTS: Project[] = [
     domain: "cprepgroup.com",
     category: "Corporate",
     description:
-      "Business consulting and management solutions platform with CRM and lead generation.",
-    features: ["Consulting", "CRM", "Lead Generation"],
+      "Business consulting and management solutions platform with integrated CRM and lead generation for corporate clients.",
+    features: ["Business Consulting", "CRM Integration", "Lead Generation", "Management Tools"],
     metrics: { speed: "92", satisfaction: "100", traffic: "+39%" },
-    accent: "#8b5cf6",
-    headerBg: "linear-gradient(135deg,#2e1065 0%,#7c3aed 55%,#c084fc 100%)"
+    accent: "#7c3aed",
+    headerBg: "linear-gradient(135deg,#4c1d95 0%,#7c3aed 55%,#c4b5fd 100%)"
+  },
+  {
+    id: 36,
+    name: "Krijggrip",
+    domain: "Krijggrip.com",
+    category: "Personal Portfolio",
+    description:
+      "Personal portfolio and professional showcase platform highlighting expertise, services, and project capabilities.",
+    features: ["Portfolio Showcase", "Service Promotion", "Contact System", "Project Gallery"],
+    metrics: { speed: "92", satisfaction: "100", traffic: "+39%" },
+    accent: "#ec4899",
+    headerBg: "linear-gradient(135deg,#831843 0%,#ec4899 55%,#fbcfe8 100%)"
   }
 ];
-
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const PER_PAGE = 9;
@@ -831,11 +1277,10 @@ function Pagination({
           <button
             key={p}
             onClick={() => onPageChange(p as number)}
-            className={`w-9 h-9 rounded-lg font-mono text-sm transition-all duration-200 ${
-              page === p
-                ? "bg-emerald-400 text-black font-bold"
-                : "bg-zinc-900 text-zinc-600 border border-white/[0.07] hover:border-white/20 hover:text-white"
-            }`}
+            className={`w-9 h-9 rounded-lg font-mono text-sm transition-all duration-200 ${page === p
+              ? "bg-emerald-400 text-black font-bold"
+              : "bg-zinc-900 text-zinc-600 border border-white/[0.07] hover:border-white/20 hover:text-white"
+              }`}
           >
             {p}
           </button>
@@ -990,11 +1435,10 @@ export default function WordpressShowcase() {
                   setCategory(cat);
                   setPage(1);
                 }}
-                className={`px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest border transition-all duration-200 ${
-                  category === cat
-                    ? "bg-emerald-400/10 border-emerald-400/30 text-emerald-400"
-                    : "border-white/[0.07] text-zinc-700 hover:border-white/20 hover:text-zinc-400 bg-transparent"
-                }`}
+                className={`px-3.5 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest border transition-all duration-200 ${category === cat
+                  ? "bg-emerald-400/10 border-emerald-400/30 text-emerald-400"
+                  : "border-white/[0.07] text-zinc-700 hover:border-white/20 hover:text-zinc-400 bg-transparent"
+                  }`}
               >
                 {cat}
               </button>
@@ -1015,11 +1459,10 @@ export default function WordpressShowcase() {
                 key={v}
                 onClick={() => setView(v)}
                 aria-label={`${v} view`}
-                className={`w-8 h-8 flex items-center justify-center rounded-lg border transition-colors duration-200 ${
-                  view === v
-                    ? "border-emerald-400/30 text-emerald-400 bg-emerald-400/5"
-                    : "border-white/[0.07] text-zinc-700 hover:text-zinc-400"
-                }`}
+                className={`w-8 h-8 flex items-center justify-center rounded-lg border transition-colors duration-200 ${view === v
+                  ? "border-emerald-400/30 text-emerald-400 bg-emerald-400/5"
+                  : "border-white/[0.07] text-zinc-700 hover:text-zinc-400"
+                  }`}
               >
                 {v === "grid" ? <LayoutGrid size={14} /> : <List size={14} />}
               </button>
