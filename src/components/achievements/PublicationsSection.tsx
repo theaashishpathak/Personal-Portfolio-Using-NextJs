@@ -22,7 +22,7 @@ const PUBLICATIONS = [
     title: "A Partitioned IoT Node Assignment Protocol (PloTNAP)",
     conference: "IEEE MRIE 2025",
     date: "2024",
-    authors: ["Aashish Pathak", "Dr. S. Kumar", "Dr. R. Sharma"],
+    authors: ["Prof. Ramander Singh", "Aashish Pathak", "Vishal Singh", "Gaurav Sharma", "Kartikey Saxena"],
     abstract:
       "Introduces a novel sharding protocol for IoT networks achieving 10,000 transactions per second on a 1000-node testbed.",
     doi: "10.1109/MRIE.2024.11156776",
@@ -140,7 +140,7 @@ export default function PublicationsSection() {
 
                 {/* Main Content */}
                 <div className="lg:col-span-9 p-8 md:p-12 bg-white dark:bg-transparent">
-                  <h3 className="text-2xl md:text-4xl font-bold text-zinc-900 dark:text-white mb-6 group-hover:text-emerald-600 dark:group-hover:text-[#00e0ff] transition-colors duration-500">
+                  <h3 className="text-2xl md:text-4xl font-bold text-zinc-900  dark:text-white mb-6 group-hover:text-emerald-600 dark:group-hover:text-[#00e0ff] transition-colors duration-500">
                     {pub.title}
                   </h3>
                   <div className="flex flex-wrap gap-x-4 gap-y-2 mb-8 text-zinc-500 dark:text-zinc-400 text-sm italic border-l-2 border-emerald-500/30 pl-4">

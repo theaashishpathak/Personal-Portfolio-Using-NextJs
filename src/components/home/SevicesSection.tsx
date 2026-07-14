@@ -11,7 +11,8 @@ import {
   Sparkles,
   Zap,
   Shield,
-  Terminal
+  Terminal,
+  CodeSquare
 } from "lucide-react";
 
 const SERVICES = [
@@ -34,10 +35,9 @@ const SERVICES = [
     iconBg: "#00e0ff"
   },
   {
-    icon: Smartphone,
-    title: "Mobile Apps",
-    description: "Cross-platform mobile apps with native performance",
-
+    icon: CodeSquare,
+    title: "Plugin Development",
+    description: "Highly customised plugin development and Customisations",
     gradient: "from-[#7000ff]/20 to-transparent",
     color: "#7000ff",
     iconBg: "#7000ff"
@@ -89,12 +89,12 @@ export default function ServicesSection() {
               className="relative group"
             >
               {/* Animated Border */}
-              <motion.div
+              {/* <motion.div
                 animate={{
                   opacity: hoveredIndex === index ? 1 : 0
                 }}
                 className="absolute -inset-px bg-gradient-to-r from-[#00ff88] to-[#00e0ff] rounded-md blur-sm"
-              />
+              /> */}
 
               <div className="relative p-8 rounded-2xl bg-white dark:bg-[#09090b] border border-zinc-200 dark:border-white/10 hover:border-transparent transition-all h-full">
                 {/* Icon */}

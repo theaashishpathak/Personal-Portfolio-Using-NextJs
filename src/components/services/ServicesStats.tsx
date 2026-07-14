@@ -10,32 +10,12 @@ import {
   Globe,
   Clock,
   Users,
-  Award,
-  TrendingUp
+ 
 } from "lucide-react";
 
 const stats = [
-  {
-    icon: Code2,
-    value: "50+",
-    label: "Websites Built",
-    description: "Production ready",
-    color: "#00ff88"
-  },
-  {
-    icon: Smartphone,
-    value: "15+",
-    label: "Mobile Apps",
-    description: "Cross-platform",
-    color: "#00e0ff"
-  },
-  {
-    icon: BarChart3,
-    value: "20+",
-    label: "BI Dashboards",
-    description: "Data insights",
-    color: "#7000ff"
-  },
+ 
+ 
   {
     icon: Globe,
     value: "20+",

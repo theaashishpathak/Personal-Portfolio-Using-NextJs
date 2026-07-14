@@ -20,7 +20,7 @@ const AWARDS = [
     id: 1,
     title: "Best Research Paper",
     event: "IEEE MRIE 2025 Conference",
-    date: "2024",
+    date: "2025",
     description:
       "Architecting IoT & Blockchain integration for secure industrial data ecosystems.",
     label: "International Publication",
@@ -30,11 +30,11 @@ const AWARDS = [
   },
   {
     id: 2,
-    title: "Top Performer - Python",
-    event: "HackerRank Global",
-    date: "2023",
+    title: "Campus to Corporate",
+    event: "Capgemini",
+    date: "2024",
     description:
-      "Ranked in the top percentile among 10,000+ engineers in algorithmic complexity.",
+      "Achieved Grade B during the training program for Data Analytics.",
     label: "Global Ranking",
     icon: <Zap size={24} />,
     color: "#00e0ff", // Cyan
@@ -44,7 +44,7 @@ const AWARDS = [
     id: 3,
     title: "Excellence in Development",
     event: "Mobrilz Private Limited",
-    date: "2024",
+    date: "2025",
     description:
       "Recognized for driving technical excellence in large-scale WordPress ecosystems.",
     label: "Industry Recognition",
@@ -168,7 +168,7 @@ export default function AwardsSection() {
           <div className="relative group">
             <div className="absolute -inset-0.5 bg-gradient-to-r from-[#00ff88] via-[#00e0ff] to-[#7000ff] rounded-full blur opacity-30 group-hover:opacity-60 transition duration-1000"></div>
             <a
-              href="/resume.pdf"
+              href="#"
               download
               className="relative flex items-center gap-4 px-10 py-5 bg-white dark:bg-black rounded-full text-zinc-900 dark:text-white transition-all duration-300"
             >
@@ -180,7 +180,7 @@ export default function AwardsSection() {
             </a>
           </div>
           <p className="mt-6 text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
-            Last Updated: Jan 2025 • Verified Credentials
+            Last Updated: Yesterday • Verified Credentials
           </p>
         </motion.div>
       </div>
