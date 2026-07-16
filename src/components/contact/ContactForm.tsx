@@ -39,13 +39,19 @@ export default function ModernContact() {
     };
 
     try {
+      // Add a timeout to avoid hanging requests
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000); // 15s
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
+        signal: controller.signal
       });
+      clearTimeout(timeout);
 
       const data = await response.json();
 
@@ -54,6 +60,9 @@ export default function ModernContact() {
       }
 
       setFormState("success");
+
+      // Announce success for assistive tech
+      setError(null);
 
       // Reset form after success
       if (nameRef.current) nameRef.current.value = "";
@@ -66,7 +75,11 @@ export default function ModernContact() {
         setFormState("idle");
       }, 5000);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      if (err instanceof DOMException && err.name === "AbortError") {
+        setError("Request timed out. Please try again.");
+      } else {
+        setError(err instanceof Error ? err.message : "Something went wrong");
+      }
       setFormState("idle");
     }
   };
@@ -257,21 +270,24 @@ export default function ModernContact() {
                   </label>
                 </div>
 
-                {/* Error Message */}
-                {error && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm"
-                  >
-                    ⚠️ {error}
-                  </motion.div>
-                )}
+                {/* ARIA status region for errors/success */}
+                <div aria-live="polite" role="status">
+                  {error && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm"
+                    >
+                      ⚠️ {error}
+                    </motion.div>
+                  )}
+                </div>
 
                 {/* Submit Button */}
                 <button
                   type="submit"
                   disabled={formState !== "idle"}
+                  aria-busy={formState === "sending"}
                   className="relative w-full py-5 bg-zinc-900 dark:bg-white text-white dark:text-black rounded-2xl font-black uppercase tracking-[0.3em] text-xs overflow-hidden group transition-all active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   <AnimatePresence mode="wait">

@@ -101,9 +101,7 @@ export default function SkillsSection() {
     return SKILLS.filter((skill) => skill.category === activeCategory);
   }, [activeCategory]);
 
-  // Debug function to check if clicks are working
   const handleCategoryClick = (category: string) => {
-    console.log("Category clicked:", category);
     setActiveCategory(category);
   };
 
@@ -149,6 +147,7 @@ export default function SkillsSection() {
             <button
               key={category}
               onClick={() => handleCategoryClick(category)}
+              aria-pressed={activeCategory === category}
               className={`px-5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer relative z-30 ${
                 activeCategory === category
                   ? "bg-[#00ff88] text-black"

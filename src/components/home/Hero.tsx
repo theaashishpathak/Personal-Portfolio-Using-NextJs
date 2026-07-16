@@ -106,12 +106,14 @@ export default function Hero() {
               {/* <div className="w-[1px]  bg-gradient-to-t from-[#00ff88] to-transparent opacity-20" /> */}
               <a
                 href="https://github.com/AashishPathak1"
+                aria-label="GitHub — opens in new tab"
                 className="dark:text-white/30 text-zinc-400 hover:text-[#00ff88] transition-colors"
               >
                 <GithubIcon size={20} />
               </a>
               <a
                 href="https://linkedin.com/in/aashish-pathak"
+                aria-label="LinkedIn — opens in new tab"
                 className="dark:text-white/30 text-zinc-400 hover:text-[#00ff88] transition-colors"
               >
                 <Linkedin size={20} />

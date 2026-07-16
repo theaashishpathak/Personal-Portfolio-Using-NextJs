@@ -13,10 +13,11 @@ export async function POST(request: Request) {
       );
     }
 
-    console.log("📨 Attempting to send email with config:");
-    console.log("SMTP_USER:", process.env.SMTP_USER);
-    console.log("SMTP_HOST:", process.env.SMTP_HOST);
-    console.log("SMTP_PORT:", process.env.SMTP_PORT);
+    if (process.env.NODE_ENV === "development") {
+      console.log("📨 Attempting to send email (development). SMTP host/port visible in development only.");
+      console.log("SMTP_HOST:", process.env.SMTP_HOST);
+      console.log("SMTP_PORT:", process.env.SMTP_PORT);
+    }
 
     // Configure email transporter with more options
     const transporter = nodemailer.createTransport({
@@ -37,7 +38,7 @@ export async function POST(request: Request) {
     // Verify connection config
     await transporter.verify();
 
-    console.log("✅ SMTP Connection verified");
+    if (process.env.NODE_ENV === "development") console.log("✅ SMTP Connection verified");
 
     // Email content
     const mailOptions = {
@@ -124,9 +125,9 @@ export async function POST(request: Request) {
     };
 
     // Send email
-    console.log("📤 Sending main email...");
+    if (process.env.NODE_ENV === "development") console.log("📤 Sending main email...");
     await transporter.sendMail(mailOptions);
-    console.log("✅ Main email sent");
+    if (process.env.NODE_ENV === "development") console.log("✅ Main email sent");
 
     // Send auto-reply to the user
     const autoReplyOptions = {
@@ -185,9 +186,9 @@ export async function POST(request: Request) {
       `
     };
 
-    console.log("📤 Sending auto-reply...");
+    if (process.env.NODE_ENV === "development") console.log("📤 Sending auto-reply...");
     await transporter.sendMail(autoReplyOptions);
-    console.log("✅ Auto-reply sent");
+    if (process.env.NODE_ENV === "development") console.log("✅ Auto-reply sent");
 
     return NextResponse.json(
       { message: "Email sent successfully" },
@@ -215,9 +216,11 @@ export async function POST(request: Request) {
         "Could not connect to email server. Please check your SMTP settings.";
     }
 
-    return NextResponse.json(
-      { error: errorMessage, details: err.message ?? String(err) },
-      { status: 500 }
-    );
+    const responseBody: { error: string; details?: string } = { error: errorMessage };
+    if (process.env.NODE_ENV === "development") {
+      responseBody.details = err.message ?? String(err);
+    }
+
+    return NextResponse.json(responseBody, { status: 500 });
   }
 }
