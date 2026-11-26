@@ -1,192 +1,177 @@
 "use client";
+
 import React from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import {
- 
-  Code2,
-
-  Download,
-  ExternalLink,
-  Cpu
-} from "lucide-react";
-
+import Image from "next/image";
+import { Download, ArrowRight, Check, Code2, Sparkles, Quote, Terminal } from "lucide-react";
+import GradientText from "@/components/ui/GradientText";
+import FloatingCard from "@/components/ui/FloatingCard";
 
 export default function AboutHero() {
-  const [isHovered, setIsHovered] = React.useState(false);
-
   return (
-    <section className="relative min-h-screen overflow-hidden">
-      {/* Animated Background */}
-      <div className="absolute inset-0">
-        {/* Gradient Orbs */}
-        <div className="absolute top-20 left-10 w-96 h-96 bg-[#00ff88]/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#00e0ff]/20 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-3xl" />
+    <section className="relative w-full min-h-[85vh] flex items-center justify-center pt-8 pb-16 px-4 sm:px-6 lg:px-8 overflow-visible">
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        {/* Left Column: Personal OS Identity Narrative */}
+        <div className="lg:col-span-6 flex flex-col items-start gap-6 z-10">
+          
+          {/* Editorial Label (No generic pill) */}
+          <div className="flex items-center gap-2 font-mono text-xs font-bold tracking-widest text-[#00f5a0] uppercase">
+            <span className="w-2 h-2 rounded-full bg-[#00f5a0] animate-pulse" />
+            <span>01 // DIGITAL IDENTITY &bull; PERSONAL OS</span>
+          </div>
 
-        {/* Grid Pattern */}
-        <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#1a1a1a_1px,transparent_1px)] [background-size:40px_40px] opacity-30" />
-      </div>
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight text-[#f8fafc] leading-[0.95] uppercase">
+            More Than <br />
+            Just <GradientText gradient="green-cyan">Code.</GradientText>
+          </h1>
 
-      <div className="relative max-w-7xl mx-auto px-4 md:px-6 pt-20 pb-20">
-        <div className="grid lg:grid-cols-2 gap-55 items-center">
-          {/* LEFT SIDE - CONTENT */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="space-y-8 "
-          >
-            {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="flex max-w-[230px] items-center gap-2 px-3 py-1 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/20 mb-6"
+          <p className="text-base sm:text-lg text-[#a7b0bb] max-w-lg leading-relaxed font-normal">
+            Hi! I&apos;m Aashish Pathak, a Software Developer who bridges engineering discipline with product intuition. I turn complex specifications into resilient, high-speed digital architectures specializing in WordPress, WooCommerce, and modern React/Next.js systems.
+          </p>
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-4 pt-1">
+            <a
+              href="/resume.pdf"
+              download="Aashish_Pathak_Resume.pdf"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#00f5a0] hover:bg-[#2dfcb7] text-[#020706] font-extrabold text-sm transition-all duration-300 shadow-[0_0_35px_rgba(0,245,160,0.4)] hover:shadow-[0_0_50px_rgba(0,245,160,0.65)] hover:scale-[1.02] active:scale-[0.98] select-none cursor-pointer"
             >
-              <span className="w-2 h-2 rounded-full bg-[#00ff88] animate-pulse" />
-              <span className="text-xs  animated-gradient-text font-bold uppercase tracking-widest text-[#009e60] dark:text-[#00ff88]">
-                Available for Freelance
-              </span>
-            </motion.div>
+              <Download size={16} />
+              <span>Download Resume</span>
+            </a>
 
-            {/* Title with Animation */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="space-y-4"
+            <a
+              href="/contact-me"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full liquid-glass hover:bg-[rgba(12,30,26,0.85)] text-[#f8fafc] hover:border-[#00f5a0]/40 font-bold text-sm transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] select-none cursor-pointer shadow-md"
             >
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-tight">
-                Hi, I&apos;m{" "}
-                <span className="bg-gradient-to-r from-[#009e60] via-[#00ff88] to-[#00e0ff] bg-clip-text text-transparent">
-                  Aashish
-                </span>
-              </h1>
-              <h2 className="text-3xl md:text-4xl font-bold text-zinc-600 dark:text-zinc-400">
-                Full-Stack Developer
-              </h2>
-            </motion.div>
+              <span>Let&apos;s Connect</span>
+              <ArrowRight size={16} />
+            </a>
+          </div>
 
-            {/* Description */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="space-y-4 text-zinc-600 dark:text-zinc-400 text-lg leading-relaxed"
-            >
-              <p>
-                I build exceptional digital experiences that combine beautiful
-                design with robust functionality. Specializing in modern web
-                technologies and cloud architecture.
-              </p>
-              <p className="border-l-4  dark:text-white border-[#00ff88] rounded-lg pl-4 italic">
-                Writing clean, maintainable code isn&apos;t just my job —
-                it&apos;s my passion.
-              </p>
-            </motion.div>
+          {/* Open to opportunities notice */}
+          <div className="pt-2 flex items-center gap-2.5 text-xs font-mono font-semibold text-[#00f5a0]">
+            <span className="w-2 h-2 rounded-full bg-[#00f5a0] animate-ping" />
+            <span>RUNTIME STATUS: READY FOR NEW OPPORTUNITIES</span>
+          </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4 mt-10">
-              <motion.a
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                href="/contact-us"
-                className="px-8 py-4 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold text-sm flex items-center gap-2 shadow-2xl"
-              >
-                Start a Project <ExternalLink size={16} />
-              </motion.a>
-
-              <motion.a
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                href="/resume.pdf"
-                className="px-8 py-4 rounded-full border border-zinc-200 dark:border-zinc-800 dark:text-white text-zinc-900 font-bold text-sm flex items-center gap-2 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
-              >
-                Resume <Download size={16} />
-              </motion.a>
+          {/* Quick Metrics Strip */}
+          <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl liquid-glass border border-white/10 mt-2 shadow-lg">
+            <div className="flex flex-col">
+              <span className="text-2xl sm:text-3xl font-black text-[#00f5a0]">3+</span>
+              <span className="text-[11px] font-medium text-[#a7b0bb]">Years Active</span>
             </div>
-          </motion.div>
-
-          {/* RIGHT SIDE - PROFILE PICTURE with 3D Effect */}
-          <div className="relative flex justify-center items-center order-1 lg:order-2 overflow-visible">
-            <motion.div
-              initial={{ opacity: 0, rotate: 5, scale: 0.9 }}
-              animate={{ opacity: 1, rotate: 0, scale: 1 }}
-              transition={{ duration: 1, ease: "easeOut" }}
-              className="relative w-[300px] h-[400px] md:w-[400px] md:h-[500px] bg-zinc-100 dark:bg-zinc-900 p-3 rounded-2xl shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] border border-white/10 overflow-visible"
-            >
-              <div className="w-full h-full rounded-xl overflow-hidden bg-zinc-200 dark:bg-zinc-800">
-                <img
-                  src="/me.png"
-                  alt="Aashish Pathak"
-                  className="w-full h-full object-cover transition-all duration-700"
-                />
-              </div>
-
-              {/* FLOATING INSIGHT CARDS */}
-              {/* Card 1: Skill */}
-              {/* <motion.div
-                className="absolute -top-8 -right-10 p-4 rounded-2xl bg-white dark:bg-[#111] border border-zinc-200 dark:border-zinc-800 shadow-xl animate-float z-[60]"
-                style={{ animationDelay: "1s" }}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-[#00ff88]/10 rounded-lg text-[#009e60] dark:text-[#00ff88]">
-                    <Code2 size={24} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase font-bold text-zinc-400">
-                      Main Focus
-                    </p>
-                    <p className="text-sm font-bold dark:text-white text-zinc-900">
-                      WordPress / MERN
-                    </p>
-                  </div>
-                </div>
-              </motion.div> */}
-
-              {/* Card 2: Status */}
-              {/* <motion.div
-                className="absolute -bottom-6 -left-10 p-4 rounded-2xl bg-white dark:bg-[#111] border border-zinc-200 dark:border-zinc-800 shadow-xl animate-float z-[60]"
-                style={{ animationDelay: "0s" }}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-[#00e0ff]/10 rounded-lg text-[#00c2ff]">
-                    <Cpu size={24} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase font-bold text-zinc-400">
-                      Exploring
-                    </p>
-                    <p className="text-sm font-bold dark:text-white text-zinc-900">
-                      Next / Node.js
-                    </p>
-                  </div>
-                </div>
-              </motion.div> */}
-            </motion.div>
+            <div className="flex flex-col">
+              <span className="text-2xl sm:text-3xl font-black text-[#00d9ff]">20+</span>
+              <span className="text-[11px] font-medium text-[#a7b0bb]">Projects Shipped</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-2xl sm:text-3xl font-black text-[#8b5cf6]">10+</span>
+              <span className="text-[11px] font-medium text-[#a7b0bb]">Happy Clients</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-2xl sm:text-3xl font-black text-[#00f5a0]">100%</span>
+              <span className="text-[11px] font-medium text-[#a7b0bb]">Commitment</span>
+            </div>
           </div>
         </div>
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-            className="flex flex-col items-center gap-2"
-          >
-            <span className="text-xs text-zinc-500">Scroll to explore</span>
-            <div className="w-6 h-10 border-2 border-zinc-400 rounded-full flex justify-center">
-              <motion.div
-                animate={{ y: [0, 15, 0] }}
-                transition={{ repeat: Infinity, duration: 1.5 }}
-                className="w-1 h-2 bg-[#00ff88] rounded-full mt-2"
+
+        {/* Right Column: Personal Operating System Visual with Projecting Foreground Layers */}
+        <div className="lg:col-span-6 relative flex items-center justify-center min-h-[500px] overflow-visible">
+          
+          {/* Ambient Lighting in Back */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[radial-gradient(circle,rgba(0,217,255,0.18)_0%,transparent_70%)] blur-[90px] pointer-events-none -z-10" />
+
+          {/* Core Identity Canvas Chamber */}
+          <div className="relative w-full max-w-lg aspect-square rounded-[36px] p-3.5 liquid-glass border border-white/20 shadow-[0_25px_80px_rgba(0,0,0,0.85)] flex items-center justify-center">
+            
+            {/* Portrait Image with Cinematic Depth Gradient */}
+            <div className="relative w-full h-full rounded-[28px] overflow-hidden bg-[#040c0a]">
+              <Image
+                src="/me.jpg"
+                alt="Aashish Pathak"
+                fill
+                priority
+                className="object-cover opacity-90 hover:scale-105 transition-transform duration-700"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#020706] via-transparent to-transparent opacity-85 pointer-events-none" />
+
+              {/* Corner Tech Brackets */}
+              <div className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#00f5a0]/60 pointer-events-none" />
+              <div className="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-[#00f5a0]/60 pointer-events-none" />
+              <div className="absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-[#00f5a0]/60 pointer-events-none" />
+              <div className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-[#00f5a0]/60 pointer-events-none" />
             </div>
-          </motion.div>
-        </motion.div>
+
+            {/* FOREGROUND OBJECT 1: Floating Currently Focused On Pill (Extending Top-Left) */}
+            <FloatingCard
+              delay={0.2}
+              yOffset={7}
+              className="absolute -top-6 -left-6 max-w-[210px] !bg-[rgba(6,18,15,0.95)] !border-[#00f5a0]/40 !p-3.5 z-20 shadow-[0_15px_40px_rgba(0,0,0,0.8)] hidden sm:block"
+            >
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-[#00f5a0] mb-2 uppercase tracking-wide">
+                <Sparkles size={12} />
+                <span>Active Focus</span>
+              </div>
+              <ul className="space-y-1 text-[11px] text-[#a7b0bb]">
+                <li className="flex items-center gap-1.5">
+                  <Check size={12} className="text-[#00f5a0]" />
+                  <span>WordPress &amp; WooCommerce</span>
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <Check size={12} className="text-[#00d9ff]" />
+                  <span>React &amp; Next.js 15</span>
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <Check size={12} className="text-[#8b5cf6]" />
+                  <span>Custom Plugin Engines</span>
+                </li>
+              </ul>
+            </FloatingCard>
+
+            {/* FOREGROUND OBJECT 2: Floating Quote Pill (Extending Top-Right) */}
+            <FloatingCard
+              delay={0.5}
+              yOffset={-8}
+              className="absolute -top-4 -right-6 max-w-[200px] !bg-[rgba(10,12,24,0.95)] !border-[#8b5cf6]/40 !p-3.5 z-20 shadow-[0_15px_40px_rgba(0,0,0,0.8)] hidden sm:block"
+            >
+              <Quote size={15} className="text-[#a78bfa] mb-1" />
+              <p className="text-[10px] italic font-serif text-[#f8fafc] leading-relaxed">
+                &ldquo;Good software is not just about code, it&apos;s about solving real problems.&rdquo;
+              </p>
+              <p className="text-[9px] font-mono font-bold text-[#a78bfa] mt-1.5 uppercase">
+                &mdash; Aashish Pathak
+              </p>
+            </FloatingCard>
+
+            {/* FOREGROUND OBJECT 3: Sticky Note Ideas Checklist (Extending Bottom-Left) */}
+            <FloatingCard
+              delay={0.7}
+              yOffset={6}
+              className="absolute -bottom-6 -left-4 !bg-[#1b1c11]/95 !border-yellow-400/40 !p-3.5 z-20 shadow-[0_15px_40px_rgba(0,0,0,0.8)]"
+            >
+              <div className="text-[11px] font-mono text-yellow-300 space-y-0.5 font-bold">
+                <div>✓ Ideas</div>
+                <div>✓ Code</div>
+                <div>✓ Build</div>
+                <div>✓ Ship &amp; Iterate 🚀</div>
+              </div>
+            </FloatingCard>
+
+            {/* FOREGROUND OBJECT 4: Meaningful Experiences (Extending Bottom-Right) */}
+            <FloatingCard
+              delay={0.9}
+              yOffset={-6}
+              className="absolute -bottom-6 -right-6 max-w-[180px] !bg-[rgba(6,18,15,0.95)] !border-[#00d9ff]/40 !p-3.5 text-right z-20 shadow-[0_15px_40px_rgba(0,0,0,0.8)] hidden sm:block"
+            >
+              <p className="text-[10px] font-mono font-semibold text-[#00d9ff]">
+                Turning concepts into enduring digital value &rarr;
+              </p>
+            </FloatingCard>
+          </div>
+
+        </div>
+
       </div>
     </section>
   );

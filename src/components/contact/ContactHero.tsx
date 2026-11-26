@@ -1,49 +1,154 @@
-// app/contact/ContactHero.tsx
 "use client";
+
 import React from "react";
-import { motion } from "framer-motion";
-import { MessageCircle, Sparkles, ArrowDown, Mail, Heart } from "lucide-react";
+import Image from "next/image";
+import {
+  Clock,
+  Briefcase,
+  Sparkles,
+  MessageSquare,
+  Code2,
+  Globe,
+} from "lucide-react";
+import SectionLabel from "@/components/ui/SectionLabel";
+import GradientText from "@/components/ui/GradientText";
+import FloatingCard from "@/components/ui/FloatingCard";
 
 export default function ContactHero() {
   return (
-    <section className="relative  flex items-center justify-center px-4 pt-12 pb-12 overflow-visible">
-      {/* Animated Background */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-[#00ff88]/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#00e0ff]/20 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-3xl" />
-      </div>
+    <section className="relative w-full min-h-[75vh] flex items-center justify-center pt-8 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        {/* Left Column: Communication Hub Headline */}
+        <div className="lg:col-span-6 flex flex-col items-start gap-6 z-10">
+          <SectionLabel label="GET IN TOUCH" variant="green" />
 
-      <div className="max-w-6xl mx-auto text-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex max-w-[230px] items-center gap-2 px-3 py-1 rounded-full bg-[#00ff88]/10 border border-[#00ff88]/20 mb-6"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#00ff88] animate-pulse" />
-            <span className="text-xs   text-center animated-gradient-text font-bold uppercase tracking-widest text-[#009e60] dark:text-[#00ff88]">
-              Get In Touch
-            </span>
-          </motion.div>
-          {/* Main Title */}
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-6">
-            Start a{" "}
-            <span className="bg-gradient-to-r from-[#009e60] via-[#00ff88] to-[#00e0ff] bg-clip-text text-transparent">
-              Conversation.
-            </span>
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-[#f8fafc] leading-[1.05]">
+            Let&apos;s Build <br />
+            Something <br />
+            <GradientText gradient="green-cyan">Amazing Together.</GradientText>
           </h1>
 
-          {/* Subtitle */}
-          <p className="text-lg md:text-xl text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto mb-8">
-            Generally we reply in 24 hours{" "}
+          <p className="text-base sm:text-lg text-[#a7b0bb] max-w-lg leading-relaxed">
+            Have a project in mind, a question, or just want to say hello?
+            I&apos;d love to hear from you. Whether it&apos;s a freelance
+            opportunity, collaboration, or a tech discussion &mdash; my inbox is
+            always open!
           </p>
-        </motion.div>
+
+          {/* 3 Quick Value Stats */}
+          <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-[rgba(8,20,18,0.65)] backdrop-blur-xl border border-white/10 mt-2">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-[#00f5a0]/15 text-[#00f5a0]">
+                <Clock size={18} />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-[#f8fafc]">
+                  Quick Response
+                </p>
+                <p className="text-[10px] text-[#66717d]">Within 24 hours</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-[#00d9ff]/15 text-[#00d9ff]">
+                <Briefcase size={18} />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-[#f8fafc]">Open To</p>
+                <p className="text-[10px] text-[#66717d]">
+                  Freelance / Projects
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-[#8b5cf6]/15 text-[#8b5cf6]">
+                <Sparkles size={18} />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-[#f8fafc]">Impact Focus</p>
+                <p className="text-[10px] text-[#66717d]">Ideas Into Reality</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Communication Hub Scene */}
+        <div className="lg:col-span-6 relative flex items-center justify-center">
+          <div className="relative w-full max-w-lg aspect-square rounded-3xl p-3 bg-gradient-to-tr from-[#081412] to-[rgba(12,30,26,0.6)] border border-white/15 shadow-[0_20px_70px_rgba(0,0,0,0.8)] flex items-center justify-center overflow-hidden">
+            <div className="relative w-full h-full rounded-2xl overflow-hidden bg-black/40">
+              <Image
+                src="/vector image.jpg"
+                alt="Aashish Pathak Communication Hub"
+                fill
+                priority
+                className="object-cover opacity-85 hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#020706] via-transparent to-transparent opacity-80" />
+            </div>
+
+            {/* Floating Badge 1: Good Ideas Start With Conversation */}
+            <FloatingCard
+              delay={0.2}
+              yOffset={7}
+              className="absolute top-4 left-4 max-w-[190px] !bg-[#081714]/95 !border-[#00f5a0]/30 !p-3.5 hidden sm:block"
+            >
+              <p className="text-xs font-serif italic text-[#00f5a0]">
+                &ldquo;Good Ideas
+              </p>
+              <p className="text-xs font-serif italic text-[#f8fafc]">
+                Start with a Conversation&rdquo;
+              </p>
+            </FloatingCard>
+
+            {/* Floating Badge 2: Collaboration keywords */}
+            <FloatingCard
+              delay={0.6}
+              yOffset={-8}
+              className="absolute top-4 right-4 max-w-[150px] !bg-[#0b1b17]/95 !border-[#00d9ff]/30 !p-3 hidden sm:block"
+            >
+              <div className="text-[10px] space-y-1 text-[#a7b0bb]">
+                <div className="text-[#00f5a0] font-semibold">Code</div>
+                <div className="text-[#00d9ff] font-semibold">Discuss</div>
+                <div className="text-[#8b5cf6] font-semibold">Collaborate</div>
+                <div className="text-[#f8fafc] font-semibold">
+                  Grow Together
+                </div>
+              </div>
+            </FloatingCard>
+
+            {/* Floating Badge 3: Coffee Mug */}
+            <FloatingCard
+              delay={0.4}
+              yOffset={6}
+              className="absolute bottom-6 left-6 !bg-[#131122]/95 !border-[#8b5cf6]/30 !p-3.5 flex items-center gap-3"
+            >
+              <div className="p-2 rounded-xl bg-[#8b5cf6]/20 text-[#a78bfa]">
+                <MessageSquare size={18} />
+              </div>
+              <div className="text-left">
+                <p className="text-[10px] uppercase font-bold text-[#a78bfa]">
+                  Connect
+                </p>
+                <p className="text-xs font-bold text-[#f8fafc]">
+                  Inbox Always Open
+                </p>
+              </div>
+            </FloatingCard>
+
+            {/* Floating Badge 4: Design Develop Deploy Grow */}
+            <FloatingCard
+              delay={0.8}
+              yOffset={-6}
+              className="absolute bottom-6 right-6 !bg-[#081512]/95 !border-white/20 !p-3 hidden sm:flex flex-col gap-0.5 text-right text-[10px] font-semibold text-[#a7b0bb]"
+            >
+              <span className="text-[#00f5a0]">Design</span>
+              <span className="text-[#00d9ff]">Develop</span>
+              <span className="text-[#8b5cf6]">Deploy</span>
+              <span className="text-[#f8fafc]">Grow</span>
+            </FloatingCard>
+          </div>
+        </div>
       </div>
     </section>
   );
