@@ -396,7 +396,7 @@ export const PROJECTS: Project[] = [
       }
     ],
     featured: true,
-    github: "https://github.com/AashishPathak1/ShowMyBooks",
+    github: "https://github.com/theaashishpathak/ShowMyBooks",
     demo: "https://showmybooks.onrender.com/"
   },
   {
@@ -493,7 +493,7 @@ export const PROJECTS: Project[] = [
       }
     ],
     featured: true,
-    github: "https://github.com/AashishPathak1/Music-Store-New-Version",
+    github: "https://github.com/theaashishpathak/Music-Store-New-Version",
     demo: "https://music-store-free-itunes.netlify.app"
   },
   {
@@ -519,7 +519,7 @@ export const PROJECTS: Project[] = [
         alt: "Life Expectancy Power BI dashboard"
       }
     ],
-    displayUrl: "github.com/AashishPathak1/life-Expectancy-Report",
+    displayUrl: "github.com/theaashishpathak/life-Expectancy-Report",
     handwrittenNote: "200+ countries",
     tech: ["Power BI", "DAX", "SQL", "Data Modeling"],
     specs: [
@@ -593,7 +593,7 @@ export const PROJECTS: Project[] = [
       }
     ],
     featured: true,
-    github: "https://github.com/AashishPathak1/life-Expectancy-Report"
+    github: "https://github.com/theaashishpathak/life-Expectancy-Report"
   },
 
   // --- Highlighted WordPress Client Projects ---

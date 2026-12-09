@@ -62,8 +62,8 @@ export default function Footer() {
     mass: 0.4,
   });
 
-  const parallaxX = useTransform(smoothProgress, [0, 1], ["-5%", "5%"]);
-  const parallaxY = useTransform(smoothProgress, [0, 1], [20, 0]);
+  const parallaxX = useTransform(smoothProgress, [0, 1], ["-3%", "3%"]);
+  const parallaxY = useTransform(smoothProgress, [0, 1], [12, 0]);
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -81,13 +81,13 @@ export default function Footer() {
       {/* Parallax Full-Name Background Watermark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-x-0 bottom-4 sm:bottom-2 flex items-center justify-center overflow-hidden"
+        className="pointer-events-none select-none absolute inset-x-0 bottom-2 sm:bottom-1 flex items-center justify-center overflow-hidden px-4 py-1"
       >
         <motion.span
           style={
             prefersReducedMotion ? undefined : { x: parallaxX, y: parallaxY }
           }
-          className="font-syne text-[12.5vw] sm:text-[10.5vw] font-extrabold uppercase tracking-tighter leading-none text-neutral-900/[0.04] dark:text-white/[0.032] whitespace-nowrap will-change-transform"
+          className="font-syne text-[10.5vw] sm:text-[9.5vw] font-extrabold uppercase tracking-tight leading-[1.18] text-neutral-900/[0.04] dark:text-white/[0.032] whitespace-nowrap will-change-transform"
         >
           Aashish
         </motion.span>

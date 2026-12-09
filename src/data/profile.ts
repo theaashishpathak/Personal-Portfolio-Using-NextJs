@@ -28,8 +28,8 @@ export const PROFILE = {
   socials: [
     {
       name: "GitHub",
-      href: "https://github.com/AashishPathak1",
-      handle: "AashishPathak1"
+      href: "https://github.com/theaashishpathak",
+      handle: "theaashishpathak"
     },
     {
       name: "LinkedIn",

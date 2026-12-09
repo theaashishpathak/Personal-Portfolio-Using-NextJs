@@ -10,41 +10,41 @@ import "./globals.css";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  display: "swap"
+  display: "swap",
 });
 
 const syne = Syne({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-syne",
-  display: "swap"
+  display: "swap",
 });
 
 const caveat = Caveat({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-caveat",
-  display: "swap"
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   variable: "--font-jetbrains-mono",
-  display: "swap"
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: `${PROFILE.name} — ${PROFILE.role}`,
+  title: `${PROFILE.name} | ${PROFILE.role}`,
   description: PROFILE.summary,
   icons: {
     icon: "/images/portrait-cutout.png",
-    apple: "/images/portrait-cutout.png"
-  }
+    apple: "/images/portrait-cutout.png",
+  },
 };
 
 export default function RootLayout({
-  children
+  children,
 }: {
   children: React.ReactNode;
 }) {

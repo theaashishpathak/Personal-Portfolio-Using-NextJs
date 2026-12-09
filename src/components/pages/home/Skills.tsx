@@ -46,8 +46,8 @@ function MarqueeRow({
   const track = [...skills, ...skills];
 
   return (
-    <div className="overflow-hidden py-1.5">
-      <div className={`flex w-max gap-3.5 ${animationClass}`}>
+    <div className="w-full overflow-hidden py-1.5">
+      <div className={`gap-3.5 pr-3.5 ${animationClass}`}>
         {track.map((skill, idx) => (
           <SkillBadge key={`${skill.name}-${idx}`} skill={skill} />
         ))}

@@ -73,37 +73,49 @@
   background-size: 10px 10px;
 }
 
-/* GPU-composited marquee tracks for Skills rows (zero main-thread scroll jank) */
+/* GPU-composited marquee tracks for Skills rows (mobile & desktop safe) */
 @keyframes skill-marquee-left {
-  from {
-    transform: translate3d(0, 0, 0);
+  0% {
+    transform: translate3d(0%, 0, 0);
   }
-  to {
+  100% {
     transform: translate3d(-50%, 0, 0);
   }
 }
 
 @keyframes skill-marquee-right {
-  from {
+  0% {
     transform: translate3d(-50%, 0, 0);
   }
-  to {
-    transform: translate3d(0, 0, 0);
+  100% {
+    transform: translate3d(0%, 0, 0);
   }
 }
 
 .skill-marquee-row-1 {
-  animation: skill-marquee-left 26s linear infinite;
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: skill-marquee-left 24s linear infinite;
+  -webkit-animation: skill-marquee-left 24s linear infinite;
   will-change: transform;
 }
 
 .skill-marquee-row-2 {
-  animation: skill-marquee-right 30s linear infinite;
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: skill-marquee-right 28s linear infinite;
+  -webkit-animation: skill-marquee-right 28s linear infinite;
   will-change: transform;
 }
 
 .skill-marquee-row-3 {
-  animation: skill-marquee-left 36s linear infinite;
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: skill-marquee-left 32s linear infinite;
+  -webkit-animation: skill-marquee-left 32s linear infinite;
   will-change: transform;
 }
 
@@ -111,7 +123,8 @@
   .skill-marquee-row-1,
   .skill-marquee-row-2,
   .skill-marquee-row-3 {
-    animation: none;
+    animation-duration: 90s;
+    -webkit-animation-duration: 90s;
   }
 }
 
