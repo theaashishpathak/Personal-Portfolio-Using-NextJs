@@ -1,124 +1,68 @@
-# 🚀 Aashish Pathak – Portfolio (Next.js Version)
+# Aashish Pathak — Developer Portfolio
 
-This is my personal developer portfolio rebuilt from **Core HTML, CSS, and JavaScript** into a modern **Next.js + Tailwind CSS** architecture.
+Personal portfolio built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS 4**, and **Framer Motion**, featuring a restrained monochrome editorial design system, full light/dark theme support, scroll-spy navigation, dynamic project case-study pages, and a Nodemailer contact API.
 
-The goal of this upgrade was to improve:
+## Tech Stack
 
-- ⚡ Performance
-- 🧩 Component-based structure
-- 🎨 Maintainable styling
-- 🌙 Dark / Light theme support
-- 📱 Responsive design
-- 🚀 Scalability for future features
+- **Framework:** Next.js 16 (App Router, Turbopack)
+- **Language:** TypeScript & React 19
+- **Styling:** Tailwind CSS 4 (`@theme inline`)
+- **Theme:** `next-themes` (single global theme provider)
+- **Typography:** `Syne` (display), `Inter` (body/UI), `Caveat` (handwritten accents), `JetBrains Mono` (metadata) via `next/font/google`
+- **Motion & Icons:** Framer Motion, Lucide React
+- **Email:** Nodemailer (`/api/contact`)
 
----
+## Project Structure
 
-## 🎨 Theme Preview
+```text
+public/
+├── resume.pdf
+├── images/          # Hero backdrop, portrait, ink cutout, footer companion
+└── projects/        # Live homepage screenshots for all featured & WordPress projects
 
-### 🌙 Dark Mode
-
-![Dark Mode](/public/screenshot/dark-mode.png)
-
-### ☀️ Light Mode
-
-![Light Mode](/public/screenshot/light-mode.png)
-
----
-
-## 🛠 Tech Stack
-
-- **Framework:** Next.js (App Router)
-- **Language:** TypeScript / JavaScript
-- **Styling:** Tailwind CSS
-- **Icons:** Lucide React
-- **Fonts:** Playfair Display (next/font)
-- **Animations:** CSS + React interactions
-
----
-
-## 📂 Project Structure
-
-```
 src/
- ├── app/
- │   ├── layout.tsx      # Root layout
- │   ├── page.tsx        # Main landing page
- │   └── globals.css     # Global styles
- │
- ├── components/
- │   ├── Header.tsx      # Responsive navbar + theme toggle
- │   ├── Hero.tsx
- │   ├── About.tsx
- │   ├── Experience.tsx
- │   ├── Projects.tsx
- │   ├── Services.tsx
- │   ├── Skills.tsx
- │   ├── Achievements.tsx
- │   └── Contact.tsx
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   ├── globals.css
+│   ├── icon.png
+│   ├── projects/
+│   │   ├── page.tsx
+│   │   └── [slug]/page.tsx
+│   ├── achievements/page.tsx
+│   └── api/contact/route.ts
+├── components/
+│   ├── layout/      # Header, MobileNav, Footer, FooterMascot, SiteLoader, PageLoaderWrapper
+│   ├── providers/   # ThemeProvider
+│   ├── ui/          # Button, ProjectCard, SectionHeading, SkillBadge, SocialLinks
+│   └── pages/
+│       ├── home/    # HomePage, Hero, About, Experience, Skills, Projects, Education, Contact
+│       ├── projects/# ProjectPage, ProjectDetailView
+│       └── achievements/ # AchievementPage
+├── data/            # Typed content modules (profile, navigation, experience, skills, projects, education, achievements)
+└── lib/             # Shared animation variants & utility helpers
 ```
 
----
+## Getting Started
 
-## ✨ Features
+1. Install dependencies:
 
-### ✔ Responsive Header
+```bash
+npm install
+```
 
-- Desktop navigation
-- Mobile hamburger menu
-- Scroll-based styling
+2. Configure SMTP environment variables in `.env.local` (see `.env.example`) for the contact form.
 
-### ✔ Dark / Light Mode
-
-- Default dark mode
-- Global theme switching
-- Tailwind `dark:` classes
-
-### ✔ Premium UI
-
-- Glassmorphism header
-- Gradient branding
-- Smooth transitions
-
-### ✔ Performance Upgrade
-
-- Converted from vanilla JS to React components
-- Optimized font loading with `next/font`
-- Cleaner state-driven UI
-
----
-
-## 🚀 Getting Started
-
-Run the development server:
+3. Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Open:
+4. Run quality checks:
 
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
 ```
-http://localhost:3000
-```
-
----
-
-## 🎯 Future Improvements
-
-Planned upgrades:
-
-- Scroll-based active navigation indicator
-- Smooth section animations
-- Project filtering system
-- Blog / Articles section
-- Performance optimization
-- SEO improvements
-- Deployment on Vercel
-
----
-
-## 👨‍💻 Author
-
-**Aashish Pathak**
-
-Portfolio rebuilt using Next.js to follow modern frontend architecture and best practices.

@@ -1,47 +1,76 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useTheme } from "next-themes";
 import { Menu, X, Sun, Moon, ArrowUpRight } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { NAV_ITEMS } from "@/data/navigation";
+import { PROFILE } from "@/data/profile";
+import MobileNav from "./MobileNav";
 
-const navItems = [
-  { name: "HOME", href: "/" },
-  { name: "ABOUT ME", href: "/about" },
-  { name: "PROJECTS", href: "/projects" },
-  { name: "ACHIEVEMENTS", href: "/achievements" },
-  { name: "SERVICES", href: "/services" }
-];
+const TRACKED_SECTIONS = [
+  "home",
+  "about",
+  "experience",
+  "projects",
+  "achievements"
+] as const;
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [darkMode, setDarkMode] = useState(true);
   const [mounted, setMounted] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("home");
   const pathname = usePathname();
-  const logoSrc = darkMode ? "/logo-dark.png" : "/logo-light.png";
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
 
-  // Avoid SSR/client logo+theme mismatch flash
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 30,
+    restDelta: 0.001
+  });
+
   useEffect(() => {
     const frame = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  // Scroll effect
+  // Zero-reflow IntersectionObserver scroll-spy for homepage sections
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (pathname !== "/") return;
 
-  // Theme control
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-  }, [darkMode]);
+    const elements = TRACKED_SECTIONS.map((id) =>
+      document.getElementById(id)
+    ).filter((el): el is HTMLElement => el !== null);
 
-  // Lock body scroll when mobile menu is open
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top
+          );
+
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: 0
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
@@ -49,199 +78,161 @@ export default function Header() {
     };
   }, [menuOpen]);
 
-  // Close mobile menu on route change
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMenuOpen(false);
+    const frame = requestAnimationFrame(() => setMenuOpen(false));
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname?.startsWith(href);
+  const isActive = (href: string) => {
+    if (pathname === "/") {
+      if (href === "/") return activeSection === "home";
+      if (href === "/#about") return activeSection === "about";
+      if (href === "/#experience") return activeSection === "experience";
+      if (href === "/projects") return activeSection === "projects";
+      if (href === "/achievements") return activeSection === "achievements";
+      return false;
+    }
 
-  const capsuleClasses = (extra = "") =>
-    `flex items-center rounded-full border transition-all duration-500 ${
-      scrolled
-        ? "bg-white/90 dark:bg-[#09090b]/90 backdrop-blur-md shadow-xl shadow-zinc-900/5 dark:shadow-black/40 border-zinc-200 dark:border-[#00ff88]/20"
-        : "bg-white dark:bg-[#09090b] shadow-lg shadow-zinc-900/5 dark:shadow-none border-zinc-100 dark:border-transparent"
-    } ${extra}`;
+    if (href === "/") return false;
+    if (href.startsWith("/#")) return false;
+    return pathname?.startsWith(href) ?? false;
+  };
+
+  const toggleTheme = () => setTheme(isDark ? "light" : "dark");
 
   return (
-    <header className="sticky top-0 left-0 w-full z-50 px-4 md:px-12 transition-all duration-500 pt-6">
-      <div className="mx-auto max-w-7xl flex items-center justify-between gap-4">
-        {/* LEFT CAPSULE */}
-        <div className={capsuleClasses("gap-8 px-6 py-2.5")}>
-          {/* LOGO */}
-          <Link href="/" className="flex items-center group shrink-0">
-            {mounted ? (
-              <Image
-                src={logoSrc}
-                alt="Aashish Pathak Logo"
-                width={100}
-                height={36}
-                className="object-contain h-9 w-auto transition-opacity duration-300"
-                priority
-              />
-            ) : (
-              <div className="h-9 w-[100px]" aria-hidden />
-            )}
-          </Link>
+    <header className="sticky top-0 left-0 w-full z-50 px-4 sm:px-6 lg:px-8 pt-4 pb-2">
+      {/* Subtle 2.5px warm sand scroll progress bar */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#9a6b3e] dark:bg-[#d4b483] origin-left z-[60] pointer-events-none"
+      />
 
-          {/* DESKTOP NAV */}
-          <nav className="hidden lg:flex items-center gap-6 border-l border-zinc-200 dark:border-zinc-800 pl-8">
-            {navItems.map((item) => {
-              const active = isActive(item.href);
-              return (
-                
-                <a
-  key={item.name}
-  href={item.href}
-  aria-current={active ? "page" : undefined}
-  className={`relative flex items-center gap-2 text-[15px] font-semibold tracking-tight transition-colors whitespace-nowrap py-1 ${
-    active
-      ? "text-emerald-600 dark:text-[#00ff88]"
-      : "text-zinc-600 dark:text-white hover:text-emerald-600 dark:hover:text-[#00ff88]"
-  }`}
->
-  {active && (
-    <motion.span
-      layoutId="nav-active-dot"
-      className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-[#00ff88]"
-      transition={{
-        type: "spring",
-        stiffness: 380,
-        damping: 30,
-      }}
-    />
-  )}
+      {/* Permanent floating pill header */}
+      <div className="mx-auto max-w-5xl flex items-center justify-between rounded-full bg-white/85 dark:bg-neutral-900/85 backdrop-blur-xl border border-neutral-200/80 dark:border-neutral-800/90 shadow-lg ring-1 ring-black/5 dark:ring-white/5 px-4 sm:px-5 py-2">
+        {/* Brand */}
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 group shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100 rounded-full"
+        >
+          <div className="relative size-8 rounded-full overflow-hidden border border-neutral-200 dark:border-neutral-700 bg-white shrink-0">
+            <Image
+              src={PROFILE.headerAvatar}
+              alt={PROFILE.name}
+              fill
+              sizes="32px"
+              className="object-cover object-top"
+              priority
+            />
+          </div>
+          <span className="font-syne text-base font-extrabold tracking-tight text-neutral-900 dark:text-neutral-100">
+            {PROFILE.firstName}
+            <span className="text-[#9a6b3e] dark:text-[#d4b483]">.</span>
+          </span>
+        </Link>
 
-  {item.name}
-</a>
-              );
-            })}
-          </nav>
-        </div>
+        {/* Desktop Nav (no leading dot on active item) */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-1"
+        >
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap ${
+                  active
+                    ? "bg-neutral-900/[0.07] text-neutral-900 dark:bg-white/[0.10] dark:text-neutral-100 ring-1 ring-inset ring-neutral-900/10 dark:ring-white/10 font-semibold"
+                    : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100/70 dark:hover:bg-neutral-800/60"
+                }`}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
+        </nav>
 
-        {/* RIGHT CAPSULE */}
-        <div className={capsuleClasses("gap-2 px-3 py-2")}>
-          {/* Contact Us — desktop only */}
-          <a
-            href="/contact-me"
-            className={`hidden xl:flex px-4 text-[15px] font-bold transition-colors ${
-              isActive("/contact-me")
-                ? "text-emerald-600 dark:text-[#00ff88]"
-                : "text-zinc-900 dark:text-white hover:text-emerald-600 dark:hover:text-[#00ff88]"
-            }`}
-          >
-            CONTACT ME
-          </a>
-
-          {/* Hire Me — desktop only */}
-          <a
-            href="mailto:mr.aashishpathak.official@gmail.com"
-            className="hidden xl:flex items-center gap-2 px-6 py-2.5 rounded-full text-[13px] font-bold transition-transform bg-[#00ff88] dark:bg-gradient-to-br dark:from-[#009e60] dark:to-[#00ff88] text-black dark:text-[#09090b] hover:scale-[1.03] active:scale-[0.97] shadow-[0_0_20px_-6px_rgba(0,255,136,0.6)]"
-          >
-            HIRE ME
-            <ArrowUpRight size={14} strokeWidth={3} />
-          </a>
-
+        {/* Right Actions */}
+        <div className="flex items-center gap-2">
           {/* Theme Toggle */}
           <button
-            onClick={() => setDarkMode(!darkMode)}
-            title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-            className="relative p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors overflow-hidden"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={
+              mounted
+                ? isDark
+                  ? "Switch to light mode"
+                  : "Switch to dark mode"
+                : "Toggle theme"
+            }
+            title={
+              mounted
+                ? isDark
+                  ? "Switch to light mode"
+                  : "Switch to dark mode"
+                : "Toggle theme"
+            }
+            className="size-8 rounded-full border border-neutral-200/80 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors cursor-pointer"
           >
-            <AnimatePresence mode="wait" initial={false}>
-              {darkMode ? (
-                <motion.span
-                  key="sun"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.25 }}
-                  className="block"
-                >
-                  <Sun size={18} className="text-[#00ff88]" />
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="moon"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.25 }}
-                  className="block"
-                >
-                  <Moon size={18} className="text-zinc-600" />
-                </motion.span>
-              )}
-            </AnimatePresence>
+            {mounted ? (
+              <AnimatePresence mode="wait" initial={false}>
+                {isDark ? (
+                  <motion.span
+                    key="sun"
+                    initial={{ rotate: -90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: 90, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Sun size={15} />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="moon"
+                    initial={{ rotate: 90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: -90, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Moon size={15} />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            ) : (
+              <span className="size-3.5" aria-hidden />
+            )}
           </button>
 
-          {/* Mobile Menu Toggle */}
+          {/* Primary Pill CTA */}
+          <Link
+            href="/#contact"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-neutral-900 dark:bg-neutral-100 text-neutral-50 dark:text-neutral-950 px-4 py-1.5 text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition-all whitespace-nowrap"
+          >
+            Let&apos;s Talk
+            <ArrowUpRight size={14} />
+          </Link>
+
+          {/* Mobile Hamburger */}
           <button
-            onClick={() => setMenuOpen(!menuOpen)}
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="lg:hidden p-2 text-zinc-900 dark:text-white"
+            className="md:hidden size-8 rounded-full border border-neutral-200/80 dark:border-neutral-800 flex items-center justify-center text-neutral-900 dark:text-neutral-100 cursor-pointer"
           >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+            {menuOpen ? <X size={16} /> : <Menu size={16} />}
           </button>
         </div>
       </div>
 
-      {/* MOBILE NAV */}
-      <AnimatePresence initial={false}>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8, height: 0 }}
-            animate={{ opacity: 1, y: 0, height: "auto" }}
-            exit={{ opacity: 0, y: -8, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden mt-4 overflow-hidden bg-white dark:bg-[#09090b] rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-2xl"
-          >
-            <nav className="flex flex-col p-6 gap-1">
-              {navItems.map((item, i) => {
-                const active = isActive(item.href);
-                return (
-                  <motion.a
-                    key={item.name}
-                    href={item.href}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.04 }}
-                    onClick={() => setMenuOpen(false)}
-                    className={`flex items-center gap-2.5 py-2.5 text-lg font-bold transition-colors ${
-                      active
-                        ? "text-emerald-600 dark:text-[#00ff88]"
-                        : "text-zinc-900 dark:text-white hover:text-emerald-600 dark:hover:text-[#00ff88]"
-                    }`}
-                  >
-                    {active && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-[#00ff88]" />
-                    )}
-                    {item.name}
-                  </motion.a>
-                );
-              })}
-              <div className="h-px bg-zinc-100 dark:bg-zinc-800 my-3" />
-              <a
-                href="/contact-us"
-                onClick={() => setMenuOpen(false)}
-                className="text-emerald-600 dark:text-[#00ff88] font-bold py-1"
-              >
-                CONTACT US
-              </a>
-              <a
-                href="mailto:mr.aashishpathak.official@gmail.com"
-                className="flex items-center justify-center gap-2 mt-3 px-6 py-3 rounded-full text-sm font-bold bg-[#00ff88] dark:bg-linear-to-br dark:from-[#009e60] dark:to-[#00ff88] text-black dark:text-[#09090b]"
-              >
-                HIRE ME
-                <ArrowUpRight size={14} strokeWidth={3} />
-              </a>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <MobileNav
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        isActive={isActive}
+      />
     </header>
   );
 }

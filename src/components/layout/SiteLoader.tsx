@@ -1,83 +1,63 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React from "react";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { PROFILE } from "@/data/profile";
 
-const commands = [
-  "> Initializing Portfolio...",
-  "> Loading Components...",
-  "> Preparing UI...",
-  "> Starting Server...",
-  "> Here You Go!!"
-];
-
-export default function SiteLoader({ onComplete }: { onComplete: () => void }) {
-  const [visibleCommands, setVisibleCommands] = useState<string[]>([]);
-
-  useEffect(() => {
-    let index = 0;
-
-    const interval = setInterval(() => {
-      if (index < commands.length) {
-        setVisibleCommands((prev) => [...prev, commands[index]]);
-        index++;
-      } else {
-        clearInterval(interval);
-
-        setTimeout(() => {
-          onComplete();
-        }, 600);
-      }
-    }, 450);
-
-    return () => clearInterval(interval);
-  }, [onComplete]);
+export default function SiteLoader() {
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div
-      className="
-        fixed inset-0 z-[9999]
-        flex items-center justify-center
-        bg-white dark:bg-zinc-950
-        transition-all duration-500
-      "
+    <motion.div
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.35, ease: "easeInOut" }}
+      role="status"
+      aria-label="Loading portfolio"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#09090b] text-white select-none"
     >
-      <div
-        className="
-          w-[90%] max-w-3xl
-          rounded-xl border
-          border-zinc-300 dark:border-zinc-800
-          bg-zinc-100 dark:bg-zinc-900
-          shadow-2xl overflow-hidden
-        "
+      {/* Circular Monochrome Ink Portrait */}
+      <motion.div
+        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.86 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="relative size-28 sm:size-32 rounded-full overflow-hidden bg-white ring-1 ring-white/20 shadow-[0_0_50px_-10px_rgba(255,255,255,0.2)]"
       >
-        {/* Terminal Header */}
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-zinc-300 dark:border-zinc-800">
-          <div className="w-3 h-3 rounded-full bg-red-500" />
-          <div className="w-3 h-3 rounded-full bg-yellow-500" />
-          <div className="w-3 h-3 rounded-full bg-green-500" />
+        <Image
+          src={PROFILE.headerAvatar}
+          alt={PROFILE.name}
+          fill
+          priority
+          sizes="128px"
+          className="object-cover object-top"
+        />
+      </motion.div>
 
-          <span className="ml-4 text-xs text-zinc-600 dark:text-zinc-400">
-            aashish@portfolio:~
-          </span>
-        </div>
+      {/* Tracked Uppercase Name & Role */}
+      <motion.div
+        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.12 }}
+        className="mt-6 text-center px-4"
+      >
+        <p className="font-syne text-sm sm:text-base font-bold uppercase tracking-[0.35em] text-white">
+          {PROFILE.name}
+        </p>
+        <p className="mt-2 font-sans text-[10px] sm:text-xs font-medium uppercase tracking-[0.28em] text-neutral-500">
+          {PROFILE.role}
+        </p>
+      </motion.div>
 
-        {/* Terminal Body */}
-        <div className="p-6 font-mono min-h-[300px]">
-          {visibleCommands.map((cmd, index) => (
-            <div
-              key={index}
-              className="mb-3 text-green-600 dark:text-green-400 text-sm md:text-base"
-            >
-              {cmd}
-            </div>
-          ))}
-
-          <div className="flex items-center text-green-600 dark:text-green-400">
-            <span>$</span>
-            <span className="ml-2 w-3 h-5 bg-green-500 animate-pulse" />
-          </div>
-        </div>
+      {/* Subtle Minimalist Progress Line */}
+      <div className="mt-6 w-28 h-[2px] rounded-full bg-neutral-800 overflow-hidden">
+        <motion.div
+          initial={{ x: "-100%" }}
+          animate={{ x: "0%" }}
+          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+          className="h-full w-full bg-white"
+        />
       </div>
-    </div>
+    </motion.div>
   );
 }

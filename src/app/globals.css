@@ -1,91 +1,134 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-syne: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --surface-page: #fafafa;
+  --surface-card: #ffffff;
+  --surface-muted: #f4f4f5;
+  --ink-primary: #0a0a0a;
+  --ink-muted: #71717a;
+  --border-subtle: #e4e4e7;
+  --accent: #9a6b3e;
+}
+
+.dark {
+  --surface-page: #09090b;
+  --surface-card: #121215;
+  --surface-muted: #18181b;
+  --ink-primary: #fafafa;
+  --ink-muted: #a1a1aa;
+  --border-subtle: #27272a;
+  --accent: #d4b483;
+}
+
 @layer base {
   html {
-    @apply bg-white text-black;
-  }
-
-  html.dark {
-    @apply bg-black text-white;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
-    @apply min-h-screen transition-colors duration-300;
+    @apply min-h-screen font-sans antialiased transition-colors duration-300;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
   }
 }
 
-@keyframes gradientFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-/* Tailwind utility style */
-.animated-gradient-text {
-  background: linear-gradient(90deg, #00ff88, #00ffaa, #00e0ff, #00ff88);
-  background-size: 300% 300%;
-  animation: gradientFlow 12s ease infinite;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-@custom-variant dark (&:where(.dark, .dark *));
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-.cursor-blink::after {
-  content: "|";
-  animation: blink 1s infinite;
-  @apply text-[#00ff88] ml-1;
-}
-
-/* Subtle grid pattern for developer feel */
-.bg-grid-pattern {
+/* Subtle micro dot-grid texture for editorial cards */
+.bg-textured-card {
+  background-color: rgba(255, 255, 255, 0.96);
   background-image: radial-gradient(
     circle at 1px 1px,
-    rgba(0, 255, 136, 0.05) 1px,
+    rgba(10, 10, 10, 0.055) 0.75px,
     transparent 0
   );
-  background-size: 40px 40px;
+  background-size: 10px 10px;
 }
-.dark .bg-grid-pattern {
+
+.dark .bg-textured-card {
+  background-color: rgba(18, 18, 21, 0.92);
   background-image: radial-gradient(
     circle at 1px 1px,
-    rgba(0, 255, 136, 0.1) 1px,
+    rgba(255, 255, 255, 0.06) 0.75px,
     transparent 0
   );
+  background-size: 10px 10px;
 }
-@layer utilities {
-  .text-stroke {
-    -webkit-text-stroke: 1px rgba(120, 120, 120, 0.3);
-    color: transparent;
-  }
 
-  .dark .text-stroke {
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+/* GPU-composited marquee tracks for Skills rows (zero main-thread scroll jank) */
+@keyframes skill-marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
   }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
 
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0px) rotate(0deg);
-    }
-    50% {
-      transform: translateY(-20px) rotate(2deg);
-    }
+@keyframes skill-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
   }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
 
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
+.skill-marquee-row-1 {
+  animation: skill-marquee-left 26s linear infinite;
+  will-change: transform;
+}
+
+.skill-marquee-row-2 {
+  animation: skill-marquee-right 30s linear infinite;
+  will-change: transform;
+}
+
+.skill-marquee-row-3 {
+  animation: skill-marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-marquee-row-1,
+  .skill-marquee-row-2,
+  .skill-marquee-row-3 {
+    animation: none;
   }
+}
+
+/* Horizontal edge fade mask for Skills marquee rows */
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
 }
