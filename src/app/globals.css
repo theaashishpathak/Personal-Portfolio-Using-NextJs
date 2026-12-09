@@ -1,19 +1,122 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --background: #f5f6f8;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-soft: #eaeff5;
+  --text-primary: #151b27;
+  --text-secondary: #465268;
+  --text-muted: #66738a;
+  --border: rgb(19 31 52 / 12%);
+  --border-strong: rgb(19 31 52 / 22%);
+  --accent: #485de5;
+  --accent-strong: #3447c7;
+  --accent-secondary: #087d70;
+  --focus: #3048d8;
+
+  /* THE WORK UNFOLDS — Light: Architectural Canvas */
+  --unfolds-canvas: #eaeae5;
+  --unfolds-surface: #f4f4ef;
+  --unfolds-ink: #151619;
+  --unfolds-ink-secondary: #414247;
+  --unfolds-accent: #414aff;
+  --unfolds-signal: #d2f34a;
+  --unfolds-hairline: rgb(21 22 25 / 16%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0b0e14;
+  --surface: #121824;
+  --surface-raised: #192235;
+  --surface-soft: #202b40;
+  --text-primary: #f3f5fa;
+  --text-secondary: #b4bece;
+  --text-muted: #7f8a9d;
+  --border: rgb(220 230 255 / 12%);
+  --border-strong: rgb(220 230 255 / 22%);
+  --accent: #9aa8ff;
+  --accent-strong: #7184ff;
+  --accent-secondary: #62d7c4;
+  --focus: #c5ceff;
+
+  /* THE WORK UNFOLDS — Dark: Digital Instrument */
+  --unfolds-canvas: #0a0c11;
+  --unfolds-surface: #151820;
+  --unfolds-ink: #f1f0e9;
+  --unfolds-ink-secondary: #a7a8b0;
+  --unfolds-accent: #777cff;
+  --unfolds-signal: #d2f34a;
+  --unfolds-hairline: rgb(241 240 233 / 15%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-soft: var(--surface-soft);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-focus: var(--focus);
+  --color-unfolds-canvas: var(--unfolds-canvas);
+  --color-unfolds-surface: var(--unfolds-surface);
+  --color-unfolds-ink: var(--unfolds-ink);
+  --color-unfolds-ink-secondary: var(--unfolds-ink-secondary);
+  --color-unfolds-accent: var(--unfolds-accent);
+  --color-unfolds-signal: var(--unfolds-signal);
+  --color-unfolds-hairline: var(--unfolds-hairline);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+}
+
 @layer base {
   html {
-    @apply bg-white text-black;
-  }
-
-  html.dark {
-    @apply bg-black text-white;
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--text-primary);
   }
 
   body {
-    @apply min-h-screen transition-colors duration-300;
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    transition: background-color 180ms ease-out, color 180ms ease-out;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Legacy utilities preserved for existing routes until Phase 2–4 replacement */
 @keyframes gradientFlow {
   0% {
     background-position: 0% 50%;
@@ -26,7 +129,6 @@
   }
 }
 
-/* Tailwind utility style */
 .animated-gradient-text {
   background: linear-gradient(90deg, #00ff88, #00ffaa, #00e0ff, #00ff88);
   background-size: 300% 300%;
@@ -34,8 +136,6 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-
-@custom-variant dark (&:where(.dark, .dark *));
 
 @keyframes blink {
   50% {
@@ -49,7 +149,6 @@
   @apply text-[#00ff88] ml-1;
 }
 
-/* Subtle grid pattern for developer feel */
 .bg-grid-pattern {
   background-image: radial-gradient(
     circle at 1px 1px,
@@ -58,6 +157,7 @@
   );
   background-size: 40px 40px;
 }
+
 .dark .bg-grid-pattern {
   background-image: radial-gradient(
     circle at 1px 1px,
@@ -65,6 +165,7 @@
     transparent 0
   );
 }
+
 @layer utilities {
   .text-stroke {
     -webkit-text-stroke: 1px rgba(120, 120, 120, 0.3);

@@ -29,7 +29,7 @@ export default function CtaSection() {
             </h2>
 
             <p className="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl mx-auto mb-8">
-              Let's discuss your project and create a solution that drives real
+              Let&apos;s discuss your project and create a solution that drives real
               results
             </p>
 
