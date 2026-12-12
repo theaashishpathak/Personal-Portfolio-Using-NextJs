@@ -38,7 +38,7 @@ export const PROFILE = {
     },
     {
       name: "X",
-      href: "https://x.com/",
+      href: "https://x.com/theaashishpathak",
       handle: "@theaashishpathak"
     },
     {

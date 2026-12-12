@@ -62,6 +62,7 @@ function createWordPressProject(config: {
   motto: string;
   image: string;
   year?: string;
+  featured?: boolean;
   highlights: [string, string, string];
 }): Project {
   const liveUrl = `https://${config.domain}`;
@@ -172,6 +173,7 @@ function createWordPressProject(config: {
         ]
       }
     ],
+    featured: config.featured,
     isWordPress: true,
     demo: liveUrl
   };
@@ -492,7 +494,7 @@ export const PROJECTS: Project[] = [
         ]
       }
     ],
-    featured: true,
+    featured: false,
     github: "https://github.com/theaashishpathak/Music-Store-New-Version",
     demo: "https://music-store-free-itunes.netlify.app"
   },
@@ -592,7 +594,7 @@ export const PROJECTS: Project[] = [
         ]
       }
     ],
-    featured: true,
+    featured: false,
     github: "https://github.com/theaashishpathak/life-Expectancy-Report"
   },
 
@@ -610,6 +612,7 @@ export const PROJECTS: Project[] = [
     handwrittenNote: "Studio showcase",
     motto: "Minimalist digital presence built to let architectural work lead.",
     image: "/projects/latens-and-forma.png",
+    featured: true,
     highlights: [
       "Gallery-First Studio Layouts",
       "High-Resolution Image Optimization",
@@ -629,6 +632,7 @@ export const PROJECTS: Project[] = [
     handwrittenNote: "Fintech & capital",
     motto: "Clarity and institutional credibility translated into a crisp web experience.",
     image: "/projects/factor-two-capital.png",
+    featured: true,
     highlights: [
       "Structured Corporate Architecture",
       "Fast Core Web Vitals Tuning",

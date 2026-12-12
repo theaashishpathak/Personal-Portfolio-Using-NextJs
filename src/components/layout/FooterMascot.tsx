@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 
@@ -15,10 +15,16 @@ export default function FooterMascot() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.15 });
   const prefersReducedMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [quipIndex, setQuipIndex] = useState(0);
 
-  const shouldReveal = prefersReducedMotion || isInView;
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const shouldReveal = mounted && (prefersReducedMotion || isInView);
 
   const cycleQuip = () => {
     setQuipIndex((prev) => (prev + 1) % DEV_QUIPS.length);
@@ -27,8 +33,7 @@ export default function FooterMascot() {
   return (
     <div
       ref={containerRef}
-      className="hidden sm:flex flex-col items-end absolute right-4 lg:right-10 bottom-0 z-20 pointer-events-none select-none"
-      aria-hidden="true"
+      className="hidden xl:flex flex-col items-end absolute right-6 bottom-0 z-20 pointer-events-none select-none"
     >
       {/* Interactive mini terminal bubble */}
       <motion.div
@@ -48,13 +53,13 @@ export default function FooterMascot() {
       {/* Editorial manga-style ink developer illustration */}
       <motion.button
         type="button"
-        tabIndex={-1}
+        aria-label="Cycle developer note"
         onClick={cycleQuip}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        initial={
-          prefersReducedMotion ? { y: 0, opacity: 1 } : { y: 56, opacity: 0 }
-        }
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
+        initial={false}
         animate={
           shouldReveal
             ? { y: hovered ? -6 : 2, opacity: 1 }
@@ -65,7 +70,7 @@ export default function FooterMascot() {
             ? { duration: 0 }
             : { type: "spring", stiffness: 180, damping: 24, mass: 0.9 }
         }
-        className="pointer-events-auto relative w-28 h-28 lg:w-32 lg:h-32 mb-2 dark:mb-0 rounded-full dark:rounded-none overflow-hidden bg-[#09090b] dark:bg-transparent ring-2 ring-neutral-200 dark:ring-0 shadow-md dark:shadow-none cursor-pointer focus:outline-none will-change-transform"
+        className="pointer-events-auto relative w-28 h-28 lg:w-32 lg:h-32 mb-2 dark:mb-0 rounded-full dark:rounded-none overflow-hidden bg-[#09090b] dark:bg-transparent ring-2 ring-neutral-200 dark:ring-0 shadow-md dark:shadow-none cursor-pointer will-change-transform"
       >
         <Image
           src="/images/footer-dev-avatar.jpg"

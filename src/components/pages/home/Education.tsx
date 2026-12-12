@@ -3,12 +3,14 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Award, ArrowUpRight, GraduationCap } from "lucide-react";
+import { Award, ArrowUpRight } from "lucide-react";
 import { ACHIEVEMENT_HIGHLIGHTS, EDUCATION } from "@/data/education";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { fadeUp, VIEWPORT_ONCE } from "@/lib/animations";
 
 export default function Education() {
+  const [primaryDegree, ...priorSchooling] = EDUCATION;
+
   return (
     <section
       id="achievements"
@@ -16,17 +18,13 @@ export default function Education() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="05"
-          eyebrow="Credentials"
-          icon={<GraduationCap size={13} />}
           titleMuted="Education &"
           titlePrimary="Achievements"
-          metaNote="Verified"
           subtitle="Academic foundation in computer science alongside published IEEE research and certifications."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* LEFT COLUMN (5 cols): Verified Achievements & Research Summary */}
+          {/* LEFT COLUMN (5 cols): Flat Hairline-Divided Recognition Ledger (No Nested Cards) */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -34,9 +32,9 @@ export default function Education() {
             viewport={VIEWPORT_ONCE}
             className="lg:col-span-5 rounded-3xl border border-neutral-200/80 dark:border-neutral-800/80 bg-textured-card p-6 sm:p-7 shadow-xs"
           >
-            <div className="flex items-center justify-between mb-6">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                <Award size={15} />
+            <div className="flex items-center justify-between pb-4 border-b border-neutral-200/80 dark:border-neutral-800/80">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-800 dark:text-neutral-200">
+                <Award size={15} className="text-[#8a5d33] dark:text-[#d4b483]" />
                 <span>Research &amp; Recognition</span>
               </div>
               <Link
@@ -48,39 +46,36 @@ export default function Education() {
               </Link>
             </div>
 
-            <div className="space-y-4">
+            <div className="divide-y divide-neutral-200/80 dark:divide-neutral-800/80">
               {ACHIEVEMENT_HIGHLIGHTS.map((item) => (
-                <div
-                  key={item.id}
-                  className="rounded-2xl border border-neutral-200/70 dark:border-neutral-800/80 bg-white/90 dark:bg-neutral-900/80 p-4 transition-colors hover:border-neutral-300 dark:hover:border-neutral-700"
-                >
+                <div key={item.id} className="py-4 first:pt-5 last:pb-1">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="rounded-full bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 text-[10px] font-semibold text-neutral-700 dark:text-neutral-300">
+                    <span className="rounded-full bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
                       {item.badge}
                     </span>
-                    <span className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
+                    <span className="font-mono text-xs text-neutral-600 dark:text-neutral-400 tabular-nums">
                       {item.year}
                     </span>
                   </div>
 
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/link inline-flex items-start gap-1.5 font-syne text-sm sm:text-base font-bold text-neutral-900 dark:text-neutral-100 hover:underline underline-offset-4"
-                    >
-                      <span>{item.title}</span>
-                      <ArrowUpRight
-                        size={14}
-                        className="shrink-0 mt-1 text-neutral-400 group-hover/link:text-neutral-900 dark:group-hover/link:text-neutral-100"
-                      />
-                    </a>
-                  ) : (
-                    <h3 className="font-syne text-sm sm:text-base font-bold text-neutral-900 dark:text-neutral-100">
-                      {item.title}
-                    </h3>
-                  )}
+                  <h3 className="font-syne text-sm sm:text-base font-bold text-neutral-900 dark:text-neutral-100">
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/link inline-flex items-start gap-1.5 hover:underline underline-offset-4"
+                      >
+                        <span>{item.title}</span>
+                        <ArrowUpRight
+                          size={14}
+                          className="shrink-0 mt-1 text-neutral-500 dark:text-neutral-400 group-hover/link:text-neutral-900 dark:group-hover/link:text-neutral-100"
+                        />
+                      </a>
+                    ) : (
+                      item.title
+                    )}
+                  </h3>
 
                   <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                     {item.subtitle}
@@ -90,42 +85,40 @@ export default function Education() {
             </div>
           </motion.div>
 
-          {/* RIGHT COLUMN (7 cols): Vertical Stack of Education Cards */}
-          <div className="lg:col-span-7 space-y-4">
-            {EDUCATION.map((item, idx) => (
+          {/* RIGHT COLUMN (7 cols): Primary Engineering Degree + Compact Prior Schooling Note */}
+          <div className="lg:col-span-7 space-y-5">
+            {primaryDegree && (
               <motion.article
-                key={item.id}
                 variants={fadeUp}
                 initial="hidden"
                 whileInView="visible"
                 viewport={VIEWPORT_ONCE}
-                transition={{ delay: idx * 0.08 }}
-                className="rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white dark:bg-[#121215] p-5 sm:p-6 shadow-2xs hover:-translate-y-1 hover:shadow-md hover:border-neutral-300 dark:hover:border-neutral-700 transition-all duration-300"
+                className="rounded-3xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white dark:bg-[#121215] p-6 sm:p-8 shadow-2xs"
               >
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-4">
                   <div>
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
-                      {item.level}
+                    <span className="text-xs font-mono uppercase tracking-wider text-[#8a5d33] dark:text-[#d4b483]">
+                      {primaryDegree.level}
                     </span>
-                    <h3 className="font-syne text-lg sm:text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 mt-0.5">
-                      {item.degree}
+                    <h3 className="font-syne text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 mt-1">
+                      {primaryDegree.degree}
                     </h3>
-                    <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mt-0.5">
-                      {item.institute} · {item.location}
+                    <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
+                      {primaryDegree.institute} · {primaryDegree.location}
                     </p>
                   </div>
 
-                  <span className="font-mono text-xs text-neutral-500 dark:text-neutral-400 shrink-0 sm:pt-1">
-                    {item.period}
+                  <span className="font-mono text-xs text-neutral-600 dark:text-neutral-400 shrink-0 sm:pt-1 tabular-nums">
+                    {primaryDegree.period}
                   </span>
                 </div>
 
-                <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
-                  {item.specialization} — {item.note}
+                <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-5">
+                  {primaryDegree.specialization} — {primaryDegree.note}
                 </p>
 
                 <div className="flex flex-wrap gap-2">
-                  {item.coreAreas.map((area) => (
+                  {primaryDegree.coreAreas.map((area) => (
                     <span
                       key={area}
                       className="rounded-full bg-neutral-100/90 dark:bg-neutral-800/90 px-3 py-1 text-xs font-medium text-neutral-700 dark:text-neutral-300"
@@ -135,7 +128,33 @@ export default function Education() {
                   ))}
                 </div>
               </motion.article>
-            ))}
+            )}
+
+            {priorSchooling.length > 0 && (
+              <div className="rounded-2xl border border-neutral-200/70 dark:border-neutral-800/70 px-5 py-4 text-xs text-neutral-600 dark:text-neutral-400">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-600 dark:text-neutral-400 mb-2">
+                  Prior Schooling
+                </p>
+                <ul className="space-y-1.5">
+                  {priorSchooling.map((school) => (
+                    <li
+                      key={school.id}
+                      className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5"
+                    >
+                      <span>
+                        <strong className="font-medium text-neutral-800 dark:text-neutral-200">
+                          {school.level}
+                        </strong>{" "}
+                        — {school.institute}, {school.location}
+                      </span>
+                      <span className="font-mono text-[11px] tabular-nums">
+                        {school.period}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </div>

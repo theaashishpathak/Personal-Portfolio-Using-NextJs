@@ -1,27 +1,32 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ChevronRight,
-  FolderKanban,
-  Globe,
-  Search,
-  SlidersHorizontal,
-  Sparkles
-} from "lucide-react";
-import { PROJECTS } from "@/data/projects";
-import ProjectCard from "@/components/ui/ProjectCard";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { PROJECTS, type Project } from "@/data/projects";
+import Button from "@/components/ui/Button";
+import PageHeader from "@/components/ui/PageHeader";
+import FilterBar from "@/components/ui/FilterBar";
+import EditorialCtaRow from "@/components/ui/EditorialCtaRow";
 
 export default function ProjectPage() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [activeId, setActiveId] = useState<number>(PROJECTS[0]?.id ?? 1);
 
-  const categories = useMemo(
-    () => ["All", ...new Set(PROJECTS.map((p) => p.category))],
-    []
-  );
+  const categoryOptions = useMemo(() => {
+    const counts = new Map<string, number>();
+    counts.set("All", PROJECTS.length);
+    for (const project of PROJECTS) {
+      counts.set(project.category, (counts.get(project.category) ?? 0) + 1);
+    }
+    return Array.from(counts.entries()).map(([label, count]) => ({
+      label,
+      count
+    }));
+  }, []);
 
   const filteredProjects = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -32,6 +37,7 @@ export default function ProjectPage() {
         !query ||
         project.title.toLowerCase().includes(query) ||
         project.subtitle.toLowerCase().includes(query) ||
+        project.industry.toLowerCase().includes(query) ||
         project.displayUrl.toLowerCase().includes(query) ||
         project.description.toLowerCase().includes(query) ||
         project.tech.some((t) => t.toLowerCase().includes(query));
@@ -39,8 +45,8 @@ export default function ProjectPage() {
     });
   }, [search, selectedCategory]);
 
-  const engineeringProjects = filteredProjects.filter((p) => !p.isWordPress);
-  const wordpressProjects = filteredProjects.filter((p) => p.isWordPress);
+  const activeProject: Project | undefined =
+    filteredProjects.find((p) => p.id === activeId) ?? filteredProjects[0];
 
   const resetFilters = () => {
     setSearch("");
@@ -48,204 +54,281 @@ export default function ProjectPage() {
   };
 
   return (
-    <div className="flex-1 py-10 sm:py-16">
+    <div className="flex-1 py-6 sm:py-10">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Header / Hero Banner */}
-        <header className="mb-10 sm:mb-14 max-w-3xl text-start">
-          <nav aria-label="Breadcrumb" className="mb-6 select-none">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
-              <li>
-                <Link
-                  href="/"
-                  className="font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
-                >
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">
-                <ChevronRight className="size-3.5 text-neutral-400 dark:text-neutral-600" />
-              </li>
-              <li
-                aria-current="page"
-                className="font-semibold text-neutral-900 dark:text-neutral-100"
-              >
-                Projects
-              </li>
-            </ol>
-          </nav>
+        {/* Streamlined Editorial Header */}
+        <PageHeader
+          compact
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Projects" }
+          ]}
+          titleMuted="Selected"
+          titlePrimary="Projects"
+          subtitle="Hover or select any build to preview it live — click through for the full architecture and engineering breakdown."
+        />
 
-          <div className="mb-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 px-3.5 py-1 text-xs font-semibold text-neutral-800 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700 shadow-2xs">
-              <FolderKanban size={13} />
-              <span>Projects Archive</span>
-            </span>
-          </div>
+        {/* Compact Unified Filter & Search Bar */}
+        <FilterBar
+          search={search}
+          onSearchChange={setSearch}
+          searchId="project-search"
+          searchPlaceholder="Search projects, domains, stack..."
+          searchAriaLabel="Search projects"
+          categories={categoryOptions}
+          selectedCategory={selectedCategory}
+          onCategoryChange={setSelectedCategory}
+          filterGroupLabel="Filter projects by category"
+        />
 
-          <h1 className="font-syne text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            <span className="text-neutral-900/50 dark:text-neutral-100/50">
-              Selected{" "}
-            </span>
-            <span className="text-neutral-900 dark:text-neutral-100">
-              Projects &amp; Case Studies
-            </span>
-          </h1>
-
-          <p className="mt-3.5 text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
-            Full-stack Laravel, React, machine learning, analytics, and custom
-            WordPress client builds — click any project to read its full case
-            study.
-          </p>
-        </header>
-
-        {/* Interactive Catalog */}
-        <section className="space-y-12" aria-label="Project catalog">
-          {/* Filter & Search Bar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-3xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-sm">
-            <div className="relative flex-1 max-w-md">
-              <Search
-                size={15}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none"
-              />
-              <input
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search projects, domains, or stack..."
-                aria-label="Search projects"
-                className="w-full ps-10 pe-4 py-2 text-xs sm:text-sm rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200/80 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-500/40 transition-all"
-              />
-            </div>
-
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <SlidersHorizontal
-                size={14}
-                className="text-neutral-400 shrink-0 mr-1"
-                aria-hidden="true"
-              />
-              {categories.map((cat) => {
-                const active = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                      active
-                        ? "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950 shadow-xs"
-                        : "bg-neutral-100 dark:bg-neutral-800/80 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-700"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {filteredProjects.length > 0 ? (
+        {/* Interactive Studio Archive */}
+        <section className="pt-6 sm:pt-7" aria-label="Project archive">
+          {filteredProjects.length > 0 && activeProject ? (
             <>
-              {/* Featured & Full-Stack Engineering Grid */}
-              {engineeringProjects.length > 0 && (
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between">
-                    <h2 className="font-syne text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
-                      Featured &amp; Engineering Builds
-                    </h2>
-                    <span className="font-mono text-xs text-neutral-400 dark:text-neutral-500">
-                      {engineeringProjects.length} projects
-                    </span>
-                  </div>
-                  <div className="grid gap-6 sm:gap-8 grid-cols-1 md:grid-cols-2">
-                    {engineeringProjects.map((project, index) => (
-                      <ProjectCard
+              {/* DESKTOP (lg+): Split-Screen Directory (5 cols) + Sticky Live Showcase Stage (7 cols) */}
+              <div className="hidden lg:grid lg:grid-cols-12 gap-7 items-start">
+                {/* Left Column: Compact Unified Project Directory */}
+                <div className="lg:col-span-5 space-y-1.5">
+                  {filteredProjects.map((project, idx) => {
+                    const isSelected = project.id === activeProject.id;
+                    return (
+                      <div
                         key={project.id}
-                        project={project}
-                        index={index}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
+                        onMouseEnter={() => setActiveId(project.id)}
+                        onFocus={() => setActiveId(project.id)}
+                        className={`group rounded-xl border transition-all duration-200 ${
+                          isSelected
+                            ? "border-[#8a5d33]/70 dark:border-[#d4b483]/60 bg-white dark:bg-[#121215] shadow-xs"
+                            : "border-neutral-200/70 dark:border-neutral-800/70 bg-white/50 dark:bg-[#121215]/45 hover:border-neutral-300 dark:hover:border-neutral-700 hover:bg-white dark:hover:bg-[#121215]"
+                        }`}
+                      >
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="flex items-center justify-between gap-3 px-3.5 py-2.5"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                              <span
+                                className={`font-mono text-[11px] tabular-nums ${
+                                  isSelected
+                                    ? "text-[#8a5d33] dark:text-[#d4b483] font-semibold"
+                                    : "text-neutral-500 dark:text-neutral-400"
+                                }`}
+                              >
+                                {String(idx + 1).padStart(2, "0")}
+                              </span>
+                              <h2 className="font-syne text-sm font-bold tracking-tight text-neutral-900 dark:text-neutral-100 truncate">
+                                {project.title}
+                              </h2>
+                            </div>
+                            <p className="mt-0.5 font-mono text-[11px] text-neutral-600 dark:text-neutral-400 truncate">
+                              {project.category} · {project.displayUrl}
+                            </p>
+                          </div>
 
-              {/* WordPress Client Projects Grid (Distinct Editorial Variant) */}
-              {wordpressProjects.length > 0 && (
-                <div
-                  className={
-                    engineeringProjects.length > 0
-                      ? "pt-10 border-t border-neutral-200/70 dark:border-neutral-800/70 space-y-5"
-                      : "space-y-5"
-                  }
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                    <div>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-1">
-                        <Globe size={13} />
-                        Production Client Delivery
-                      </span>
-                      <h2 className="font-syne text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
-                        WordPress Client Projects
+                          <ArrowRight
+                            size={14}
+                            className={`shrink-0 transition-transform ${
+                              isSelected
+                                ? "text-[#8a5d33] dark:text-[#d4b483] translate-x-0.5"
+                                : "text-neutral-400 dark:text-neutral-500 group-hover:translate-x-0.5 group-hover:text-neutral-900 dark:group-hover:text-neutral-100"
+                            }`}
+                          />
+                        </Link>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Right Column: Sticky Framed Showcase Stage Card (Viewport-Fitted) */}
+                <div className="lg:col-span-7 lg:sticky lg:top-20">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.article
+                      key={activeProject.id}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16, ease: "easeOut" }}
+                      className="rounded-2xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#121215] overflow-hidden shadow-sm"
+                    >
+                      {/* Live Preview Image */}
+                      <Link
+                        href={`/projects/${activeProject.slug}`}
+                        className="group relative block aspect-[16/9] max-h-[320px] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-950 border-b border-neutral-200/80 dark:border-neutral-800/80"
+                      >
+                        <Image
+                          src={activeProject.image}
+                          alt={`${activeProject.title} live preview`}
+                          fill
+                          priority
+                          sizes="(max-width: 1280px) 58vw, 680px"
+                          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                          quality={90}
+                        />
+                      </Link>
+
+                      {/* Framed Details Body */}
+                      <div className="p-5 sm:p-6">
+                        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+                          <span className="inline-flex items-center gap-1.5 text-[#8a5d33] dark:text-[#d4b483] font-semibold">
+                            <span
+                              className="size-1.5 rounded-full bg-emerald-500"
+                              aria-hidden="true"
+                            />
+                            {activeProject.category} · {activeProject.industry}
+                          </span>
+                          <span>{activeProject.displayUrl}</span>
+                        </div>
+
+                        <h2 className="mt-2 font-syne text-2xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-100 leading-tight">
+                          {activeProject.title}
+                        </h2>
+                        <p className="mt-0.5 text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                          {activeProject.subtitle}
+                        </p>
+
+                        <p className="mt-2.5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-2">
+                          {activeProject.description}
+                        </p>
+
+                        {/* Stack Pills */}
+                        <div className="mt-3.5 flex flex-wrap gap-1.5">
+                          {activeProject.tech.map((item) => (
+                            <span
+                              key={item}
+                              className="rounded-full border border-neutral-200/80 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 px-2.5 py-0.5 text-xs font-medium text-neutral-800 dark:text-neutral-200"
+                            >
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+
+                        {/* Actions */}
+                        <div className="mt-4 pt-4 border-t border-neutral-200/80 dark:border-neutral-800/80 flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <Button
+                              href={`/projects/${activeProject.slug}`}
+                              variant="primary"
+                              size="sm"
+                            >
+                              Open Case Study
+                              <ArrowRight size={14} />
+                            </Button>
+                            {activeProject.demo && (
+                              <Button
+                                href={activeProject.demo}
+                                external
+                                variant="secondary"
+                                size="sm"
+                              >
+                                Visit Live
+                                <ArrowUpRight size={14} />
+                              </Button>
+                            )}
+                          </div>
+
+                          {activeProject.github && (
+                            <a
+                              href={activeProject.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${activeProject.title} source code`}
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
+                            >
+                              <Github size={15} />
+                              <span>Source</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </motion.article>
+                  </AnimatePresence>
+                </div>
+              </div>
+
+              {/* MOBILE & TABLET (< lg): Compact Framed Cards Grid */}
+              <div className="grid lg:hidden grid-cols-1 sm:grid-cols-2 gap-5">
+                {filteredProjects.map((project) => (
+                  <article
+                    key={project.id}
+                    className="group rounded-2xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-[#121215] overflow-hidden shadow-2xs flex flex-col"
+                  >
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="relative block aspect-[16/10] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-950 border-b border-neutral-200/80 dark:border-neutral-800/80"
+                    >
+                      <Image
+                        src={project.image}
+                        alt={`${project.title} live preview`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        className="object-cover object-top"
+                        quality={85}
+                      />
+                    </Link>
+
+                    <div className="p-5 flex flex-col flex-1">
+                      <p className="font-mono text-[11px] text-[#8a5d33] dark:text-[#d4b483] font-semibold">
+                        {project.category} · {project.year}
+                      </p>
+                      <h2 className="mt-1 font-syne text-lg font-bold text-neutral-900 dark:text-neutral-100 leading-tight">
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="hover:underline underline-offset-4"
+                        >
+                          {project.title}
+                        </Link>
                       </h2>
-                    </div>
-                    <span className="font-mono text-xs text-neutral-400 dark:text-neutral-500">
-                      {wordpressProjects.length} featured client builds
-                    </span>
-                  </div>
+                      <p className="mt-1.5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-2">
+                        {project.description}
+                      </p>
 
-                  <div className="grid gap-6 sm:gap-8 grid-cols-1 md:grid-cols-2">
-                    {wordpressProjects.map((project, index) => (
-                      <ProjectCard
-                        key={project.id}
-                        project={project}
-                        index={index}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
+                      <div className="mt-4 pt-3.5 border-t border-neutral-200/80 dark:border-neutral-800/80 flex items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] text-neutral-600 dark:text-neutral-400 truncate">
+                          {project.displayUrl}
+                        </span>
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-900 dark:text-neutral-100 shrink-0"
+                        >
+                          <span>Case Study</span>
+                          <ArrowRight size={13} />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </>
           ) : (
-            <div className="text-center py-16 px-4 rounded-3xl border border-dashed border-neutral-300 dark:border-neutral-800">
-              <FolderKanban
-                size={28}
-                className="mx-auto text-neutral-400 dark:text-neutral-500 mb-3"
-              />
-              <h3 className="font-syne text-lg font-bold text-neutral-800 dark:text-neutral-200">
+            <div className="text-center py-16 px-4 rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-800">
+              <h2 className="font-syne text-xl font-bold text-neutral-900 dark:text-neutral-100">
                 No matching projects
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1 max-w-sm mx-auto">
+              </h2>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1.5 max-w-sm mx-auto">
                 Try adjusting your search query or switching back to all
                 categories.
               </p>
-              <button
+              <Button
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={resetFilters}
-                className="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors cursor-pointer"
+                className="mt-5"
               >
                 Reset filters
-              </button>
+              </Button>
             </div>
           )}
         </section>
 
-        {/* Bottom CTA Card */}
-        <section className="mt-16 sm:mt-24 p-8 sm:p-10 rounded-3xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-center max-w-2xl mx-auto shadow-xs">
-          <div className="size-11 mx-auto rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center text-neutral-900 dark:text-neutral-100 mb-4 shadow-2xs">
-            <Sparkles size={18} />
-          </div>
-          <h2 className="font-syne text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral-100">
-            Have a project in mind?
-          </h2>
-          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400 max-w-md mx-auto leading-relaxed">
-            Let&apos;s build a fast, maintainable Laravel, React, or WordPress
-            solution tailored to your goals.
-          </p>
-          <Link
+        {/* Full-Width Editorial Closing CTA Row */}
+        <section className="mt-14 sm:mt-18">
+          <EditorialCtaRow
+            eyebrow="Start a Conversation"
+            title="Have a project or role in mind?"
             href="/#contact"
-            className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-950 text-xs sm:text-sm font-semibold shadow-md hover:scale-[1.03] active:scale-[0.97] transition-all"
-          >
-            Start a Conversation
-            <ArrowRight size={15} />
-          </Link>
+          />
         </section>
       </div>
     </div>

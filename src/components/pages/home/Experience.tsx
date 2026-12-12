@@ -2,7 +2,6 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
 import { EXPERIENCES } from "@/data/experience";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { fadeUp, VIEWPORT_ONCE } from "@/lib/animations";
@@ -15,12 +14,8 @@ export default function Experience() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="02"
-          eyebrow="Experience"
-          icon={<Briefcase size={13} />}
           titleMuted="Work"
           titlePrimary="Experience"
-          metaNote="Timeline"
           subtitle="Shipping production websites and real-world software in collaborative engineering teams."
         />
 

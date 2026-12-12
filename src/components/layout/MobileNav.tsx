@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -14,10 +14,20 @@ interface MobileNavProps {
 }
 
 export default function MobileNav({ open, onClose, isActive }: MobileNavProps) {
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open, onClose]);
+
   return (
     <AnimatePresence initial={false}>
       {open && (
         <motion.div
+          id="mobile-nav-drawer"
           initial={{ opacity: 0, y: -8, height: 0 }}
           animate={{ opacity: 1, y: 0, height: "auto" }}
           exit={{ opacity: 0, y: -8, height: 0 }}
@@ -32,6 +42,7 @@ export default function MobileNav({ open, onClose, isActive }: MobileNavProps) {
                   key={item.name}
                   href={item.href}
                   onClick={onClose}
+                  aria-current={active ? "page" : undefined}
                   className={`flex items-center px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                     active
                       ? "bg-neutral-900/[0.07] text-neutral-900 dark:bg-white/[0.10] dark:text-neutral-100 ring-1 ring-inset ring-neutral-900/10 dark:ring-white/10"

@@ -183,16 +183,11 @@ export async function POST(request: Request) {
         ? (error as { code?: string; message?: string })
         : { message: String(error) };
 
-    let errorMessage = "Failed to send email";
-    if (err.code === "EAUTH") {
+    let errorMessage =
+      "We couldn't send your message right now. Please try again or email mr.aashishpathak.official@gmail.com directly.";
+    if (err.code === "ESOCKET" || err.code === "ECONNECTION") {
       errorMessage =
-        "Email authentication failed. Please check your SMTP credentials.";
-    } else if (err.code === "ESOCKET") {
-      errorMessage =
-        "Network connection failed. Please check your internet connection.";
-    } else if (err.code === "ECONNECTION") {
-      errorMessage =
-        "Could not connect to email server. Please check your SMTP settings.";
+        "The mail service is temporarily unreachable. Please try again in a moment or email mr.aashishpathak.official@gmail.com directly.";
     }
 
     const responseBody: { error: string; details?: string } = {

@@ -14,16 +14,6 @@ import { PROFILE } from "@/data/profile";
 import SocialLinks from "@/components/ui/SocialLinks";
 import FooterMascot from "./FooterMascot";
 
-const FOOTER_SECTION_LINKS = [
-  { name: "Home", href: "/#home" },
-  { name: "About", href: "/#about" },
-  { name: "Experience", href: "/#experience" },
-  { name: "Skills", href: "/#skills" },
-  { name: "Projects", href: "/#projects" },
-  { name: "Achievements", href: "/#achievements" },
-  { name: "Contact", href: "/#contact" },
-];
-
 function useISTClock() {
   const [time, setTime] = useState("");
 
@@ -50,6 +40,12 @@ export default function Footer() {
   const year = new Date().getFullYear();
   const footerRef = useRef<HTMLElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: footerRef,
@@ -65,7 +61,11 @@ export default function Footer() {
   const parallaxX = useTransform(smoothProgress, [0, 1], ["-3%", "3%"]);
   const parallaxY = useTransform(smoothProgress, [0, 1], [12, 0]);
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const scrollToTop = () =>
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
 
   return (
     <footer
@@ -85,7 +85,9 @@ export default function Footer() {
       >
         <motion.span
           style={
-            prefersReducedMotion ? undefined : { x: parallaxX, y: parallaxY }
+            mounted && !prefersReducedMotion
+              ? { x: parallaxX, y: parallaxY }
+              : undefined
           }
           className="font-syne text-[10.5vw] sm:text-[9.5vw] font-extrabold uppercase tracking-tight leading-[1.18] text-neutral-900/[0.04] dark:text-white/[0.032] whitespace-nowrap will-change-transform"
         >
@@ -94,15 +96,6 @@ export default function Footer() {
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        {/* Status pill */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-neutral-200/90 dark:border-neutral-800 bg-white/85 dark:bg-neutral-900/80 px-3.5 py-1 text-[11px] font-medium text-neutral-700 dark:text-neutral-300 mb-6 shadow-2xs">
-          <span className="relative flex size-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-            <span className="relative inline-flex rounded-full size-2 bg-emerald-500" />
-          </span>
-          <span>{PROFILE.availability}</span>
-        </div>
-
         {/* Wordmark & Tagline */}
         <div className="mb-8">
           <Link
@@ -112,32 +105,16 @@ export default function Footer() {
             {PROFILE.name}
           </Link>
           <p className="mt-2.5 text-sm text-neutral-600 dark:text-neutral-400 font-sans">
-            {PROFILE.role} · {PROFILE.location}
+            {PROFILE.role}
           </p>
         </div>
-
-        {/* Section-ID Navigation Links */}
-        <nav
-          aria-label="Footer navigation"
-          className="flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-8 gap-y-3 mb-9 text-sm text-neutral-600 dark:text-neutral-400"
-        >
-          {FOOTER_SECTION_LINKS.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className="hover:text-neutral-950 dark:hover:text-white transition-colors"
-            >
-              {item.name}
-            </Link>
-          ))}
-        </nav>
 
         {/* Social Links (Theme-aware) */}
         <SocialLinks variant="icon" className="justify-center mb-8" />
 
         {/* Minimalist Sign-off */}
-        <div className="pt-8 border-t border-neutral-200/80 dark:border-neutral-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
-          <p className="font-mono uppercase tracking-[0.2em] text-[10px]">
+        <div className="pt-8 border-t border-neutral-200/80 dark:border-neutral-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-600 dark:text-neutral-400">
+          <p className="font-mono uppercase tracking-[0.18em] text-[11px] tabular-nums">
             End of the line {istTime ? `· ${istTime} IST` : ""}
           </p>
 

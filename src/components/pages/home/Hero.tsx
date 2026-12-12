@@ -1,80 +1,77 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import Button from "@/components/ui/Button";
 import SocialLinks from "@/components/ui/SocialLinks";
+import HeroCanvas from "./HeroCanvas";
 import { DEFAULT_TRANSITION } from "@/lib/animations";
 
 export default function Hero() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Layered scroll parallax: canvas drifts slower while foreground rises cleanly
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 72]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -36]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
+
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative overflow-hidden min-h-[calc(100vh-5.25rem)] flex items-center py-8 sm:py-10"
+      className="relative overflow-hidden min-h-[calc(100vh-5.25rem)] flex items-center justify-center py-12 sm:py-16"
     >
-      {/* Theme-aware architectural developer backdrops */}
-      <div
+      {/* Parallax Cursor-Tracking Magnetic Dot-Matrix & Constellation Canvas */}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 overflow-hidden"
+        style={mounted ? { y: bgY } : undefined}
+        className="pointer-events-none absolute -inset-y-12 inset-x-0 will-change-transform"
       >
-        <Image
-          src="/images/hero-dev-bg-light.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-right block dark:hidden opacity-90"
-        />
-        <Image
-          src="/images/hero-dev-bg.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-right hidden dark:block opacity-85"
-        />
-        {/* Adaptive gradient overlays for crisp text contrast in both light & dark modes */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#fafafa] via-[#fafafa]/70 to-transparent dark:from-[#09090b] dark:via-[#09090b]/75 dark:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#fafafa] via-transparent to-[#fafafa]/50 dark:from-[#09090b] dark:via-transparent dark:to-[#09090b]/50" />
-      </div>
+        <HeroCanvas />
+      </motion.div>
 
-      {/* Main Content */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+      {/* Centered Editorial Content with Scroll Parallax */}
+      <motion.div
+        style={mounted ? { y: contentY, opacity: contentOpacity } : undefined}
+        className="relative z-10 mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8 will-change-transform"
+      >
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={DEFAULT_TRANSITION}
-          className="max-w-2xl flex flex-col items-start"
+          className="flex flex-col items-center text-center"
         >
-          {/* Monospace Engineering Kicker */}
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400 mb-3 flex items-center gap-2">
-            <span className="text-[#9a6b3e] dark:text-[#d4b483]">~/</span>
-            <span>
-              {PROFILE.name} · {PROFILE.location}
-            </span>
-          </p>
-
-          {/* Balanced Display H1 */}
-          <h1 className="font-syne text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold tracking-tight leading-[1.06] text-neutral-900 dark:text-neutral-100">
-            <span className="text-neutral-400 dark:text-neutral-500 block">
+          {/* Centered Display H1 */}
+          <h1 className="font-syne text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.025em] leading-[1.05] text-neutral-900 dark:text-neutral-100">
+            <span className="text-neutral-500 dark:text-neutral-400 block">
               {PROFILE.headlineLead}
             </span>
             <span>
               {PROFILE.headlineTail.replace(/\.$/, "")}
-              <span className="text-[#9a6b3e] dark:text-[#d4b483]">.</span>
+              <span className="text-[#8a5d33] dark:text-[#d4b483]">.</span>
             </span>
           </h1>
 
-          {/* Concise Bio */}
-          <p className="mt-5 text-sm sm:text-base lg:text-lg text-neutral-600 dark:text-neutral-400 max-w-xl leading-relaxed font-sans">
+          {/* Centered Concise Bio */}
+          <p className="mt-5 text-sm sm:text-base lg:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed font-sans">
             {PROFILE.summary}
           </p>
 
-          {/* Primary & Secondary Actions */}
-          <div className="flex flex-wrap items-center gap-3.5 mt-7">
+          {/* Centered Primary & Secondary Actions */}
+          <div className="flex flex-wrap items-center justify-center gap-3.5 mt-8">
             <Button href="/#contact" variant="primary" size="lg">
               Get in Touch
               <ArrowRight size={16} />
@@ -90,28 +87,15 @@ export default function Hero() {
             </Button>
           </div>
 
-          {/* Social Row */}
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <SocialLinks variant="icon" />
-            <span className="hidden sm:inline-block h-5 w-px bg-neutral-200 dark:bg-neutral-800" />
-            <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
+          {/* Centered Socials & Stack */}
+          <div className="mt-8 flex flex-col items-center gap-3.5">
+            <SocialLinks variant="icon" className="justify-center" />
+            <span className="text-xs font-mono text-neutral-600 dark:text-neutral-400">
               {PROFILE.stackSummary}
             </span>
           </div>
-
-          {/* Clickable Scroll Indicator */}
-          <a
-            href="#about"
-            className="group hidden lg:inline-flex items-center gap-3 mt-10 text-xs text-neutral-400 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200 transition-colors"
-          >
-            <span className="inline-flex items-center justify-center w-4 h-6 rounded-full border border-neutral-300 dark:border-neutral-700 group-hover:border-neutral-900 dark:group-hover:border-neutral-300 transition-colors">
-              <span className="w-1 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-500 group-hover:bg-neutral-900 dark:group-hover:bg-neutral-200 animate-bounce" />
-            </span>
-            <span>Scroll to explore</span>
-            <span className="h-px w-16 bg-neutral-200 dark:bg-neutral-800 group-hover:w-20 group-hover:bg-neutral-400 dark:group-hover:bg-neutral-600 transition-all" />
-          </a>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

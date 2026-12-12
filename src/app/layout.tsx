@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Caveat, Inter, JetBrains_Mono, Syne } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import PageLoaderWrapper from "@/components/layout/PageLoaderWrapper";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { PROFILE } from "@/data/profile";
 import "./globals.css";
@@ -37,10 +36,6 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: `${PROFILE.name} | ${PROFILE.role}`,
   description: PROFILE.summary,
-  icons: {
-    icon: "/images/portrait-cutout.png",
-    apple: "/images/portrait-cutout.png",
-  },
 };
 
 export default function RootLayout({
@@ -61,11 +56,17 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <PageLoaderWrapper>
-            <Header />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-          </PageLoaderWrapper>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-neutral-900 focus:text-white dark:focus:bg-neutral-100 dark:focus:text-neutral-950 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-lg"
+          >
+            Skip to main content
+          </a>
+          <Header />
+          <main id="main-content" className="flex-grow">
+            {children}
+          </main>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

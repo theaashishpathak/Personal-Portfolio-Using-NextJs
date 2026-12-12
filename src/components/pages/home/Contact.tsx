@@ -16,32 +16,37 @@ import {
 import { PROFILE } from "@/data/profile";
 import SectionHeading from "@/components/ui/SectionHeading";
 import SocialLinks from "@/components/ui/SocialLinks";
+import Button from "@/components/ui/Button";
 import { fadeUp, VIEWPORT_ONCE } from "@/lib/animations";
 
 const MAX_MESSAGE_LENGTH = 500;
 
 const TOPIC_CHIPS = [
-  "Custom WP Theme",
-  "WP Plugin",
-  "Laravel App",
-  "React / Next.js",
   "Full-Time Role",
+  "Freelance Project",
+  "WordPress / Plugin",
   "General Inquiry"
 ] as const;
 
 export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [service, setService] = useState<string>("Custom WP Theme");
+  const [service, setService] = useState<string>("Freelance Project");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
   const [error, setError] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(PROFILE.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+  const isHiringInquiry = service === "Full-Time Role";
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      setError(`Could not copy automatically. Email me at ${PROFILE.email}.`);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -60,10 +65,18 @@ export default function Contact() {
         signal: controller.signal
       });
 
-      const data = await response.json();
+      let data: { error?: string } = {};
+      try {
+        data = await response.json();
+      } catch {
+        // Non-JSON response (e.g. proxy 502/504 HTML page)
+      }
 
       if (!response.ok) {
-        throw new Error(data.error || "Failed to send message");
+        throw new Error(
+          data.error ||
+            `We couldn't send your message right now. Please try again or email ${PROFILE.email} directly.`
+        );
       }
 
       setStatus("success");
@@ -91,13 +104,9 @@ export default function Contact() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="06"
-          eyebrow="Contact"
-          icon={<Mail size={13} />}
           titleMuted="Let's Work"
           titlePrimary="Together"
-          metaNote="Direct Brief"
-          subtitle="Pick a topic, drop a quick brief, and I'll get back to you promptly."
+          subtitle="Hiring for a product team or planning a freelance build? Send a quick note and I'll reply within 24 hours."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -116,12 +125,12 @@ export default function Contact() {
                   <Mail size={17} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                     Direct Email
                   </p>
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 hover:underline underline-offset-4 block truncate"
+                    className="text-xs sm:text-[13px] font-semibold text-neutral-900 dark:text-neutral-100 hover:underline underline-offset-4 block break-all"
                   >
                     {PROFILE.email}
                   </a>
@@ -132,20 +141,23 @@ export default function Contact() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 px-2.5 py-1.5 text-[11px] font-medium text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 px-3 min-h-[40px] text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
               >
                 {copiedEmail ? (
                   <>
-                    <Check size={12} />
+                    <Check size={13} />
                     <span>Copied</span>
                   </>
                 ) : (
                   <>
-                    <Copy size={12} />
+                    <Copy size={13} />
                     <span>Copy</span>
                   </>
                 )}
               </button>
+              <span className="sr-only" aria-live="polite">
+                {copiedEmail ? "Email address copied to clipboard" : ""}
+              </span>
             </div>
 
             {/* Location & Availability */}
@@ -165,7 +177,7 @@ export default function Contact() {
                   <Icon size={17} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                     {label}
                   </p>
                   <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 truncate">
@@ -176,7 +188,7 @@ export default function Contact() {
             ))}
 
             <div className="pt-2">
-              <p className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 mb-3">
+              <p className="text-[11px] font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-400 mb-3">
                 Connect elsewhere
               </p>
               <SocialLinks variant="pill" />
@@ -193,13 +205,13 @@ export default function Contact() {
             className="lg:col-span-7 rounded-3xl border border-neutral-200/80 dark:border-neutral-800/80 bg-textured-card p-6 sm:p-8 md:p-9 shadow-xl"
           >
             <form onSubmit={handleSubmit} className="space-y-7">
-              {/* Step 01: Interactive Topic Chips */}
+              {/* Inquiry Topic Chips (≤4 options) */}
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500">
-                    01 / What are we building?
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-600 dark:text-neutral-400">
+                    How can I help?
                   </span>
-                  <span className="font-hand text-lg text-[#9a6b3e] dark:text-[#d4b483]">
+                  <span className="font-hand text-lg text-[#8a5d33] dark:text-[#d4b483]">
                     I read every note personally
                   </span>
                 </div>
@@ -212,10 +224,10 @@ export default function Contact() {
                         type="button"
                         onClick={() => setService(topic)}
                         aria-pressed={selected}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                        className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
                           selected
                             ? "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950 shadow-xs"
-                            : "bg-white/80 dark:bg-neutral-900/80 text-neutral-600 dark:text-neutral-400 border border-neutral-200/90 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 hover:text-neutral-900 dark:hover:text-neutral-100"
+                            : "bg-white/80 dark:bg-neutral-900/80 text-neutral-700 dark:text-neutral-300 border border-neutral-200/90 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 hover:text-neutral-900 dark:hover:text-neutral-100"
                         }`}
                       >
                         {topic}
@@ -225,67 +237,73 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Step 02: Minimalist Editorial Underline Inputs */}
+              {/* Minimalist Editorial Underline Inputs */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="group">
                   <label
                     htmlFor="home-contact-name"
-                    className="block font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 mb-2 group-focus-within:text-neutral-900 dark:group-focus-within:text-neutral-100 transition-colors"
+                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-600 dark:text-neutral-400 mb-2 group-focus-within:text-neutral-900 dark:group-focus-within:text-neutral-100 transition-colors"
                   >
-                    02 / Your Name
+                    Your Name
                   </label>
                   <input
                     id="home-contact-name"
                     type="text"
                     required
+                    autoComplete="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="John Doe"
-                    className="w-full bg-transparent border-b border-neutral-300 dark:border-neutral-800 py-2.5 text-sm sm:text-base text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors"
+                    placeholder="Alex Rivera"
+                    className="w-full bg-transparent border-b border-neutral-300 dark:border-neutral-700 py-2.5 text-sm sm:text-base text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-500 dark:placeholder:text-neutral-500 focus-visible:outline-none focus-visible:border-[#8a5d33] dark:focus-visible:border-[#d4b483] focus-visible:shadow-[0_1px_0_0_var(--accent)] transition-colors"
                   />
                 </div>
 
                 <div className="group">
                   <label
                     htmlFor="home-contact-email"
-                    className="block font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 mb-2 group-focus-within:text-neutral-900 dark:group-focus-within:text-neutral-100 transition-colors"
+                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-600 dark:text-neutral-400 mb-2 group-focus-within:text-neutral-900 dark:group-focus-within:text-neutral-100 transition-colors"
                   >
-                    03 / Email Address
+                    Email Address
                   </label>
                   <input
                     id="home-contact-email"
                     type="email"
                     required
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    className="w-full bg-transparent border-b border-neutral-300 dark:border-neutral-800 py-2.5 text-sm sm:text-base text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors"
+                    placeholder="alex@company.com"
+                    className="w-full bg-transparent border-b border-neutral-300 dark:border-neutral-700 py-2.5 text-sm sm:text-base text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-500 dark:placeholder:text-neutral-500 focus-visible:outline-none focus-visible:border-[#8a5d33] dark:focus-visible:border-[#d4b483] focus-visible:shadow-[0_1px_0_0_var(--accent)] transition-colors"
                   />
                 </div>
               </div>
 
-              {/* Step 04: Clean Brief Composer */}
+              {/* Clean Message / Brief Composer */}
               <div className="group">
                 <div className="flex items-center justify-between mb-2">
                   <label
                     htmlFor="home-contact-message"
-                    className="block font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 group-focus-within:text-neutral-900 dark:group-focus-within:text-neutral-100 transition-colors"
+                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-600 dark:text-neutral-400 group-focus-within:text-neutral-900 dark:group-focus-within:text-neutral-100 transition-colors"
                   >
-                    04 / Project Brief
+                    {isHiringInquiry ? "Role & Team Details" : "Project Brief"}
                   </label>
-                  <span className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500 tabular-nums">
+                  <span className="font-mono text-xs text-neutral-600 dark:text-neutral-400 tabular-nums">
                     {message.length} / {MAX_MESSAGE_LENGTH}
                   </span>
                 </div>
                 <textarea
                   id="home-contact-message"
-                  rows={4}
+                  rows={3}
                   required
                   maxLength={MAX_MESSAGE_LENGTH}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share your goals, timeline, or link to an existing site..."
-                  className="w-full rounded-2xl border border-neutral-200/90 dark:border-neutral-800 bg-white/75 dark:bg-neutral-950/60 px-4 py-3.5 text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-600 focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-300 transition-colors resize-none"
+                  placeholder={
+                    isHiringInquiry
+                      ? "Share the role, stack, or a link to the job description..."
+                      : "Share your goals, timeline, or link to an existing site..."
+                  }
+                  className="w-full bg-transparent border-b border-neutral-300 dark:border-neutral-700 py-2.5 text-sm sm:text-base text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-500 dark:placeholder:text-neutral-500 focus-visible:outline-none focus-visible:border-[#8a5d33] dark:focus-visible:border-[#d4b483] focus-visible:shadow-[0_1px_0_0_var(--accent)] transition-colors resize-none"
                 />
               </div>
 
@@ -312,24 +330,25 @@ export default function Contact() {
                   Typical reply within 24 hours
                 </span>
 
-                <button
+                <Button
                   type="submit"
+                  variant="primary"
+                  size="lg"
                   disabled={status === "sending"}
                   aria-busy={status === "sending"}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-950 px-7 py-3 text-sm font-semibold shadow-md hover:opacity-90 active:scale-[0.98] disabled:opacity-60 transition-all cursor-pointer"
                 >
                   {status === "sending" ? (
                     <>
                       <Loader2 size={15} className="animate-spin" />
-                      <span>Sending Brief...</span>
+                      <span>Sending...</span>
                     </>
                   ) : (
                     <>
-                      <span>Send Brief</span>
+                      <span>{isHiringInquiry ? "Send Message" : "Send Brief"}</span>
                       <ArrowRight size={15} />
                     </>
                   )}
-                </button>
+                </Button>
               </div>
             </form>
           </motion.div>

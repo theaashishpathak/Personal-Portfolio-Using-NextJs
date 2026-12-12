@@ -16,7 +16,7 @@ const TRACKED_SECTIONS = [
   "about",
   "experience",
   "projects",
-  "achievements"
+  "achievements",
 ] as const;
 
 export default function Header() {
@@ -31,7 +31,7 @@ export default function Header() {
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 200,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export default function Header() {
     if (pathname !== "/") return;
 
     const elements = TRACKED_SECTIONS.map((id) =>
-      document.getElementById(id)
+      document.getElementById(id),
     ).filter((el): el is HTMLElement => el !== null);
 
     if (elements.length === 0) return;
@@ -53,9 +53,7 @@ export default function Header() {
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top
-          );
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
 
         if (visible[0]?.target.id) {
           setActiveSection(visible[0].target.id);
@@ -63,8 +61,8 @@ export default function Header() {
       },
       {
         rootMargin: "-25% 0px -55% 0px",
-        threshold: 0
-      }
+        threshold: 0,
+      },
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -109,7 +107,7 @@ export default function Header() {
       />
 
       {/* Permanent floating pill header */}
-      <div className="mx-auto max-w-5xl flex items-center justify-between rounded-full bg-white/85 dark:bg-neutral-900/85 backdrop-blur-xl border border-neutral-200/80 dark:border-neutral-800/90 shadow-lg ring-1 ring-black/5 dark:ring-white/5 px-4 sm:px-5 py-2">
+      <div className="mx-auto max-w-6xl flex items-center justify-between rounded-full bg-white/85 dark:bg-neutral-900/85 backdrop-blur-xl border border-neutral-200/80 dark:border-neutral-800/90 shadow-lg ring-1 ring-black/5 dark:ring-white/5 px-4 sm:px-5 py-2">
         {/* Brand */}
         <Link
           href="/"
@@ -175,7 +173,7 @@ export default function Header() {
                   : "Switch to dark mode"
                 : "Toggle theme"
             }
-            className="size-8 rounded-full border border-neutral-200/80 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors cursor-pointer"
+            className="size-10 rounded-full border border-neutral-200/80 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors cursor-pointer"
           >
             {mounted ? (
               <AnimatePresence mode="wait" initial={false}>
@@ -221,9 +219,10 @@ export default function Header() {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="md:hidden size-8 rounded-full border border-neutral-200/80 dark:border-neutral-800 flex items-center justify-center text-neutral-900 dark:text-neutral-100 cursor-pointer"
+            aria-controls="mobile-nav-drawer"
+            className="md:hidden size-10 rounded-full border border-neutral-200/80 dark:border-neutral-800 flex items-center justify-center text-neutral-900 dark:text-neutral-100 cursor-pointer"
           >
-            {menuOpen ? <X size={16} /> : <Menu size={16} />}
+            {menuOpen ? <X size={17} /> : <Menu size={17} />}
           </button>
         </div>
       </div>
