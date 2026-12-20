@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import RevealText from "@/components/ui/RevealText";
 import { cn } from "@/lib/utils";
 
 export interface BreadcrumbItem {
@@ -79,12 +78,10 @@ export default function PageHeader({
               compact ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"
             )}
           >
-            <RevealText immediate>
-              {titleMuted && (
-                <span className="text-ink-muted">{titleMuted} </span>
-              )}
-              <span className="text-ink-primary">{titlePrimary}</span>
-            </RevealText>
+            {titleMuted && (
+              <span className="text-ink-muted">{titleMuted} </span>
+            )}
+            <span className="text-ink-primary">{titlePrimary}</span>
           </h1>
 
           {actions && subtitle && (
