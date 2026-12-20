@@ -12,41 +12,39 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({
-  params
+  params,
 }: ProjectDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
   if (!project) {
-    return { title: "Project Not Found — Aashish Pathak" };
+    return { title: "Project Not Found | Aashish Pathak" };
   }
 
   return {
-    title: `${project.title} — Case Study | Aashish Pathak`,
-    description: project.description
+    title: `${project.title} - Case Study | Aashish Pathak`,
+    description: project.description,
   };
 }
 
 export default async function ProjectDetailPage({
-  params
+  params,
 }: ProjectDetailPageProps) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const currentIndex = PROJECTS.findIndex((p) => p.slug === slug);
 
-  if (!project) {
+  if (currentIndex === -1) {
     notFound();
   }
 
-  const relatedProjects = PROJECTS.filter((p) => p.slug !== project.slug).slice(
-    0,
-    4
-  );
+  const project = PROJECTS[currentIndex];
+  const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
 
   return (
     <ProjectDetailView
       key={project.slug}
       project={project}
-      relatedProjects={relatedProjects}
+      nextProject={nextProject}
     />
   );
 }

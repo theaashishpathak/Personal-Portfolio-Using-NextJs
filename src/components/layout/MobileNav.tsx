@@ -59,10 +59,15 @@ export default function MobileNav({ open, onClose, isActive }: MobileNavProps) {
             <Link
               href="/#contact"
               onClick={onClose}
-              className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-neutral-900 dark:bg-neutral-100 text-neutral-50 dark:text-neutral-950 text-sm font-semibold"
+              className="flex items-center justify-center gap-2.5 pl-5 pr-2 py-2 min-h-[44px] rounded-full bg-ink-primary text-surface-page text-sm font-semibold"
             >
-              Let&apos;s Talk
-              <ArrowUpRight size={15} />
+              <span>Let&apos;s Talk</span>
+              <span
+                aria-hidden="true"
+                className="size-7 rounded-full bg-black/12 flex items-center justify-center"
+              >
+                <ArrowUpRight size={14} strokeWidth={2} />
+              </span>
             </Link>
 
             <a
@@ -70,7 +75,7 @@ export default function MobileNav({ open, onClose, isActive }: MobileNavProps) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={onClose}
-              className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 text-sm font-medium mt-1"
+              className="flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full border border-border-subtle bg-surface-card text-ink-primary text-sm font-medium mt-1.5"
             >
               Resume
             </a>

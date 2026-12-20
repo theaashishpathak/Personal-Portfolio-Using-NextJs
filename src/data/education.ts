@@ -23,9 +23,9 @@ export const EDUCATION: EducationItem[] = [
   {
     id: "btech-cse",
     level: "Graduation",
-    degree: "B.Tech — Computer Science & Engineering",
+    degree: "B.Tech in Computer Science & Engineering",
     specialization: "Data Science Specialization",
-    period: "2021 — 2025",
+    period: "2021 - 2025",
     institute: "R.D. Engineering College",
     location: "Ghaziabad, India",
     coreAreas: ["Data Structures", "Algorithms", "Web Development"],
@@ -36,7 +36,7 @@ export const EDUCATION: EducationItem[] = [
     level: "Senior Secondary (Class XII)",
     degree: "Higher Secondary Education",
     specialization: "PCMB Stream",
-    period: "2019 — 2021",
+    period: "2019 - 2021",
     institute: "D.A.V Senior Secondary School",
     location: "New Delhi, India",
     coreAreas: ["Mathematics", "Physics", "Chemistry", "Biology"],
@@ -47,7 +47,7 @@ export const EDUCATION: EducationItem[] = [
     level: "Secondary (Class X)",
     degree: "Secondary Education",
     specialization: "General Science",
-    period: "2017 — 2019",
+    period: "2017 - 2019",
     institute: "S.S International Senior Secondary School",
     location: "Sector 62, Noida",
     coreAreas: ["Science", "Mathematics", "Computer Fundamentals"],
@@ -74,7 +74,7 @@ export const ACHIEVEMENT_HIGHLIGHTS: AchievementHighlight[] = [
   {
     id: "capgemini-analytics",
     badge: "Certification",
-    title: "Campus to Corporate — Data Analytics",
+    title: "Campus to Corporate: Data Analytics",
     subtitle: "Capgemini · Power BI & DAX Modeling",
     year: "2024"
   }

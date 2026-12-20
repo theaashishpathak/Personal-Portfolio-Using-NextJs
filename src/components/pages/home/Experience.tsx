@@ -16,11 +16,11 @@ export default function Experience() {
         <SectionHeading
           titleMuted="Work"
           titlePrimary="Experience"
-          subtitle="Shipping production websites and real-world software in collaborative engineering teams."
+          subtitle="Turning technical ideas into production-ready solutions through hands-on development  and problem-solving."
         />
 
         {/* Vertical Left-Rail Timeline */}
-        <div className="relative max-w-4xl mx-auto">
+        <div className="relative max-w-6xl">
           <div
             aria-hidden="true"
             className="absolute left-4 sm:left-5 top-2 bottom-2 w-px bg-neutral-200 dark:bg-neutral-800"
@@ -53,10 +53,8 @@ export default function Experience() {
 
                 {/* Experience Card */}
                 <article
-                  className={`rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 p-5 sm:p-6 transition-all duration-300 hover:translate-x-0.5 hover:border-neutral-300 dark:hover:border-neutral-700 hover:shadow-md ${
-                    exp.current
-                      ? "bg-white/95 dark:bg-[#121215] shadow-xs"
-                      : "bg-white/70 dark:bg-neutral-900/60"
+                  className={`rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 bg-textured-card p-5 sm:p-6 transition-all duration-300 hover:translate-x-0.5 hover:border-neutral-300 dark:hover:border-neutral-700 hover:shadow-md ${
+                    exp.current ? "shadow-xs" : ""
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">

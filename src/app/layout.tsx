@@ -49,16 +49,17 @@ export default function RootLayout({
       className={`${inter.variable} ${syne.variable} ${caveat.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-[#fafafa] dark:bg-[#09090b] text-neutral-900 dark:text-neutral-100 flex flex-col font-sans antialiased transition-colors duration-300">
+      <body className="min-h-screen bg-surface-page text-ink-primary flex flex-col font-sans antialiased transition-colors duration-300">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
+          forcedTheme="dark"
           enableSystem={false}
           disableTransitionOnChange
         >
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-neutral-900 focus:text-white dark:focus:bg-neutral-100 dark:focus:text-neutral-950 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-lg"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-ink-primary focus:text-surface-page focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-lg"
           >
             Skip to main content
           </a>

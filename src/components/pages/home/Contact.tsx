@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowRight,
+  ArrowUpRight,
   Check,
   CheckCircle2,
   Clock,
@@ -11,7 +11,7 @@ import {
   Loader2,
   Mail,
   MapPin,
-  Sparkles
+  Sparkles,
 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -25,7 +25,7 @@ const TOPIC_CHIPS = [
   "Full-Time Role",
   "Freelance Project",
   "WordPress / Plugin",
-  "General Inquiry"
+  "General Inquiry",
 ] as const;
 
 export default function Contact() {
@@ -62,7 +62,7 @@ export default function Contact() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, service, message }),
-        signal: controller.signal
+        signal: controller.signal,
       });
 
       let data: { error?: string } = {};
@@ -75,7 +75,7 @@ export default function Contact() {
       if (!response.ok) {
         throw new Error(
           data.error ||
-            `We couldn't send your message right now. Please try again or email ${PROFILE.email} directly.`
+            `We couldn't send your message right now. Please try again or email ${PROFILE.email} directly.`,
         );
       }
 
@@ -119,7 +119,7 @@ export default function Contact() {
             className="lg:col-span-5 space-y-4"
           >
             {/* Email Card with one-click copy */}
-            <div className="rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white dark:bg-[#121215] p-4 sm:p-5 shadow-2xs flex items-center justify-between gap-3">
+            <div className="rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 bg-textured-card p-4 sm:p-5 shadow-2xs flex items-center justify-between gap-3">
               <div className="flex items-center gap-3.5 min-w-0">
                 <div className="size-10 rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 flex items-center justify-center text-neutral-700 dark:text-neutral-300 shrink-0">
                   <Mail size={17} />
@@ -166,12 +166,12 @@ export default function Contact() {
               {
                 icon: Sparkles,
                 label: "Availability",
-                value: PROFILE.availability
-              }
+                value: PROFILE.availability,
+              },
             ].map(({ icon: Icon, label, value }) => (
               <div
                 key={label}
-                className="flex items-center gap-3.5 rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white dark:bg-[#121215] p-4 sm:p-5 shadow-2xs"
+                className="flex items-center gap-3.5 rounded-2xl border border-neutral-200/80 dark:border-neutral-800/80 bg-textured-card p-4 sm:p-5 shadow-2xs"
               >
                 <div className="size-10 rounded-xl border border-neutral-200/80 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 flex items-center justify-center text-neutral-700 dark:text-neutral-300 shrink-0">
                   <Icon size={17} />
@@ -317,14 +317,14 @@ export default function Contact() {
                 {status === "success" && (
                   <p className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
                     <CheckCircle2 size={15} />
-                    Brief received! Thanks for reaching out — I&apos;ll reply
+                    Brief received! Thanks for reaching out. I&apos;ll reply
                     soon.
                   </p>
                 )}
               </div>
 
               {/* Bottom Action Bar */}
-              <div className="pt-2 border-t border-neutral-200/70 dark:border-neutral-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
                   <Clock size={13} />
                   Typical reply within 24 hours
@@ -336,18 +336,19 @@ export default function Contact() {
                   size="lg"
                   disabled={status === "sending"}
                   aria-busy={status === "sending"}
-                >
-                  {status === "sending" ? (
-                    <>
+                  icon={
+                    status === "sending" ? (
                       <Loader2 size={15} className="animate-spin" />
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>{isHiringInquiry ? "Send Message" : "Send Brief"}</span>
-                      <ArrowRight size={15} />
-                    </>
-                  )}
+                    ) : (
+                      <ArrowUpRight size={15} strokeWidth={2} />
+                    )
+                  }
+                >
+                  {status === "sending"
+                    ? "Sending..."
+                    : isHiringInquiry
+                      ? "Send Message"
+                      : "Send Brief"}
                 </Button>
               </div>
             </form>

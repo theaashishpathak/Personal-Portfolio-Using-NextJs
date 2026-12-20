@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import Button from "@/components/ui/Button";
 import SocialLinks from "@/components/ui/SocialLinks";
@@ -72,17 +72,21 @@ export default function Hero() {
 
           {/* Centered Primary & Secondary Actions */}
           <div className="flex flex-wrap items-center justify-center gap-3.5 mt-8">
-            <Button href="/#contact" variant="primary" size="lg">
+            <Button
+              href="/#contact"
+              variant="primary"
+              size="lg"
+              icon={<ArrowUpRight size={15} strokeWidth={2} />}
+            >
               Get in Touch
-              <ArrowRight size={16} />
             </Button>
             <Button
               href={PROFILE.resumeUrl}
               external
               variant="secondary"
               size="lg"
+              icon={<Download size={15} strokeWidth={2} />}
             >
-              <Download size={16} />
               Download Resume
             </Button>
           </div>

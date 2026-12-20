@@ -143,7 +143,7 @@ export async function POST(request: Request) {
       from:
         process.env.SMTP_FROM || `"Aashish Pathak" <${process.env.SMTP_USER}>`,
       to: sanitizeHeader(email),
-      subject: "Thanks for reaching out — Aashish Pathak",
+      subject: "Thanks for reaching out - Aashish Pathak",
       html: `
         <!DOCTYPE html>
         <html>

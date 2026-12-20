@@ -11,17 +11,17 @@ import { fadeUp, VIEWPORT_ONCE } from "@/lib/animations";
 const PROOF_COLUMNS = [
   {
     label: "Shipped",
-    headline: "25+ Live Sites"
+    headline: "25+ Live Sites",
   },
   {
     label: "Research",
     headline: "IEEE MRIE 2025",
-    href: "https://ieeexplore.ieee.org/abstract/document/11156776"
+    href: "https://ieeexplore.ieee.org/abstract/document/11156776",
   },
   {
     label: "Core Stack",
-    headline: "Full-Stack Web"
-  }
+    headline: "Full-Stack Web",
+  },
 ] as const;
 
 export default function About() {
@@ -36,7 +36,7 @@ export default function About() {
         <SectionHeading
           titleMuted="A Bit"
           titlePrimary="About Me"
-          subtitle="Engineering reliable web products with an eye for speed, craft, and maintainability."
+          subtitle="Building thoughtful digital experiences through maintainable code."
         />
 
         {/* Balanced 4 / 8 Editorial Spread */}
@@ -76,7 +76,7 @@ export default function About() {
                 <span className="text-[#8a5d33] dark:text-[#d4b483]">.</span>
               </h3>
 
-              <div className="space-y-4 max-w-[58ch]">
+              <div className="space-y-4">
                 {leadParagraph && (
                   <p className="text-base sm:text-[1.0625rem] text-neutral-700 dark:text-neutral-300 leading-relaxed">
                     {leadParagraph}
@@ -91,12 +91,12 @@ export default function About() {
               </div>
 
               {/* Quiet Left-Anchored Quote + Handwritten Sign-Off */}
-              <blockquote className="pt-2 max-w-[58ch]">
+              <blockquote className="pt-2">
                 <p className="text-base italic text-neutral-800 dark:text-neutral-200 leading-relaxed">
                   “{PROFILE.quote}”
                 </p>
                 <p className="mt-1.5 font-hand text-2xl text-[#8a5d33] dark:text-[#d4b483]">
-                  — {PROFILE.name}
+                  - {PROFILE.name}
                 </p>
               </blockquote>
             </div>

@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import RevealText from "@/components/ui/RevealText";
 import { cn } from "@/lib/utils";
 
 export interface BreadcrumbItem {
@@ -28,21 +31,18 @@ export default function PageHeader({
   actions,
   compact = false,
   bordered = true,
-  className
+  className,
 }: PageHeaderProps) {
   return (
     <header
       className={cn(
         compact ? "pb-5 sm:pb-6" : "pb-7 sm:pb-9",
-        bordered && "border-b border-neutral-200/80 dark:border-neutral-800/80",
+        bordered && "border-b border-border-subtle",
         className
       )}
     >
-      <nav
-        aria-label="Breadcrumb"
-        className={compact ? "mb-3" : "mb-5"}
-      >
-        <ol className="flex flex-wrap items-center gap-2 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+      <nav aria-label="Breadcrumb" className={compact ? "mb-3" : "mb-5"}>
+        <ol className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
           {breadcrumbs.map((crumb, idx) => {
             const isLast = idx === breadcrumbs.length - 1;
             return (
@@ -51,14 +51,14 @@ export default function PageHeader({
                   {crumb.href && !isLast ? (
                     <Link
                       href={crumb.href}
-                      className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
+                      className="hover:text-ink-primary transition-colors"
                     >
                       {crumb.label}
                     </Link>
                   ) : (
                     <span
                       aria-current={isLast ? "page" : undefined}
-                      className="font-semibold text-neutral-900 dark:text-neutral-100"
+                      className="font-semibold text-ink-primary"
                     >
                       {crumb.label}
                     </span>
@@ -75,30 +75,26 @@ export default function PageHeader({
         <div className={actions ? "max-w-2xl" : undefined}>
           <h1
             className={cn(
-              "font-syne font-extrabold tracking-tight leading-[1.05]",
-              compact
-                ? "text-3xl sm:text-4xl"
-                : "text-4xl sm:text-5xl"
+              "font-syne font-extrabold tracking-tight leading-[1.04]",
+              compact ? "text-3xl sm:text-4xl" : "text-4xl sm:text-5xl"
             )}
           >
-            {titleMuted && (
-              <span className="text-neutral-500 dark:text-neutral-400">
-                {titleMuted}{" "}
-              </span>
-            )}
-            <span className="text-neutral-900 dark:text-neutral-100">
-              {titlePrimary}
-            </span>
+            <RevealText immediate>
+              {titleMuted && (
+                <span className="text-ink-muted">{titleMuted} </span>
+              )}
+              <span className="text-ink-primary">{titlePrimary}</span>
+            </RevealText>
           </h1>
 
           {actions && subtitle && (
-            <p className="mt-3 text-base sm:text-lg font-medium text-neutral-700 dark:text-neutral-300">
+            <p className="mt-3 text-base sm:text-lg font-medium text-ink-primary/85">
               {subtitle}
             </p>
           )}
 
           {description && (
-            <p className="mt-2.5 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <p className="mt-2.5 text-sm sm:text-base text-ink-muted leading-relaxed">
               {description}
             </p>
           )}
@@ -110,7 +106,7 @@ export default function PageHeader({
           </div>
         ) : (
           subtitle && (
-            <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-md lg:text-right">
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-md lg:text-right">
               {subtitle}
             </p>
           )

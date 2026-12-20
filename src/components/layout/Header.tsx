@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
-import { Menu, X, Sun, Moon, ArrowUpRight } from "lucide-react";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { NAV_ITEMS } from "@/data/navigation";
@@ -21,11 +20,8 @@ const TRACKED_SECTIONS = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
   const pathname = usePathname();
-  const { resolvedTheme, setTheme } = useTheme();
-  const isDark = resolvedTheme === "dark";
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -33,11 +29,6 @@ export default function Header() {
     damping: 30,
     restDelta: 0.001,
   });
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
 
   // Zero-reflow IntersectionObserver scroll-spy for homepage sections
   useEffect(() => {
@@ -96,8 +87,6 @@ export default function Header() {
     return pathname?.startsWith(href) ?? false;
   };
 
-  const toggleTheme = () => setTheme(isDark ? "light" : "dark");
-
   return (
     <header className="sticky top-0 left-0 w-full z-50 px-4 sm:px-6 lg:px-8 pt-4 pb-2">
       {/* Subtle 2.5px warm sand scroll progress bar */}
@@ -155,62 +144,18 @@ export default function Header() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2">
-          {/* Theme Toggle */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={
-              mounted
-                ? isDark
-                  ? "Switch to light mode"
-                  : "Switch to dark mode"
-                : "Toggle theme"
-            }
-            title={
-              mounted
-                ? isDark
-                  ? "Switch to light mode"
-                  : "Switch to dark mode"
-                : "Toggle theme"
-            }
-            className="size-10 rounded-full border border-neutral-200/80 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:border-neutral-300 dark:hover:border-neutral-700 transition-colors cursor-pointer"
-          >
-            {mounted ? (
-              <AnimatePresence mode="wait" initial={false}>
-                {isDark ? (
-                  <motion.span
-                    key="sun"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Sun size={15} />
-                  </motion.span>
-                ) : (
-                  <motion.span
-                    key="moon"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Moon size={15} />
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            ) : (
-              <span className="size-3.5" aria-hidden />
-            )}
-          </button>
-
           {/* Primary Pill CTA */}
           <Link
             href="/#contact"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-neutral-900 dark:bg-neutral-100 text-neutral-50 dark:text-neutral-950 px-4 py-1.5 text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition-all whitespace-nowrap"
+            className="group hidden sm:inline-flex items-center gap-2.5 rounded-full bg-ink-primary text-surface-page pl-4 pr-1.5 py-1.5 text-xs font-semibold hover:opacity-92 active:scale-[0.97] transition-[transform,opacity] duration-200 whitespace-nowrap"
           >
-            Let&apos;s Talk
-            <ArrowUpRight size={14} />
+            <span>Let&apos;s Talk</span>
+            <span
+              aria-hidden="true"
+              className="size-6 rounded-full bg-black/12 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            >
+              <ArrowUpRight size={13} strokeWidth={2} />
+            </span>
           </Link>
 
           {/* Mobile Hamburger */}

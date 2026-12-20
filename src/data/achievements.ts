@@ -45,27 +45,15 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     note: "Industry recognition"
   },
   {
-    id: "award-capgemini",
-    category: "Awards",
-    monogram: "CG",
-    title: "Campus to Corporate — Data Analytics",
-    issuer: "Capgemini",
-    year: "2024",
-    description:
-      "Completed Capgemini's intensive Campus to Corporate Data Analytics program with Grade B across BI modeling and analytics projects.",
-    tags: ["Data Analytics", "Power BI", "DAX"],
-    note: "Grade B distinction"
-  },
-  {
     id: "cert-capgemini-da",
     category: "Certifications",
-    monogram: "DA",
-    title: "Data Analytics Certification",
+    monogram: "CG",
+    title: "Campus to Corporate: Data Analytics",
     issuer: "Capgemini",
     year: "2024",
     description:
-      "Verified certification covering business intelligence workflows, Power BI dashboards, DAX calculations, and structured data storytelling.",
-    tags: ["Power BI", "DAX", "BI Reporting"],
+      "Completed Capgemini's intensive Campus to Corporate Data Analytics certification (Grade B), covering Power BI dashboards, DAX calculations, BI modeling, and structured data storytelling.",
+    tags: ["Data Analytics", "Power BI", "DAX"],
     credentialId: "G-2024-G4142-0001",
     note: "Verified credential"
   },
@@ -92,7 +80,9 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       "Verified assessment covering Python fundamentals, scalar types, collections, modularity, and algorithmic problem solving.",
     tags: ["Python", "Data Structures", "Algorithms"],
     credentialId: "D958B2038BDF",
-    note: "HackerRank verified"
+    note: "HackerRank verified",
+    link: "https://www.hackerrank.com/certificates/d958b2038bdf",
+    linkLabel: "Verify Credential"
   },
   {
     id: "cert-hackerrank-ps",
@@ -105,6 +95,8 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       "Verified assessment testing core data structures, logical decomposition, and time/space-efficient algorithmic reasoning.",
     tags: ["Problem Solving", "Algorithms", "Logic"],
     credentialId: "244CAEAEC6D5",
-    note: "HackerRank verified"
+    note: "HackerRank verified",
+    link: "https://www.hackerrank.com/certificates/244caeaec6d5",
+    linkLabel: "Verify Credential"
   }
 ];

@@ -8,7 +8,7 @@ type ButtonSize = "sm" | "md" | "lg";
 interface BaseProps {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  pill?: boolean;
+  icon?: React.ReactNode;
   className?: string;
   children: React.ReactNode;
 }
@@ -29,37 +29,80 @@ type ButtonProps =
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-neutral-900 text-neutral-50 hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-950 dark:hover:bg-neutral-200 shadow-xs hover:shadow-md",
+    "bg-ink-primary text-surface-page hover:opacity-92 shadow-xs hover:shadow-md",
   secondary:
-    "bg-white text-neutral-900 border border-neutral-200/90 hover:border-neutral-300 hover:bg-neutral-50 dark:bg-[#121215] dark:text-neutral-100 dark:border-neutral-800 dark:hover:border-neutral-700 dark:hover:bg-neutral-800/80 shadow-2xs",
+    "bg-surface-card text-ink-primary border border-border-subtle hover:border-ink-muted/70 hover:bg-surface-muted/75",
   ghost:
-    "text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:text-neutral-100 dark:hover:bg-neutral-800/70",
+    "text-ink-muted hover:text-ink-primary hover:bg-surface-muted/65",
   link:
-    "text-neutral-900 dark:text-neutral-100 hover:text-[#8a5d33] dark:hover:text-[#d4b483] px-0 py-0"
+    "text-ink-primary hover:text-accent px-0 py-0",
+};
+
+const ICON_BADGE_VARIANT: Record<Exclude<ButtonVariant, "link">, string> = {
+  primary: "bg-black/12 text-surface-page",
+  secondary: "bg-white/10 text-ink-primary",
+  ghost: "bg-surface-muted text-ink-primary",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "px-4 py-2 text-xs gap-1.5",
-  md: "px-5 py-2.5 text-sm gap-2",
-  lg: "px-6 py-3 text-sm gap-2"
+  sm: "px-4 py-2 text-xs gap-2 min-h-[38px]",
+  md: "px-5 py-2.5 text-sm gap-2.5 min-h-[44px]",
+  lg: "px-6 py-3 text-sm gap-3 min-h-[48px]",
+};
+
+const SIZE_WITH_ICON_CLASSES: Record<ButtonSize, string> = {
+  sm: "pl-4 pr-1.5 py-1.5 text-xs gap-2.5 min-h-[38px]",
+  md: "pl-5 pr-2 py-2 text-sm gap-3 min-h-[44px]",
+  lg: "pl-6 pr-2 py-2 text-sm gap-3.5 min-h-[48px]",
+};
+
+const ICON_BADGE_SIZE: Record<ButtonSize, string> = {
+  sm: "size-6",
+  md: "size-7",
+  lg: "size-8",
 };
 
 export default function Button({
   variant = "primary",
   size = "md",
-  pill = false,
+  icon,
   className,
   children,
   ...rest
 }: ButtonProps) {
   const isLinkVariant = variant === "link";
+  const hasBadgeIcon = !isLinkVariant && Boolean(icon);
+
   const classes = cn(
-    "inline-flex items-center justify-center font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a5d33] dark:focus-visible:outline-[#d4b483] disabled:opacity-55 disabled:pointer-events-none cursor-pointer",
-    !isLinkVariant && "active:scale-[0.98]",
-    !isLinkVariant && (pill ? "rounded-full" : "rounded-xl"),
-    isLinkVariant ? "gap-1.5 text-sm" : SIZE_CLASSES[size],
+    "group/btn inline-flex items-center justify-center font-semibold tracking-[-0.01em] transition-[transform,opacity,background-color,border-color,color,box-shadow] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-55 disabled:pointer-events-none cursor-pointer select-none whitespace-nowrap",
+    !isLinkVariant && "rounded-full active:scale-[0.97]",
+    isLinkVariant
+      ? "gap-1.5 text-sm"
+      : hasBadgeIcon
+      ? SIZE_WITH_ICON_CLASSES[size]
+      : SIZE_CLASSES[size],
     VARIANT_CLASSES[variant],
     className
+  );
+
+  const content = isLinkVariant ? (
+    children
+  ) : (
+    <>
+      <span>{children}</span>
+      {hasBadgeIcon && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5",
+            ICON_BADGE_SIZE[size],
+            ICON_BADGE_VARIANT[variant]
+          )}
+        >
+          {icon}
+        </span>
+      )}
+    </>
   );
 
   if ("href" in rest && rest.href) {
@@ -76,14 +119,14 @@ export default function Button({
           onClick={onClick}
           className={classes}
         >
-          {children}
+          {content}
         </a>
       );
     }
 
     return (
       <Link href={href} onClick={onClick} className={classes}>
-        {children}
+        {content}
       </Link>
     );
   }
@@ -93,7 +136,7 @@ export default function Button({
       {...(rest as React.ButtonHTMLAttributes<HTMLButtonElement>)}
       className={classes}
     >
-      {children}
+      {content}
     </button>
   );
 }
