@@ -18,7 +18,7 @@ export const PROFILE = {
   availability: "Open for Freelance",
   stackSummary: "WordPress Themes & Plugins · Laravel · Next.js · React",
   resumeUrl: "/resume.pdf",
-  avatar: "/images/me.png",
+  avatar: "/images/aashish-portrait.jpeg",
   headerAvatar: "/images/portrait-cutout.png",
   stats: [
     { label: "Production Sites", value: "25+" },
